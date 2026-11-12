@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Habits from '../components/Habits.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: 'Can anything predict adult height exactly?', a: 'No. Every method gives a range. The best method that needs no X-ray is right to within about 5 cm for 9 in 10 children. A bone-age X-ray read by a doctor is more accurate.' },
+  { q: 'What is free on this site?', a: 'Today’s height percentile on the CDC chart, a percentile projection with a wide range, and the mid-parental height range. All of them run in your browser.' },
+  { q: `What does the ${name} app add?`, a: 'One personal estimate from height, weight and both parents’ heights, using the Khamis-Roche method, with a 90% range. It also keeps a growth log on the device.' },
+  { q: `Will ${name} make me taller?`, a: 'No. The app and this site cannot make you grow taller. Sleep, food and activity support normal growth and health. They do not add height.' },
+];
+---
+<Page
+  title={`${name}: Honest Height Predictor and Growth Tools`}
+  description="Free height tools built on CDC growth charts and published research. See today's percentile and the family range, with honest limits."
+  path="/"
+  h1="How tall will you be? An honest estimate."
+  lede={`${name} estimates adult height from growth data and shows how sure the estimate is. No hype. No promises.`}
+  heroArt
+  qa={qa}
+  sources={['cdc', 'tanner', 'khamisRoche', 'coleWright', 'aasm', 'who']}
+>
+  <h2>Free tools</h2>
+  <ul class="tiles">
+    <li><a class="tile" href="/height-predictor/"><strong>Height predictor</strong><span>Today&rsquo;s percentile, a projection and the family range in one place.</span></a></li>
+    <li><a class="tile" href="/height-percentile/"><strong>Height percentile</strong><span>Where a height sits on the CDC chart for ages 2 to 20.</span></a></li>
+    <li><a class="tile" href="/mid-parental-height-calculator/"><strong>Mid-parental height</strong><span>The range that parents&rsquo; heights point to.</span></a></li>
+    <li><a class="tile" href="/growth-after-first-period/"><strong>Growth after first period</strong><span>How much growth is usually left.</span></a></li>
+    <li><a class="tile" href="/average-height/"><strong>Average height by age</strong><span>CDC tables for every age from 2 to 20.</span></a></li>
+    <li><a class="tile" href="/am-i-done-growing/"><strong>Am I done growing?</strong><span>Signs that growth is finishing.</span></a></li>
+  </ul>
+
+  <h2>What {name} does</h2>
+  <p>{name} is an app for teens and parents. You enter a height, a weight and both parents&rsquo; heights. The app gives one estimate of adult height and a 90% range around it.</p>
+  <p>The app also keeps a growth log. It shows the growth rate over time and flags the signs that doctors check. All of it stays on the phone. There are no accounts.</p>
+  <p>This website holds the free tools. They use the same growth-chart maths as the app.</p>
+
+  <h2>What we will not tell you</h2>
+  <ul>
+    <li>We will not give one exact number. Every estimate here comes with a range.</li>
+    <li>We will not sell a way to grow. No food, pill, stretch or app can make you grow taller than your body was going to.</li>
+    <li>We will not hide the limits. Each method page says who the method was built on and how far off it can be.</li>
+  </ul>
+  <p>Read <a href="/methodology/">the methodology</a> to see every number we use and where it comes from.</p>
+
+  <Habits />
+
+  <h2>Learn more</h2>
+  <ul>
+    <li><a href="/khamis-roche-calculator/">How the Khamis-Roche method works</a></li>
+    <li><a href="/when-do-boys-stop-growing/">When do boys stop growing?</a></li>
+    <li><a href="/when-do-girls-stop-growing/">When do girls stop growing?</a></li>
+  </ul>
+</Page>

@@ -1,0 +1,26 @@
+---
+// CDC median height by age with the change from the year before.
+import { medianCm } from '../lib/ages';
+import { formatCm, formatFtIn, formatLength } from '../lib/units';
+import type { Sex } from '../lib/calc';
+interface Props { sex: Sex; from: number; to: number }
+const { sex, from, to } = Astro.props;
+const rows = [];
+for (let a = from; a <= to; a++) rows.push({ age: a, cm: medianCm(sex, a), gain: a > 2 ? medianCm(sex, a) - medianCm(sex, a - 1) : null });
+const word = sex === 'male' ? 'boy' : 'girl';
+---
+<div class="table-scroll">
+  <table class="nums">
+    <caption>CDC median height, {sex === 'male' ? 'boys' : 'girls'} {from} to {to}</caption>
+    <thead><tr><th scope="col">Age</th><th scope="col">Median height</th><th scope="col">Change in the year before</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row"><a href={`/average-height/${r.age}-year-old-${word}/`}>{r.age}</a></th>
+          <td>{formatCm(r.cm)} ({formatFtIn(r.cm)})</td>
+          <td>{r.gain === null ? '' : formatLength(r.gain, 'cm')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

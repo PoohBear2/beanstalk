@@ -1,0 +1,51 @@
+---
+import Page from '../layouts/Page.astro';
+import Contact from '../components/Contact.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: 'Does this website use cookies?', a: 'No. The site sets no cookies and loads no trackers, ad scripts or analytics scripts.' },
+  { q: 'Where do the numbers I type go?', a: 'Nowhere. The calculators run in your browser. Heights and ages are not sent to us or to anyone else.' },
+  { q: 'What is saved in my browser?', a: 'One thing: your choice of centimetres or feet and inches. It is saved in your browser’s local storage so the site remembers it. You can clear it in your browser settings.' },
+  { q: 'Does the app need an account?', a: 'No. The app has no accounts. Growth records are stored on the device.' },
+];
+---
+<Page
+  title={`Privacy | ${name}`}
+  description={`${name} privacy: no cookies and no trackers on the website, no accounts in the app, and growth data stored on your device.`}
+  path="/privacy/"
+  h1="Privacy"
+  lede="Short version: we do not collect your data."
+  crumbs={[{ name: 'Privacy', path: '/privacy/' }]}
+  qa={qa}
+  cta={false}
+>
+  <p class="small">Last updated: <time datetime={config.contentChecked}>{config.contentChecked}</time></p>
+
+  <h2>This website</h2>
+  <ul>
+    <li>No cookies.</li>
+    <li>No trackers, analytics scripts or ad scripts.</li>
+    <li>No fonts or scripts loaded from other companies.</li>
+    <li>The calculators run in your browser. What you type is not sent anywhere.</li>
+    <li>Your unit choice (cm or ft/in) is saved in your browser&rsquo;s local storage. Nothing else is saved.</li>
+  </ul>
+  <p>The company that hosts the site handles each page request, as every web host does. That involves your IP address. We do not add any tracking of our own.</p>
+
+  <h2>The app</h2>
+  <ul>
+    <li>No accounts and no sign-in.</li>
+    <li>Heights, weights, dates and other records are stored on the device.</li>
+    <li>If you delete the app, the records on that device are deleted with it.</li>
+  </ul>
+  <p>Purchases are handled by the App Store or Google Play under their own privacy terms.</p>
+
+  <h2>Children</h2>
+  <p>The site does not ask for names, email addresses or other personal details from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top will change with it.</p>
+
+  <h2>Contact</h2>
+  <Contact />
+</Page>

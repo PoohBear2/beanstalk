@@ -1,0 +1,57 @@
+---
+import Page from '../layouts/Page.astro';
+import MedianTable from '../components/MedianTable.astro';
+import Habits from '../components/Habits.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+import { ageWhenMedianGainUnder, fastestTeenYear, medianCm } from '../lib/ages';
+import { formatLength, formatHeight } from '../lib/units';
+const name = config.siteName;
+const slowAge = ageWhenMedianGainUnder('female', 1);
+const peak = fastestTeenYear('female');
+const adult = medianCm('female', 20);
+const at14 = medianCm('female', 14);
+const qa = [
+  { q: 'At what age do girls stop growing?', a: `Most girls are close to adult height by ${slowAge} or ${slowAge + 1}. On the CDC chart the median girl gains less than 1 cm a year after ${slowAge}. The better guide is the first period: growth is essentially done about 4 years after it.` },
+  { q: 'Do girls grow after their first period?', a: 'Yes. About 6.6 cm on average. It is about 8 cm if the first period came before 11, and about 4.4 cm if it came after 13.' },
+  { q: 'Do girls grow after 14?', a: `Usually a little. The CDC median for girls is ${formatHeight(at14, 'cm')} at 14 and ${formatHeight(adult, 'cm')} at 20. That is ${formatLength(adult - at14, 'cm')} more. A girl whose first period came late can gain more.` },
+  { q: 'When is the growth spurt in girls?', a: `On the CDC chart the median girl grows fastest between ${peak.fromAge} and ${peak.fromAge + 1}. The fastest growth comes before the first period, not after.` },
+  { q: 'Can a girl still grow after growth has stopped?', a: 'No. Once the growth plates have closed, a girl will not grow taller. Supplements and stretching do not change that.' },
+];
+---
+<Page
+  title={`When Do Girls Stop Growing? | ${name}`}
+  description={`Most girls are close to adult height by ${slowAge} to ${slowAge + 1}, about 4 years after the first period. See CDC numbers by age and the signs.`}
+  path="/when-do-girls-stop-growing/"
+  h1="When do girls stop growing?"
+  lede={`Most girls are close to their adult height by ${slowAge} or ${slowAge + 1}. The first period is a better clock than age.`}
+  crumbs={[{ name: 'When do girls stop growing?', path: '/when-do-girls-stop-growing/' }]}
+  qa={qa}
+  sources={['cdc', 'gaete', 'pes', 'barstow', 'aasm', 'who']}
+>
+  <h2>What the growth chart shows</h2>
+  <p>The table shows the middle height for girls on the CDC chart. The last column shows how much that middle height rose in the year before.</p>
+  <MedianTable sex="female" from={9} to={20} />
+  <p>The fastest year on the chart is {peak.fromAge} to {peak.fromAge + 1}, at about {formatLength(peak.cm, 'cm')}. After {slowAge}, the middle height rises by less than 1 cm a year.</p>
+  <p>The chart is an average of many girls. One girl&rsquo;s own spurt is sharper than the average and can come earlier or later.</p>
+
+  <h2>The first period is the better clock</h2>
+  <p>Puberty in girls usually starts between 8 and 13. The growth spurt comes early in puberty. The first period comes after the fastest growth.</p>
+  <ul>
+    <li>Girls grow about 6.6 cm (2.6 in) on average after the first period.</li>
+    <li>About 8 cm (3.2 in) if it came before 11.</li>
+    <li>About 4.4 cm (1.7 in) if it came after 13.</li>
+    <li>Growth is essentially done about 4 years after it.</li>
+  </ul>
+  <p>Use the <a href="/growth-after-first-period/">growth after first period calculator</a> for your own dates.</p>
+
+  <h2>Signs that growth is ending</h2>
+  <ul>
+    <li>It is two or more years since the first period.</li>
+    <li>Height has changed by less than 1 cm over a full year.</li>
+  </ul>
+  <p>Check where a height sits today with the <a href="/height-percentile/">height percentile calculator</a>, or look ahead with the <a href="/height-predictor/">height predictor</a>. See also <a href="/am-i-done-growing/">am I done growing?</a></p>
+
+  <Habits />
+  <SeeDoctor />
+</Page>

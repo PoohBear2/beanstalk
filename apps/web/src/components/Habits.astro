@@ -1,0 +1,15 @@
+---
+interface Props { heading?: string }
+const { heading = 'What helps, and what does not' } = Astro.props;
+---
+<section>
+  <h2>{heading}</h2>
+  <p>Adult height is mostly set by genes. Good habits support normal growth and health. They do not add extra height.</p>
+  <ul>
+    <li><strong>Sleep.</strong> Teens need 8 to 10 hours a night. Children 6 to 12 need 9 to 12 hours.</li>
+    <li><strong>Movement.</strong> The World Health Organization advises an average of 60 minutes a day of activity for ages 5 to 17.</li>
+    <li><strong>Food.</strong> Regular, varied meals with enough energy and protein. No supplement is needed for height.</li>
+    <li><strong>Posture.</strong> Standing straight shows the height you already have. It does not change your bones.</li>
+  </ul>
+  <p>Hanging and stretching do not make bones longer. They can add a few millimetres for less than an hour, because the spine decompresses. Then it goes back. Pills and powders sold for height do not work.</p>
+</section>

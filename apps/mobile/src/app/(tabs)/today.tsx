@@ -1,0 +1,90 @@
+import { checkInDays, listActivity, listRoutineCompletions, listSleep, setActivity, setSleep } from '@beanstalk/db';
+import { classifySleep, computeStreak, habitTargets, ROUTINES, sleepDurationMinutes } from '@beanstalk/habits';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+import { Character } from '@/design/Character';
+import { Big, Button, Card, Label, Row, Screen, Segmented, Text, Title } from '@/design/ui';
+import { ageYearsOn, localDay } from '@/state/dates';
+import { useApp, useLive } from '@/state/store';
+
+const BEDTIMES = ['21:00', '21:30', '22:00', '22:30', '23:00', '23:30', '00:00', '00:30'];
+const WAKES = ['05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '09:00', '10:00'];
+const MINUTES = [0, 15, 30, 45, 60, 90];
+
+export default function Today() {
+  const app = useApp();
+  const p = app.active;
+  const today = localDay();
+  const [bed, setBed] = useState('22:00');
+  const [wake, setWake] = useState('07:00');
+  const data = useLive(async (db) => {
+    if (!p) return null;
+    const [days, sleep, activity, routines] = await Promise.all([checkInDays(db, p.id), listSleep(db, p.id, today, today), listActivity(db, p.id, today, today), listRoutineCompletions(db, p.id, today, today)]);
+    return { days, sleep: sleep[0], activity: activity[0], routines: routines.map((r) => r.routineId) };
+  }, [p?.id, today]);
+  if (!p || !data) return <Screen><Title>Today</Title></Screen>;
+
+  if (!app.unlocked) {
+    return (
+      <Screen>
+        <Title>Today</Title>
+        <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character stage={1} mood="calm" /> : null}</View>
+        <Card tone="green">
+          <Text>Daily check-ins for sleep, activity and routines come with the free trial.</Text>
+          <Button testID="today-unlock" label="Unlock" onPress={() => router.push('/paywall')} />
+        </Card>
+      </Screen>
+    );
+  }
+
+  const age = ageYearsOn(p.dob, today);
+  const targets = habitTargets(age);
+  const streak = computeStreak(data.days, today);
+  const hours = data.sleep?.hours;
+  const sleepClass = hours !== undefined && targets.sleep ? classifySleep(hours, targets.sleep) : null;
+  const goalMinutes = targets.activity?.kind === 'daily_average' ? targets.activity.mvpaMinutesPerDay : 30;
+
+  const saveSleep = async () => {
+    await setSleep(app.db, p.id, { day: today, bedtime: bed, wake, hours: sleepDurationMinutes(bed, wake) / 60 });
+    app.touch();
+  };
+
+  return (
+    <Screen>
+      <Row style={{ justifyContent: 'space-between' }}>
+        <View style={{ flex: 1 }}>
+          <Title>Today</Title>
+          <Text soft testID="streak-line">{streak.current > 0 ? `${streak.current}-day streak${streak.atRisk ? ' — check in to keep it' : ''}` : 'Check in to start a streak'}</Text>
+        </View>
+        {app.characterOn ? <Character size={96} stage={Math.min(4, Math.floor(streak.current / 3))} mood={streak.atRisk ? 'calm' : 'happy'} /> : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
+      </Row>
+
+      <Card tone={sleepClass === 'in_range' ? 'green' : 'plain'}>
+        <Label>Last night's sleep{targets.sleep ? ` · goal ${targets.sleep.minHours}–${targets.sleep.maxHours ?? '+'} h` : ''}</Label>
+        {hours !== undefined ? <Text testID="sleep-hours" style={{ fontWeight: '800', fontSize: 22 }}>{hours.toFixed(1)} hours{sleepClass === 'short' ? ' · a bit short' : sleepClass === 'long' ? ' · long' : ''}</Text> : null}
+        <Label>Bedtime</Label>
+        <Segmented options={BEDTIMES.slice(0, 6).map((t) => ({ value: t, label: t }))} value={bed} onChange={setBed} />
+        <Label>Woke up</Label>
+        <Segmented options={WAKES.slice(0, 6).map((t) => ({ value: t, label: t }))} value={wake} onChange={setWake} />
+        <Button kind="soft" testID="save-sleep" label={hours !== undefined ? 'Update sleep' : 'Log sleep'} onPress={() => void saveSleep()} />
+      </Card>
+
+      <Card tone={(data.activity?.minutes ?? 0) >= goalMinutes ? 'green' : 'plain'}>
+        <Label>Active minutes · goal {goalMinutes}</Label>
+        <Segmented options={MINUTES.map((m) => ({ value: String(m), label: String(m) }))} value={String(data.activity?.minutes ?? '')} onChange={(v) => void setActivity(app.db, p.id, { day: today, minutes: Number(v), boneStrengthening: data.activity?.boneStrengthening ?? false }).then(app.touch)} />
+        <Text soft>Sport, play, a fast walk: anything that gets you breathing hard.</Text>
+      </Card>
+
+      <Card>
+        <Label>Routines</Label>
+        {ROUTINES.map((r) => (
+          <Row key={r.id} style={{ justifyContent: 'space-between' }}>
+            <View style={{ flex: 1 }}><Text style={{ fontWeight: '700' }}>{data.routines.includes(r.id) ? '✓ ' : ''}{r.title}</Text><Text soft style={{ fontSize: 14 }}>{r.totalMinutes} min</Text></View>
+            <Button kind="soft" testID={`routine-${r.id}`} label={data.routines.includes(r.id) ? 'Again' : 'Start'} onPress={() => router.push(`/routine/${r.id}`)} />
+          </Row>
+        ))}
+      </Card>
+    </Screen>
+  );
+}

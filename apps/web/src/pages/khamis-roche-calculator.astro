@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: 'What is the Khamis-Roche method?', a: 'It is a way to predict adult height without an X-ray. It uses the child’s age, sex, height and weight, and the average of the parents’ heights. Harry Khamis and Alex Roche published it in 1994.' },
+  { q: 'How accurate is the Khamis-Roche method?', a: 'The published 90% error is about 5.3 cm for boys and 4.3 cm for girls. So about 9 in 10 children in the study ended up within that distance of their prediction. About 1 in 10 were further off.' },
+  { q: 'What ages does it cover?', a: 'Ages 4 to 17.5. It is not meant for children under 4.' },
+  { q: 'Who was it built on?', a: 'White children from Ohio in the Fels Longitudinal Study. It has not been tested as well in other groups, and it may be less accurate for them.' },
+  { q: 'Is a bone-age X-ray better?', a: 'Yes. A hand and wrist X-ray shows how mature the bones are. Methods that use bone age are more accurate, most of all for early and late developers. Only a doctor can order one.' },
+  { q: 'Is there a Khamis-Roche calculator on this page?', a: `No. The Khamis-Roche estimate is the paid result inside the ${name} app. The free tools on this site give the height percentile, a percentile projection and the mid-parental range.` },
+];
+---
+<Page
+  title={`Khamis-Roche Method: How It Predicts Height | ${name}`}
+  description="How the Khamis-Roche height prediction works: what goes in, its published 90% error of about 5.3 cm (boys) and 4.3 cm (girls), and its limits."
+  path="/khamis-roche-calculator/"
+  h1="The Khamis-Roche height prediction method"
+  lede="The best-known way to predict adult height without an X-ray. Here is what goes in, how far off it can be, and who it was built on."
+  crumbs={[{ name: 'Khamis-Roche method', path: '/khamis-roche-calculator/' }]}
+  qa={qa}
+  sources={['khamisRoche', 'tanner', 'coleWright', 'cdc']}
+  cta={false}
+>
+  <div class="card">
+    <h2>Where to get a Khamis-Roche estimate</h2>
+    <p>This page explains the method. It does not run it. The personal Khamis-Roche estimate is the paid result in the {name} app.</p>
+    {config.appStoreUrl !== '' || config.playStoreUrl !== '' ? (
+      <p><a class="btn" href="/app/">See the app</a></p>
+    ) : (
+      <p><span class="soon">Coming soon to iPhone and Android</span></p>
+    )}
+    <p>Free on this site: the <a href="/height-predictor/">height predictor</a> with a percentile projection, and the <a href="/mid-parental-height-calculator/">mid-parental height calculator</a>.</p>
+  </div>
+
+  <h2>What goes in</h2>
+  <ul>
+    <li>Sex</li>
+    <li>Age, from 4 to 17.5 years</li>
+    <li>Height today</li>
+    <li>Weight today</li>
+    <li>The average of the mother&rsquo;s and father&rsquo;s heights</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>The method is a weighted sum. Each input is multiplied by a number, and the results are added up.</p>
+  <p>The numbers change with age and sex. There is one set for every half year from 4 to 17.5. At young ages the parents&rsquo; heights count for more. In the late teens, the child&rsquo;s own height counts for almost everything.</p>
+  <p>The original paper works in inches and pounds.</p>
+
+  <h2>How far off it can be</h2>
+  <p>The published 90% error is about 5.3 cm (2.1 in) for boys and 4.3 cm (1.7 in) for girls.</p>
+  <p>That means 9 in 10 children in the study ended up within that distance of the prediction. One in 10 ended up further away. A prediction of 175 cm for a boy really means &ldquo;probably between about 170 and 180 cm&rdquo;.</p>
+  <p>The paper also gives errors by age. We have not read those into the app yet. Until then the app widens the range by a fixed 25% in the usual puberty years. That figure is our own choice.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li><strong>The study group.</strong> The method was built on white US children in the Fels Longitudinal Study. It may be less accurate for children of other backgrounds.</li>
+    <li><strong>Early and late developers.</strong> The method does not know when puberty started. It can predict too high for early developers and too low for late developers.</li>
+    <li><strong>Health.</strong> It assumes a healthy child. It is not meant for children with a condition or treatment that affects growth.</li>
+    <li><strong>Parents&rsquo; heights.</strong> Remembered heights add error. Measured heights are better.</li>
+    <li><strong>A bone-age X-ray is more accurate.</strong> If a precise answer matters, ask a pediatrician.</li>
+  </ul>
+
+  <h2>How the {name} app uses it</h2>
+  <p>The app runs Khamis-Roche for ages 4 to 17.5 when it has weight and both parents&rsquo; heights. It always shows the 90% range, not just one number. It widens the range during puberty and when parents&rsquo; heights are from memory.</p>
+  <p>We have not yet checked every number in our table against the printed paper and its 1995 correction. That check will be finished before the app is released. See <a href="/methodology/">the methodology</a> for the details.</p>
+</Page>

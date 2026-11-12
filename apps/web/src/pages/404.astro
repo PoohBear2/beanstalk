@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import { config } from '../config';
+---
+<Page
+  title={`Page Not Found | ${config.siteName}`}
+  description="This page does not exist. Try the height predictor, the height percentile calculator or the average height tables."
+  path="/404.html"
+  h1="This page did not sprout"
+  lede="The link is broken or the page has moved."
+  heroArt
+  cta={false}
+  noindex
+>
+  <ul class="tiles">
+    <li><a class="tile" href="/"><strong>Home</strong><span>Start again from the top.</span></a></li>
+    <li><a class="tile" href="/height-predictor/"><strong>Height predictor</strong><span>Percentile, projection and family range.</span></a></li>
+    <li><a class="tile" href="/average-height/"><strong>Average height by age</strong><span>CDC tables for ages 2 to 20.</span></a></li>
+  </ul>
+</Page>

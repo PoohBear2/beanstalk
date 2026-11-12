@@ -1,0 +1,17 @@
+---
+// One height, typed as cm or as feet and inches. The script shows the boxes for the chosen unit.
+interface Props { name: string; label: string; hint?: string; idPrefix: string }
+const { name, label, hint, idPrefix } = Astro.props;
+const id = `${idPrefix}-${name}`;
+---
+<fieldset data-height={name}>
+  <legend>{label} {hint && <span class="hint">{hint}</span>}</legend>
+  <div class="inputs" data-box="cm">
+    <label><span class="sr">{label} in centimetres</span><input type="text" inputmode="decimal" autocomplete="off" id={`${id}-cm`} name={`${name}-cm`} aria-describedby={`${id}-err`} /><span class="unit" aria-hidden="true">cm</span></label>
+  </div>
+  <div class="inputs" data-box="ftin" hidden>
+    <label><span class="sr">{label}, feet</span><input type="text" inputmode="numeric" autocomplete="off" id={`${id}-ft`} name={`${name}-ft`} aria-describedby={`${id}-err`} /><span class="unit" aria-hidden="true">ft</span></label>
+    <label><span class="sr">{label}, inches</span><input type="text" inputmode="decimal" autocomplete="off" id={`${id}-in`} name={`${name}-in`} aria-describedby={`${id}-err`} /><span class="unit" aria-hidden="true">in</span></label>
+  </div>
+  <p class="field-error" id={`${id}-err`} data-error={name}></p>
+</fieldset>

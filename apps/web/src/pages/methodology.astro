@@ -1,0 +1,144 @@
+---
+import Page from '../layouts/Page.astro';
+import { ASSUMED, KR_MAX_AGE, KR_MIN_AGE, MIN_VELOCITY_INTERVAL_YEARS, PUBLISHED, RED_FLAG_LIMITS } from '@beanstalk/engine';
+import { config } from '../config';
+import { Z90 } from '../lib/calc';
+const name = config.siteName;
+const P = PUBLISHED;
+const A = ASSUMED;
+const half = (Z90 * P.projectionSeCm).toFixed(1);
+const published = [
+  { what: 'Height percentiles, ages 2 to 20', value: 'L, M and S for each month of age', source: 'CDC 2000 stature-for-age table', status: 'Read from the CDC data file.' },
+  { what: 'Mid-parental sex offset', value: `${P.midParentalSexOffsetCm} cm`, source: 'Tanner 1970', status: 'Standard figure.' },
+  { what: 'Mid-parental band', value: `±${P.midParentalBandCm} cm`, source: 'Tanner 1970', status: 'Standard figure, about the 3rd to 97th percentile.' },
+  { what: 'Error of percentile-based prediction', value: `${P.projectionSeCm} cm standard error`, source: 'Cole & Wright 2011', status: 'The paper gives 4 to 5 cm from age 4 to puberty. We use the upper value.' },
+  { what: 'Khamis-Roche 90% error', value: `±${P.krHalfWidth90Cm.male} cm boys, ±${P.krHalfWidth90Cm.female} cm girls`, source: 'Khamis & Roche 1994', status: 'Taken from secondary reports of the paper. The by-age errors in the paper are not yet read.' },
+  { what: 'Growth after first period, all girls', value: `${P.postMenarche.typical.mean} cm (SD ${P.postMenarche.typical.sd})`, source: 'Gaete 2025', status: 'From the study.' },
+  { what: `Growth after first period before ${P.postMenarche.early.maxAge}`, value: `${P.postMenarche.early.mean} cm (SD ${P.postMenarche.early.sd})`, source: 'Gaete 2025', status: 'From the study.' },
+  { what: `Growth after first period after ${P.postMenarche.late.minAge}`, value: `${P.postMenarche.late.mean} cm (SD ${P.postMenarche.late.sd})`, source: 'Gaete 2025', status: 'From the study.' },
+  { what: 'Growth in the first year after first period', value: `${P.postMenarche.firstYearMean} cm`, source: 'Gaete 2025', status: 'From the study.' },
+  { what: 'Years from first period to the end of growth', value: `${P.postMenarche.yearsToPlateau} years`, source: 'Gaete 2025', status: 'From the study.' },
+  { what: 'Men’s gain between 18 and 27', value: `${P.maleGainAfter18Cm} cm`, source: 'Hulanicka & Kotlarz 1983', status: 'From the study. Mostly late maturers.' },
+  { what: 'Correction for a parent’s remembered height (app only)', value: `mother: ${P.epstein.mother.a} + ${P.epstein.mother.b} × inches; father: ${P.epstein.father.a} + ${P.epstein.father.b} × inches`, source: 'Epstein 1995, as reported by Sweeney 2022', status: 'Taken from a secondary report. Not yet checked against the original.' },
+];
+const assumed = [
+  { what: 'Percentile projection keeps the same z-score to age 20', value: `correlation ${A.projectionZCorrelation}`, why: 'Simple, but it ignores the drift towards average. To be replaced with the correlations in Cole & Wright 2011.' },
+  { what: 'Range is wider in the likely puberty years', value: `×${A.pubertyWidening}`, why: 'Predictions are less sure around puberty. To be replaced with the by-age errors in Khamis & Roche 1994.' },
+  { what: 'Likely puberty years, when puberty status is not known', value: `boys ${A.pubertyLikelyAges.male[0]} to ${A.pubertyLikelyAges.male[1]}, girls ${A.pubertyLikelyAges.female[0]} to ${A.pubertyLikelyAges.female[1]}`, why: 'Our choice of ages for the widening.' },
+  { what: 'Range is wider when a parent’s height is from memory (app only)', value: `×${A.reportedParentWidening}`, why: 'To be replaced with an error worked out from Epstein 1995.' },
+  { what: 'Growth after the first year from first period', value: 'spread evenly up to 4 years', why: 'The study does not give year-by-year figures we could use.' },
+  { what: 'Age when men’s late growth is treated as finished (app only)', value: `${A.maleGrowthDoneAge} years`, why: 'The study covers 18 to 27. We treat the gain as finished by this age and spread it evenly before.' },
+  { what: 'Room for measurement error in adults (app only)', value: `${A.adultToleranceCm} cm`, why: 'People measure a little differently by time of day and by method.' },
+];
+const qa = [
+  { q: 'Which methods run on this website?', a: 'Three: the CDC height percentile, a projection that keeps the same percentile to age 20, and the Tanner mid-parental range. The growth-after-first-period calculator uses the Gaete 2025 averages.' },
+  { q: 'Which method runs only in the app?', a: 'The Khamis-Roche prediction. It needs weight and both parents’ heights, and it is the paid result in the app.' },
+  { q: 'Have all the numbers been verified?', a: 'No, and this page says which. The Khamis-Roche table has not yet been checked cell by cell against the printed paper and its 1995 correction. Some range settings are our own choices.' },
+  { q: 'What does a 90% range mean?', a: 'If the method is right about its own error, 9 in 10 people end up inside the range and 1 in 10 end up outside it.' },
+];
+---
+<Page
+  title={`Methodology: Every Number and Its Source | ${name}`}
+  description="Every method and number behind the Beanstalk height tools: what is published, what we assumed, and what is not yet verified."
+  path="/methodology/"
+  h1="Methodology"
+  lede="Every method we use, every number in it, and where the number comes from. We also list what we assumed and what we have not yet verified."
+  crumbs={[{ name: 'Methodology', path: '/methodology/' }]}
+  qa={qa}
+  sources={['cdc', 'tanner', 'khamisRoche', 'coleWright', 'gaete', 'hulanicka', 'barstow', 'pes', 'aasm', 'who']}
+  cta={false}
+>
+  <p class="small">Last checked: <time datetime={config.contentChecked}>{config.contentChecked}</time>. The website and the app share one calculation engine, so the numbers below are read straight from its code.</p>
+
+  <h2>Which method is used when</h2>
+  <ul>
+    <li><strong>On this website:</strong> the CDC percentile, the percentile projection, the mid-parental range, and growth after the first period.</li>
+    <li><strong>In the app, ages {KR_MIN_AGE} to {KR_MAX_AGE}, with weight and both parents&rsquo; heights:</strong> Khamis-Roche.</li>
+    <li><strong>In the app, ages 2 to 20, without those:</strong> the percentile projection.</li>
+    <li><strong>In the app, under 2:</strong> the mid-parental target only.</li>
+    <li><strong>18 and over:</strong> treated as at adult height.</li>
+  </ul>
+  <p>In the app, puberty widens the range. It never moves the estimate. A first period caps the top of the range. No estimate is ever below today&rsquo;s height.</p>
+
+  <h2>CDC height percentile</h2>
+  <p>We use the CDC 2000 stature-for-age table for ages 2 to 20. For each month of age it gives L, M and S. We take a straight line between the months.</p>
+  <p>The z-score is ((height &divide; M)<sup>L</sup> &minus; 1) &divide; (L &times; S). The percentile is the normal curve value for that z-score. We compute the normal curve with a standard formula that is accurate to better than 0.00002 percentile points.</p>
+  <p>Limit: the chart was built from US children measured between 1963 and 1994.</p>
+
+  <h2>Percentile projection</h2>
+  <p>We take today&rsquo;s z-score and read off the height with the same z-score at age 20.</p>
+  <p>The 90% range is 1.645 &times; {P.projectionSeCm} cm = {half} cm either side. The {P.projectionSeCm} cm is the upper end of the 4 to 5 cm standard error reported by Cole and Wright for ages 4 to puberty. Outside those ages the true error is likely larger.</p>
+  <p>Assumed: keeping the same z-score. In real data, children drift a little towards the average. We plan to replace this with the Cole and Wright correlations.</p>
+  <p>Assumed: the range is multiplied by {A.pubertyWidening} for boys aged {A.pubertyLikelyAges.male[0]} to {A.pubertyLikelyAges.male[1]} and girls aged {A.pubertyLikelyAges.female[0]} to {A.pubertyLikelyAges.female[1]}.</p>
+
+  <h2>Mid-parental range (Tanner)</h2>
+  <p>Target = (mother + father + {P.midParentalSexOffsetCm} cm) &divide; 2 for a boy, and (mother + father &minus; {P.midParentalSexOffsetCm} cm) &divide; 2 for a girl. The range is {P.midParentalBandCm} cm either side.</p>
+  <p>On this website the heights are used as typed. In the app, a height marked &ldquo;from memory&rdquo; is corrected first, because people tend to report themselves a little taller than they measure.</p>
+
+  <h2>Khamis-Roche (app only)</h2>
+  <p>Predicted adult height = intercept + a &times; height + b &times; weight + c &times; mid-parent height, in inches and pounds. The four numbers change every half year from age {KR_MIN_AGE} to {KR_MAX_AGE}, and differ for boys and girls.</p>
+  <p>90% range: {P.krHalfWidth90Cm.male} cm either side for boys and {P.krHalfWidth90Cm.female} cm for girls.</p>
+  <div class="note">
+    <p><strong>Not yet verified.</strong> Our table of Khamis-Roche numbers has not been read against the printed 1994 paper and its 1995 correction. Here is what we know:</p>
+    <ul>
+      <li>The intercept, height and mid-parent columns agree between two open copies of the table.</li>
+      <li>The weight column was on two different scales in one of those copies. We use the scale that gives a sensible result for a median child.</li>
+      <li>One cell differs between the copies in the last digit.</li>
+      <li>The 90% errors come from secondary reports. The by-age errors in the paper are not yet read in.</li>
+    </ul>
+    <p>Every cell will be checked against the paper before the app is released.</p>
+  </div>
+  <p>Limits: the method was built on white US children in the Fels Longitudinal Study. It does not use bone age. A bone-age X-ray is more accurate. <a href="/khamis-roche-calculator/">More about the method</a>.</p>
+
+  <h2>Growth after the first period</h2>
+  <p>We use the averages in Gaete 2025 by age at first period: before {P.postMenarche.early.maxAge}, after {P.postMenarche.late.minAge}, and in between. The top of the range is the average plus 1.645 standard deviations.</p>
+  <p>Assumed: after the first year, the remaining growth is spread evenly until {P.postMenarche.yearsToPlateau} years after the first period.</p>
+
+  <h2>Adults</h2>
+  <p>From 18, we show today&rsquo;s height as adult height. For men under {A.maleGrowthDoneAge} the app leaves room for late growth, based on the {P.maleGainAfter18Cm} cm average gain between 18 and 27 in Hulanicka and Kotlarz 1983.</p>
+
+  <h2>Growth rate (app only)</h2>
+  <p>The app works out centimetres per year from two measurements at least {MIN_VELOCITY_INTERVAL_YEARS * 12} months apart. Shorter gaps are too noisy to mean anything.</p>
+
+  <h2>Screening signs</h2>
+  <p>These limits decide when the tools suggest seeing a pediatrician. They are prompts, not a diagnosis.</p>
+  <ul>
+    <li>Height more than {Math.abs(RED_FLAG_LIMITS.shortZ)} standard deviations below average (below about the 3rd percentile).</li>
+    <li>Growth under {RED_FLAG_LIMITS.slowCmPerYear} cm a year from age {RED_FLAG_LIMITS.slowFromAge} to puberty.</li>
+    <li>Projected adult height more than {RED_FLAG_LIMITS.belowFamilyCm} cm below the mid-parental target.</li>
+    <li>No puberty signs by {RED_FLAG_LIMITS.latePubertyAge.female} in girls or {RED_FLAG_LIMITS.latePubertyAge.male} in boys.</li>
+    <li>Puberty signs before {RED_FLAG_LIMITS.earlyPubertyAge.female} in girls or {RED_FLAG_LIMITS.earlyPubertyAge.male} in boys.</li>
+  </ul>
+  <p>The first three follow Barstow and Rerucha 2015. The puberty ages follow the Pediatric Endocrine Society.</p>
+
+  <h2>Published numbers</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {published.map((r) => <tr><th scope="row">{r.what}</th><td>{r.value}</td><td>{r.source}</td><td>{r.status}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Assumed numbers</h2>
+  <p>These are our own choices. No published figure stands behind them yet.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Why, and what replaces it</th></tr></thead>
+      <tbody>
+        {assumed.map((r) => <tr><th scope="row">{r.what}</th><td>{r.value}</td><td>{r.why}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Still to do before release</h2>
+  <ul>
+    <li>Read every Khamis-Roche number against the 1994 paper and the 1995 correction.</li>
+    <li>Replace the assumed range multipliers with the paper&rsquo;s by-age errors.</li>
+    <li>Replace the plain percentile projection with the Cole and Wright 2011 correlations.</li>
+  </ul>
+
+  <h2>Habits</h2>
+  <p>The app also covers everyday habits such as sleep, activity and meals. These support normal growth and health. We do not claim they add height. Sleep targets follow the American Academy of Sleep Medicine. Activity targets follow the World Health Organization.</p>
+</Page>

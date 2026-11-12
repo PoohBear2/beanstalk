@@ -1,0 +1,12 @@
+---
+import type { Sex } from '../lib/calc';
+interface Props { idPrefix: string; sex?: Sex }
+const { idPrefix, sex = 'male' } = Astro.props;
+---
+<fieldset>
+  <legend>Sex <span class="hint">growth charts differ</span></legend>
+  <div class="seg">
+    <label><input type="radio" name="sex" value="male" id={`${idPrefix}-sex-m`} checked={sex === 'male'} /><span>Boy</span></label>
+    <label><input type="radio" name="sex" value="female" id={`${idPrefix}-sex-f`} checked={sex === 'female'} /><span>Girl</span></label>
+  </div>
+</fieldset>

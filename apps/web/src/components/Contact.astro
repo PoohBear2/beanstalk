@@ -1,0 +1,8 @@
+---
+import { config } from '../config';
+---
+{config.contactEmail !== '' ? (
+  <p>Contact: <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></p>
+) : (
+  <p>A contact address will be listed here before the app is released.</p>
+)}

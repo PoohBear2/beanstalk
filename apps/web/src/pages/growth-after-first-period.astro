@@ -1,0 +1,60 @@
+---
+import Page from '../layouts/Page.astro';
+import Calculator from '../components/Calculator.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { PUBLISHED } from '@beanstalk/engine';
+import { config } from '../config';
+import { formatLength } from '../lib/units';
+const name = config.siteName;
+const p = PUBLISHED.postMenarche;
+const description = 'Girls grow about 6.6 cm on average after their first period. See the numbers by age at first period and estimate the growth left.';
+const qa = [
+  { q: 'How much do girls grow after their first period?', a: 'About 6.6 cm (2.6 in) on average. Girls whose first period came before 11 grow about 8 cm more. Girls whose first period came after 13 grow about 4.4 cm more.' },
+  { q: 'How long do girls grow after their first period?', a: 'Growth slows quickly. About 3.8 cm comes in the first year. Girls are essentially done about 4 years after the first period.' },
+  { q: 'Why do girls with an early first period grow more afterwards?', a: 'They reach their first period at a younger age and a shorter height, with more growing time left. It does not mean they end up taller as adults.' },
+  { q: 'Is 2 inches of growth after a first period normal?', a: 'Yes. The average is about 2.6 inches, and there is a wide spread around it. Some girls grow 1 inch more and some grow 4.' },
+  { q: 'What if there is no first period yet?', a: 'Then this page does not apply yet. No signs of puberty by 13 is a reason to see a pediatrician.' },
+];
+---
+<Page
+  title={`How Much Do Girls Grow After First Period? | ${name}`}
+  description={description}
+  path="/growth-after-first-period/"
+  h1="Growth after the first period"
+  lede="Most of a girl's growth comes before her first period. Some comes after. Here is how much, on average."
+  crumbs={[{ name: 'Growth after first period', path: '/growth-after-first-period/' }]}
+  webApp={{ name: `${name} growth after first period calculator`, description }}
+  qa={qa}
+  sources={['gaete', 'cdc', 'pes', 'barstow']}
+>
+  <div class="table-scroll">
+    <table class="nums">
+      <caption>Height gained after the first period (Gaete 2025)</caption>
+      <thead><tr><th scope="col">Age at first period</th><th scope="col">Average growth after</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Before {p.early.maxAge}</th><td>{formatLength(p.early.mean, 'cm')}</td></tr>
+        <tr class="mid"><th scope="row">All girls</th><td>{formatLength(p.typical.mean, 'cm')}</td></tr>
+        <tr><th scope="row">After {p.late.minAge}</th><td>{formatLength(p.late.mean, 'cm')}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>About {formatLength(p.firstYearMean, 'cm')} of this comes in the first year. Girls are essentially done about {p.yearsToPlateau} years after the first period.</p>
+
+  <Calculator kind="menarche" heading="How much is left?" />
+  <p class="small">Nothing you type leaves this page.</p>
+
+  <h2>How the calculator works</h2>
+  <p>It picks the average for your age at first period: before 11, between 11 and 13, or after 13. Then it takes off the share of growth that has usually happened already.</p>
+  <p>The first-year share comes from the study. After the first year, we spread the rest evenly up to 4 years. That even spread is our own assumption. The study does not give year-by-year figures that we could use.</p>
+  <p>The &ldquo;most girls&rdquo; figure is the top of a 90% range, based on the spread in the study.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>These are averages from one study. Any one girl can grow more or less.</li>
+    <li>You need the age at first period to within a few months.</li>
+    <li>It does not use parents&rsquo; heights or the growth rate so far.</li>
+  </ul>
+  <p>See also <a href="/when-do-girls-stop-growing/">when girls stop growing</a> and <a href="/am-i-done-growing/">am I done growing?</a></p>
+
+  <SeeDoctor />
+</Page>

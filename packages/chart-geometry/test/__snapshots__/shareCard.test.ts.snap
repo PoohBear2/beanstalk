@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shareCardLayout > matches the snapshot 1`] = `
+{
+  "footer": {
+    "align": "center",
+    "anchor": {
+      "x": 540,
+      "y": 1712,
+    },
+    "fontSize": 40,
+    "rect": {
+      "height": 64,
+      "width": 888,
+      "x": 96,
+      "y": 1680,
+    },
+  },
+  "height": 1920,
+  "method": {
+    "align": "center",
+    "anchor": {
+      "x": 540,
+      "y": 1004,
+    },
+    "fontSize": 36,
+    "rect": {
+      "height": 56,
+      "width": 888,
+      "x": 96,
+      "y": 976,
+    },
+  },
+  "percentile": {
+    "align": "center",
+    "anchor": {
+      "x": 540,
+      "y": 916,
+    },
+    "fontSize": 48,
+    "rect": {
+      "height": 72,
+      "width": 888,
+      "x": 96,
+      "y": 880,
+    },
+  },
+  "range": {
+    "align": "center",
+    "anchor": {
+      "x": 540,
+      "y": 720,
+    },
+    "fontSize": 144,
+    "rect": {
+      "height": 200,
+      "width": 888,
+      "x": 96,
+      "y": 620,
+    },
+  },
+  "safe": {
+    "height": 1632,
+    "width": 888,
+    "x": 96,
+    "y": 144,
+  },
+  "title": {
+    "align": "center",
+    "anchor": {
+      "x": 540,
+      "y": 240,
+    },
+    "fontSize": 56,
+    "rect": {
+      "height": 80,
+      "width": 888,
+      "x": 96,
+      "y": 200,
+    },
+  },
+  "width": 1080,
+}
+`;

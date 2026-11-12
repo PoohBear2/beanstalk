@@ -1,0 +1,43 @@
+---
+import Page from '../layouts/Page.astro';
+import Calculator from '../components/Calculator.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+const name = config.siteName;
+const description = 'Find a height percentile for ages 2 to 20 on the CDC growth chart. Works in cm or feet and inches, with a live chart.';
+const qa = [
+  { q: 'What does a height percentile mean?', a: 'It is the share of children of the same age and sex who are shorter. A child on the 30th percentile is taller than about 30 in 100 and shorter than about 70 in 100.' },
+  { q: 'What is a normal height percentile?', a: 'Any percentile from the 3rd to the 97th is in the usual range. The 50th is the middle, not a target. A healthy child can sit on the 10th or the 90th for years.' },
+  { q: 'Which growth chart does this use?', a: 'The CDC 2000 stature-for-age chart for ages 2 to 20. It was built from US children. Other countries and the WHO publish their own charts, and those give slightly different percentiles.' },
+  { q: 'Should the percentile stay the same?', a: 'Mostly, from about age 3 until puberty. During puberty children often cross lines for a while, because some start earlier than others. Growing less than 5 cm a year between age 5 and puberty is one of the signs doctors check.' },
+  { q: 'How do I measure height at home?', a: 'No shoes. Heels, bottom and shoulders against a wall. Look straight ahead. Put a flat book on the head, mark the wall, and measure to the mark. Measure twice.' },
+];
+---
+<Page
+  title={`Height Percentile Calculator, Ages 2–20 | ${name}`}
+  description={description}
+  path="/height-percentile/"
+  h1="Height percentile calculator"
+  lede="See where a height sits on the CDC growth chart for a boy or girl aged 2 to 20."
+  crumbs={[{ name: 'Height percentile', path: '/height-percentile/' }]}
+  webApp={{ name: `${name} height percentile calculator`, description }}
+  qa={qa}
+  sources={['cdc', 'barstow']}
+>
+  <Calculator kind="percentile" heading="Check a height" />
+  <p class="small">Nothing you type leaves this page.</p>
+
+  <h2>How the percentile is worked out</h2>
+  <p>The CDC publishes three numbers for every month of age, called L, M and S. M is the middle height. S is the spread. L corrects for a lopsided spread.</p>
+  <p>From these we get a z-score, which says how far a height is from the middle. The z-score is then turned into a percentile. This is the method the CDC describes for its own charts.</p>
+
+  <h2>What a percentile does not tell you</h2>
+  <ul>
+    <li>It does not tell you about health on its own. Short and tall are both normal.</li>
+    <li>It does not tell you adult height. Early and late developers swap places during the teen years.</li>
+    <li>It compares with US children measured between 1963 and 1994. Your country&rsquo;s chart may differ.</li>
+  </ul>
+  <p>For the usual height at one age, see <a href="/average-height/">average height by age</a>. To look ahead, try the <a href="/height-predictor/">height predictor</a>.</p>
+
+  <SeeDoctor />
+</Page>

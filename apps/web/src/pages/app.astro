@@ -1,0 +1,46 @@
+---
+import Page from '../layouts/Page.astro';
+import AppCta from '../components/AppCta.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: `Is the ${name} app free?`, a: 'The app will have free features. The full personal prediction is a paid result. Prices will be shown in the App Store and Google Play.' },
+  { q: 'What do I need to enter?', a: 'Sex, age, height and weight, plus both parents’ heights. Measured heights give a better result than remembered ones.' },
+  { q: 'How accurate is the app?', a: 'It uses the Khamis-Roche method. The published 90% error is about 5.3 cm for boys and 4.3 cm for girls. The app always shows the range, and widens it during puberty.' },
+  { q: 'Will the app make me taller?', a: 'No. The app estimates and tracks. It cannot make you grow taller, and neither can anything else.' },
+  { q: 'When is it out?', a: config.appStoreUrl !== '' || config.playStoreUrl !== '' ? 'It is available now. Use the store links on this page.' : 'It is not released yet. It is coming to iPhone and Android.' },
+];
+---
+<Page
+  title={`The ${name} App: Height Prediction With a Range`}
+  description={`The ${name} app estimates adult height from height, weight and parents' heights, with a 90% range. Data stays on the device.`}
+  path="/app/"
+  h1={`The ${name} app`}
+  lede="One personal estimate of adult height, the range around it, and a growth log that stays on your phone."
+  crumbs={[{ name: 'App', path: '/app/' }]}
+  heroArt
+  qa={qa}
+  sources={['khamisRoche', 'cdc', 'tanner', 'barstow']}
+  cta={false}
+>
+  <AppCta heading="Get the app" text="For teens and parents. iPhone and Android." />
+
+  <h2>What you get</h2>
+  <ul>
+    <li><strong>A personal estimate.</strong> Height, weight and both parents&rsquo; heights go into the Khamis-Roche method. You get one estimate and a 90% range.</li>
+    <li><strong>An honest range.</strong> The range gets wider during puberty and when parents&rsquo; heights are from memory.</li>
+    <li><strong>A growth log.</strong> Add measurements over time. See the growth rate and the percentile curve.</li>
+    <li><strong>Signs to raise with a doctor.</strong> The app points out the screening signs pediatricians use. It does not diagnose.</li>
+    <li><strong>Privacy.</strong> No accounts. Records stay on the device.</li>
+  </ul>
+
+  <h2>What you do not get</h2>
+  <ul>
+    <li>A promise. An estimate can be wrong, and the range says by how much.</li>
+    <li>A growth plan. Nothing in the app adds height.</li>
+    <li>Medical advice. For that, see a pediatrician.</li>
+  </ul>
+
+  <h2>Try the free tools first</h2>
+  <p>The <a href="/height-predictor/">height predictor</a> on this site shows the height percentile, a percentile projection and the mid-parental range. Read <a href="/khamis-roche-calculator/">how the Khamis-Roche method works</a> before you pay for anything.</p>
+</Page>

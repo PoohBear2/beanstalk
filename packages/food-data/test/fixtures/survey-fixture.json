@@ -1,0 +1,1113 @@
+{
+ "SurveyFoods": [
+  {
+   "foodClass": "Survey",
+   "description": "Chicken nuggets, NFS",
+   "foodNutrients": [
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1003,
+      "number": "203",
+      "name": "Protein",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 15.3
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1004,
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 19.8
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1005,
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 15.1
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1008,
+      "number": "208",
+      "name": "Energy",
+      "rank": 1,
+      "unitName": "kcal"
+     },
+     "amount": 302
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1079,
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 0.9
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1087,
+      "number": "301",
+      "name": "Calcium, Ca",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 13
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1089,
+      "number": "303",
+      "name": "Iron, Fe",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0.5
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1095,
+      "number": "309",
+      "name": "Zinc, Zn",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0.6
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1114,
+      "number": "328",
+      "name": "Vitamin D (D2 + D3)",
+      "rank": 1,
+      "unitName": "µg"
+     },
+     "amount": 0.1
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1162,
+      "number": "401",
+      "name": "Vitamin C, total ascorbic acid",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.0
+    }
+   ],
+   "foodAttributes": [
+    {
+     "id": 50,
+     "value": "Moisture change: 0%",
+     "foodAttributeType": {
+      "id": 1002,
+      "name": "Adjustments",
+      "description": "x"
+     }
+    },
+    {
+     "id": 51,
+     "name": "WWEIA Category description",
+     "value": "Chicken patties, nuggets and tenders",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    },
+    {
+     "id": 52,
+     "name": "WWEIA Category number",
+     "value": "2204",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    }
+   ],
+   "foodCode": "24198740",
+   "startDate": "1/1/2021",
+   "endDate": "12/31/2023",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Chicken patties, nuggets and tenders",
+    "wweiaFoodCategoryCode": 3301858
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000005,
+   "foodPortions": [
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 80,
+     "portionDescription": "Quantity not specified",
+     "sequenceNumber": 2
+    },
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 16,
+     "portionDescription": "1 nugget",
+     "sequenceNumber": 1
+    }
+   ],
+   "publicationDate": "10/31/2024",
+   "inputFoods": []
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Milk, reduced fat (2%)",
+   "foodNutrients": [
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1003,
+      "number": "203",
+      "name": "Protein",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 3.36
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1004,
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 1.9
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1005,
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 4.9
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1008,
+      "number": "208",
+      "name": "Energy",
+      "rank": 1,
+      "unitName": "kcal"
+     },
+     "amount": 50
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1079,
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 0
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1087,
+      "number": "301",
+      "name": "Calcium, Ca",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 126
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1089,
+      "number": "303",
+      "name": "Iron, Fe",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1095,
+      "number": "309",
+      "name": "Zinc, Zn",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0.43
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1114,
+      "number": "328",
+      "name": "Vitamin D (D2 + D3)",
+      "rank": 1,
+      "unitName": "µg"
+     },
+     "amount": 1.1
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1162,
+      "number": "401",
+      "name": "Vitamin C, total ascorbic acid",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.0
+    }
+   ],
+   "foodAttributes": [
+    {
+     "id": 0,
+     "value": "two percent milk",
+     "foodAttributeType": {
+      "id": 1001,
+      "name": "Additional Description",
+      "description": "Additional descriptions for the food."
+     },
+     "rank": 2
+    },
+    {
+     "id": 1,
+     "value": "2% milk",
+     "foodAttributeType": {
+      "id": 1001,
+      "name": "Additional Description",
+      "description": "Additional descriptions for the food."
+     },
+     "rank": 1
+    },
+    {
+     "id": 50,
+     "value": "Moisture change: 0%",
+     "foodAttributeType": {
+      "id": 1002,
+      "name": "Adjustments",
+      "description": "x"
+     }
+    },
+    {
+     "id": 51,
+     "name": "WWEIA Category description",
+     "value": "Milk, reduced fat",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    },
+    {
+     "id": 52,
+     "name": "WWEIA Category number",
+     "value": "1004",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    }
+   ],
+   "foodCode": "11112110",
+   "startDate": "1/1/2021",
+   "endDate": "12/31/2023",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Milk, reduced fat",
+    "wweiaFoodCategoryCode": 3301858
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000002,
+   "foodPortions": [
+    {
+     "id": 3,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 244,
+     "portionDescription": "Quantity not specified",
+     "sequenceNumber": 3
+    },
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 244,
+     "portionDescription": "1 cup",
+     "sequenceNumber": 1
+    },
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 30.5,
+     "portionDescription": "1 fl oz",
+     "sequenceNumber": 2
+    }
+   ],
+   "publicationDate": "10/31/2024",
+   "inputFoods": []
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Banana, raw",
+   "foodNutrients": [
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1003,
+      "number": "203",
+      "name": "Protein",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 0.74
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1004,
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 0.29
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1005,
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 23
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1008,
+      "number": "208",
+      "name": "Energy",
+      "rank": 1,
+      "unitName": "kcal"
+     },
+     "amount": 98
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1079,
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 1.7
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1087,
+      "number": "301",
+      "name": "Calcium, Ca",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 5
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1089,
+      "number": "303",
+      "name": "Iron, Fe",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0.4
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1095,
+      "number": "309",
+      "name": "Zinc, Zn",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 0.16
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1114,
+      "number": "328",
+      "name": "Vitamin D (D2 + D3)",
+      "rank": 1,
+      "unitName": "µg"
+     },
+     "amount": 0
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1162,
+      "number": "401",
+      "name": "Vitamin C, total ascorbic acid",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.0
+    }
+   ],
+   "foodAttributes": [
+    {
+     "id": 50,
+     "value": "Moisture change: 0%",
+     "foodAttributeType": {
+      "id": 1002,
+      "name": "Adjustments",
+      "description": "x"
+     }
+    },
+    {
+     "id": 51,
+     "name": "WWEIA Category description",
+     "value": "Bananas",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    },
+    {
+     "id": 52,
+     "name": "WWEIA Category number",
+     "value": "6004",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    }
+   ],
+   "foodCode": "63107010",
+   "startDate": "1/1/2021",
+   "endDate": "12/31/2023",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Bananas",
+    "wweiaFoodCategoryCode": 3301858
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000003,
+   "foodPortions": [
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 126,
+     "portionDescription": "1 banana",
+     "sequenceNumber": 1
+    },
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 150,
+     "portionDescription": "1 cup, sliced",
+     "sequenceNumber": 2
+    },
+    {
+     "id": 3,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 126,
+     "portionDescription": "Quantity not specified",
+     "sequenceNumber": 3
+    }
+   ],
+   "publicationDate": "10/31/2024",
+   "inputFoods": []
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Egg omelet or scrambled egg, NS as to fat",
+   "foodNutrients": [
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1003,
+      "number": "203",
+      "name": "Protein",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 10.4
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1004,
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 14.6
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1005,
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 1.6
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1008,
+      "number": "208",
+      "name": "Energy",
+      "rank": 1,
+      "unitName": "kcal"
+     },
+     "amount": 183
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1079,
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 0
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1087,
+      "number": "301",
+      "name": "Calcium, Ca",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 66
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1089,
+      "number": "303",
+      "name": "Iron, Fe",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.5
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1095,
+      "number": "309",
+      "name": "Zinc, Zn",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.1
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1114,
+      "number": "328",
+      "name": "Vitamin D (D2 + D3)",
+      "rank": 1,
+      "unitName": "µg"
+     },
+     "amount": 1.8
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1162,
+      "number": "401",
+      "name": "Vitamin C, total ascorbic acid",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.0
+    }
+   ],
+   "foodAttributes": [
+    {
+     "id": 50,
+     "value": "Moisture change: 0%",
+     "foodAttributeType": {
+      "id": 1002,
+      "name": "Adjustments",
+      "description": "x"
+     }
+    },
+    {
+     "id": 51,
+     "name": "WWEIA Category description",
+     "value": "Eggs and omelets",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    },
+    {
+     "id": 52,
+     "name": "WWEIA Category number",
+     "value": "2502",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    }
+   ],
+   "foodCode": "32130000",
+   "startDate": "1/1/2021",
+   "endDate": "12/31/2023",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Eggs and omelets",
+    "wweiaFoodCategoryCode": 3301858
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000001,
+   "foodPortions": [
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 61,
+     "portionDescription": "1 egg",
+     "sequenceNumber": 1
+    },
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 220,
+     "portionDescription": "1 cup",
+     "sequenceNumber": 2
+    },
+    {
+     "id": 3,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 122,
+     "portionDescription": "Quantity not specified",
+     "sequenceNumber": 3
+    }
+   ],
+   "publicationDate": "10/31/2024",
+   "inputFoods": []
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Pizza, cheese, from restaurant or fast food, medium crust",
+   "foodNutrients": [
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1003,
+      "number": "203",
+      "name": "Protein",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 11.4
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1004,
+      "number": "204",
+      "name": "Total lipid (fat)",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 9.7
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1005,
+      "number": "205",
+      "name": "Carbohydrate, by difference",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 33.3
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1008,
+      "number": "208",
+      "name": "Energy",
+      "rank": 1,
+      "unitName": "kcal"
+     },
+     "amount": 266
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1079,
+      "number": "291",
+      "name": "Fiber, total dietary",
+      "rank": 1,
+      "unitName": "g"
+     },
+     "amount": 2.3
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1087,
+      "number": "301",
+      "name": "Calcium, Ca",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 188
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1089,
+      "number": "303",
+      "name": "Iron, Fe",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 2.5
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1095,
+      "number": "309",
+      "name": "Zinc, Zn",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.3
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1114,
+      "number": "328",
+      "name": "Vitamin D (D2 + D3)",
+      "rank": 1,
+      "unitName": "µg"
+     },
+     "amount": 0
+    },
+    {
+     "type": "FoodNutrient",
+     "id": 1,
+     "nutrient": {
+      "id": 1162,
+      "number": "401",
+      "name": "Vitamin C, total ascorbic acid",
+      "rank": 1,
+      "unitName": "mg"
+     },
+     "amount": 1.0
+    }
+   ],
+   "foodAttributes": [
+    {
+     "id": 50,
+     "value": "Moisture change: 0%",
+     "foodAttributeType": {
+      "id": 1002,
+      "name": "Adjustments",
+      "description": "x"
+     }
+    },
+    {
+     "id": 51,
+     "name": "WWEIA Category description",
+     "value": "Pizza",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    },
+    {
+     "id": 52,
+     "name": "WWEIA Category number",
+     "value": "3602",
+     "foodAttributeType": {
+      "id": 999,
+      "name": "Attribute",
+      "description": "Generic attributes"
+     }
+    }
+   ],
+   "foodCode": "58106210",
+   "startDate": "1/1/2021",
+   "endDate": "12/31/2023",
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Pizza",
+    "wweiaFoodCategoryCode": 3301858
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000004,
+   "foodPortions": [
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 107,
+     "portionDescription": "1 slice",
+     "sequenceNumber": 1
+    },
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 214,
+     "portionDescription": "Quantity not specified",
+     "sequenceNumber": 2
+    }
+   ],
+   "publicationDate": "10/31/2024",
+   "inputFoods": []
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Bread, white",
+   "foodNutrients": [
+    {
+     "nutrient": {
+      "number": "203",
+      "name": "Protein",
+      "unitName": "g"
+     },
+     "amount": 9.4
+    },
+    {
+     "nutrient": {
+      "id": 1087,
+      "number": "301"
+     },
+     "amount": null
+    },
+    {
+     "nutrient": {
+      "id": 1089,
+      "number": "303"
+     },
+     "amount": 3.4
+    }
+   ],
+   "foodCode": 51101000,
+   "wweiaFoodCategory": {
+    "wweiaFoodCategoryDescription": "Yeast breads",
+    "wweiaFoodCategoryCode": 4202
+   },
+   "dataType": "Survey (FNDDS)",
+   "fdcId": 9000006,
+   "foodPortions": [
+    {
+     "id": 2,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 28,
+     "portionDescription": "1 slice",
+     "sequenceNumber": 2
+    },
+    {
+     "id": 1,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 0,
+     "portionDescription": "1 broken portion",
+     "sequenceNumber": 1
+    },
+    {
+     "gramWeight": 10,
+     "sequenceNumber": 3
+    },
+    {
+     "id": 4,
+     "measureUnit": {
+      "id": 9999,
+      "name": "undetermined",
+      "abbreviation": "undetermined"
+     },
+     "modifier": "10205",
+     "gramWeight": 12,
+     "portionDescription": "  ",
+     "sequenceNumber": 4
+    }
+   ]
+  },
+  {
+   "foodClass": "Survey",
+   "description": "Mystery food, no data",
+   "fdcId": 9000007,
+   "dataType": "Survey (FNDDS)"
+  }
+ ]
+}

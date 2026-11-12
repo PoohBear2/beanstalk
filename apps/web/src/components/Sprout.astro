@@ -1,0 +1,19 @@
+---
+// The site's one character: a bean that has just sprouted. Original drawing.
+interface Props { size?: number; decorative?: boolean }
+const { size = 120, decorative = true } = Astro.props;
+---
+<svg class="sprout" width={size} height={size} viewBox="0 0 120 120" role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : 'A smiling bean with a small green sprout'}>
+  <ellipse cx="60" cy="112" rx="34" ry="5" fill="var(--line)" />
+  <g class="leaf">
+    <path d="M60 80 C58 62 60 48 60 34" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round" />
+    <path d="M60 46 C44 46 34 36 32 20 C48 20 60 30 60 46 Z" fill="var(--leaf)" />
+    <path d="M60 36 C62 20 74 10 90 10 C90 26 78 38 60 36 Z" fill="var(--green)" />
+  </g>
+  <path d="M30 92 C30 76 44 70 60 70 C76 70 90 76 90 92 C90 104 78 110 60 110 C42 110 30 104 30 92 Z" fill="var(--bean)" />
+  <circle cx="49" cy="88" r="3.4" fill="#2a2822" />
+  <circle cx="71" cy="88" r="3.4" fill="#2a2822" />
+  <path d="M52 96 Q60 103 68 96" fill="none" stroke="#2a2822" stroke-width="2.6" stroke-linecap="round" />
+  <circle cx="42" cy="95" r="3.5" fill="var(--sun)" opacity="0.6" />
+  <circle cx="78" cy="95" r="3.5" fill="var(--sun)" opacity="0.6" />
+</svg>

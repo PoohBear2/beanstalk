@@ -1,0 +1,79 @@
+---
+import Page from '../../layouts/Page.astro';
+import Calculator from '../../components/Calculator.astro';
+import SeeDoctor from '../../components/SeeDoctor.astro';
+import { config } from '../../config';
+import { agePages, agePath, medianCm, neighbours, percentileRows, yearlyGrowth, AGE_MIN, AGE_MAX, type AgePage } from '../../lib/ages';
+import { ageContext, ageQa } from '../../lib/ageCopy';
+import { formatCm, formatFtIn, formatLength } from '../../lib/units';
+
+export function getStaticPaths() {
+  return agePages().map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+type Props = AgePage;
+const { sex, age, word } = Astro.props;
+const name = config.siteName;
+const Word = word === 'boy' ? 'Boy' : 'Girl';
+const kids = word === 'boy' ? 'boys' : 'girls';
+const median = medianCm(sex, age);
+const rows = percentileRows(sex, age);
+const growth = yearlyGrowth(sex, age);
+const near = neighbours(sex, age);
+const context = ageContext(sex, age);
+const description = `The average ${age}-year-old ${word} is ${formatCm(median)} (${formatFtIn(median)}) on the CDC chart. See the 3rd to 97th percentile table and check a height.`;
+const ages = Array.from({ length: AGE_MAX - AGE_MIN + 1 }, (_, i) => AGE_MIN + i);
+---
+<Page
+  title={`Average Height of a ${age}-Year-Old ${Word} | ${name}`}
+  description={description}
+  path={agePath(sex, age)}
+  h1={`Average height of a ${age}-year-old ${word}`}
+  lede={`The average ${age}-year-old ${word} is ${formatCm(median)} tall (${formatFtIn(median)}). That is the middle of the CDC growth chart at exactly ${age} years.`}
+  crumbs={[{ name: 'Average height', path: '/average-height/' }, { name: `${age}-year-old ${word}`, path: agePath(sex, age) }]}
+  webApp={{ name: `Height percentile calculator for a ${age}-year-old ${word}`, description: `Check a ${age}-year-old ${word}’s height against the CDC growth chart.` }}
+  qa={ageQa(sex, age)}
+  sources={sex === 'female' && age >= 15 ? ['cdc', 'gaete', 'barstow', 'pes'] : sex === 'male' && age >= 17 ? ['cdc', 'hulanicka', 'barstow', 'pes'] : ['cdc', 'barstow', 'pes']}
+>
+  <div class="table-scroll">
+    <table class="nums">
+      <caption>Height percentiles for {kids} at {age} years (CDC 2000)</caption>
+      <thead><tr><th scope="col">Percentile</th><th scope="col">cm</th><th scope="col">ft and in</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class={r.p === 50 ? 'mid' : undefined}>
+            <th scope="row">{r.p === 50 ? '50th (average)' : `${r.p}${r.p === 3 ? 'rd' : 'th'}`}</th>
+            <td>{formatCm(r.cm)}</td>
+            <td>{formatFtIn(r.cm)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Read it like this: a {age}-year-old {word} who is {formatCm(rows[1]!.cm)} is taller than 10 in 100 {kids} the same age. One who is {formatCm(rows[5]!.cm)} is taller than 90 in 100.</p>
+
+  <h2>Growth around age {age}</h2>
+  <ul>
+    {growth.before !== null && <li>From {age - 1} to {age}, the CDC median rises {formatLength(growth.before, 'cm')}.</li>}
+    {growth.after !== null && <li>From {age} to {age + 1}, the CDC median rises {formatLength(growth.after, 'cm')}.</li>}
+  </ul>
+  {context.map((t) => <p>{t}</p>)}
+
+  <Calculator kind="percentile" heading={`Check a ${age}-year-old's height`} sex={sex} years={age} highlightAge={age} />
+  <p class="small">The shaded band is age {age}. The green dot is the average. Your own point shows in orange. Nothing you type leaves this page.</p>
+
+  <h2>About these numbers</h2>
+  <p>The table uses the CDC 2000 height-for-age chart. It was built from US children measured between 1963 and 1994. It shows height at exactly {age} years. A child who is {age} and a half will be a bit taller, so add months in the calculator.</p>
+  <p>Average does not mean ideal. Any height from the 3rd to the 97th percentile is in the usual range.</p>
+
+  <nav class="pager" aria-label="Nearby ages">
+    {near.prev ? <a href={agePath(near.prev.sex, near.prev.age)}>&larr; {near.prev.age}-year-old {near.prev.word}</a> : <span></span>}
+    <a href={agePath(near.other.sex, near.other.age)}>{near.other.age}-year-old {near.other.word}</a>
+    {near.next ? <a href={agePath(near.next.sex, near.next.age)}>{near.next.age}-year-old {near.next.word} &rarr;</a> : <span></span>}
+  </nav>
+  <h2>All ages for {kids}</h2>
+  <ul class="age-grid">
+    {ages.map((a) => <li><a href={agePath(sex, a)} aria-current={a === age ? 'page' : undefined}>Age {a}</a></li>)}
+  </ul>
+
+  <SeeDoctor />
+</Page>

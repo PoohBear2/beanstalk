@@ -1,0 +1,41 @@
+import { router } from 'expo-router';
+import { View } from 'react-native';
+import { Character } from '@/design/Character';
+import { Big, Button, Card, Label, Screen, Text, Title } from '@/design/ui';
+import { METHOD_NAME, NOTE_TEXT } from '@/features/growth/copy';
+import { ShareCard } from '@/features/growth/ShareCard';
+import { useGrowth } from '@/features/growth/useGrowth';
+import { useApp } from '@/state/store';
+import { formatHeight, formatPercentile, formatRange } from '@/state/units';
+
+export default function Result() {
+  const app = useApp();
+  const g = useGrowth();
+  if (!g) return null;
+  if (!app.unlocked) { router.replace('/paywall'); return null; }
+  const p = g.prediction;
+  const child = app.active?.role === 'child';
+  return (
+    <Screen footer={<><Button testID="result-continue" label="Continue" onPress={() => router.replace('/(tabs)/today')} /><Button kind="ghost" testID="result-method" label="How this is worked out" onPress={() => router.push('/method')} /></>}>
+      <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={150} stage={4} mood="cheer" /> : null}</View>
+      <Title>{child ? `${app.active?.name}'s adult height` : 'Your adult height'}</Title>
+      {p ? (
+        <>
+          <Card tone="green">
+            <Label>Most likely range (9 in 10)</Label>
+            <Big testID="result-range" style={{ fontSize: 44, lineHeight: 50 }}>{formatRange(p.lowCm, p.highCm, app.unit)}</Big>
+            <Text>Most likely about <Text testID="result-point" style={{ fontWeight: '800' }}>{formatHeight(p.pointCm, app.unit)}</Text>.</Text>
+          </Card>
+          <Card>
+            <Label>Method</Label>
+            <Text>{METHOD_NAME[p.method]}</Text>
+            {p.notes.map((n) => <Text key={n} soft>{NOTE_TEXT[n]}</Text>)}
+            {p.midParental ? <Text soft>From parents' heights alone: {formatRange(p.midParental.lowCm, p.midParental.highCm, app.unit)}.</Text> : null}
+          </Card>
+          <Text soft>An estimate, not a promise. Genes decide most of it.</Text>
+          <ShareCard range={formatRange(p.lowCm, p.highCm, app.unit)} percentile={p.percentileNow !== undefined ? formatPercentile(p.percentileNow) : undefined} method={METHOD_NAME[p.method]} />
+        </>
+      ) : <Card><Text>Add a height to see an estimate.</Text></Card>}
+    </Screen>
+  );
+}

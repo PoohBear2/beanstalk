@@ -1,0 +1,16 @@
+---
+interface Props { heading?: string }
+const { heading = 'When to see a pediatrician' } = Astro.props;
+---
+<section>
+  <h2>{heading}</h2>
+  <p>This site is not medical advice. These are screening signs doctors use. Any one of them is a good reason to book a visit and bring your height records.</p>
+  <ul>
+    <li>Height is below the 3rd percentile for age (about 2 standard deviations below average).</li>
+    <li>Growth is slower than 5 cm (2 in) a year between age 5 and the start of puberty.</li>
+    <li>The projected adult height is more than 10 cm (4 in) below the mid-parental target.</li>
+    <li>No signs of puberty by 13 in girls or 14 in boys.</li>
+    <li>Signs of puberty before 8 in girls or before 9 in boys.</li>
+  </ul>
+  <p>Most children with one of these signs are healthy. A doctor can check, and a hand X-ray for bone age tells more than any calculator.</p>
+</section>

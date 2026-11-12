@@ -1,0 +1,46 @@
+---
+import Page from '../layouts/Page.astro';
+import Calculator from '../components/Calculator.astro';
+import Habits from '../components/Habits.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+const name = config.siteName;
+const description = 'Free height predictor for ages 2 to 20. See the CDC percentile today, a projected adult range and the mid-parental range, with honest limits.';
+const qa = [
+  { q: 'How tall will I be?', a: 'Nobody can say exactly. If you stay on the same CDC percentile, you end up near that percentile as an adult. This tool shows that height with a 90% range of about 8 cm either side, wider during puberty.' },
+  { q: 'How tall will my child be?', a: 'Two free clues help. The mid-parental range shows where most children of parents your height end up. The percentile projection shows where today’s height points. When both agree, the estimate is firmer.' },
+  { q: 'How accurate is a height predictor?', a: 'Percentile-based prediction has a standard error of 4 to 5 cm from age 4 to puberty. The Khamis-Roche method, used in the app, is within about 5.3 cm for 9 in 10 boys and 4.3 cm for 9 in 10 girls.' },
+  { q: 'Why is the range so wide?', a: 'Children start puberty at different ages. An early developer is tall for age now and stops sooner. A late developer is short for age now and grows for longer. A single height cannot tell them apart.' },
+  { q: 'Is this the same as the app?', a: `No. This page keeps today's percentile to adulthood. The ${name} app also uses weight and both parents' heights together, and gives one estimate with a narrower range.` },
+];
+---
+<Page
+  title={`Height Predictor: How Tall Will I Be? | ${name}`}
+  description={description}
+  path="/height-predictor/"
+  h1="Height predictor"
+  lede="How tall will I be? How tall will my child be? Enter a height and age to see what the growth charts say, and how sure they are."
+  crumbs={[{ name: 'Height predictor', path: '/height-predictor/' }]}
+  webApp={{ name: `${name} height predictor`, description }}
+  qa={qa}
+  sources={['cdc', 'coleWright', 'tanner', 'khamisRoche', 'barstow', 'aasm', 'who']}
+>
+  <Calculator kind="predictor" heading="Your numbers" />
+  <p class="small">The orange dot is today. The orange bar at age 20 is the projected range. Nothing you type leaves this page.</p>
+
+  <h2>How to read the results</h2>
+  <h3>Height percentile today</h3>
+  <p>The percentile compares a height with other children of the same age and sex. The 60th percentile means taller than about 60 in 100. It uses the CDC 2000 growth chart.</p>
+  <h3>If today&rsquo;s percentile holds</h3>
+  <p>Children tend to stay near the same percentile line as they grow. This result follows that line to age 20. The 90% range comes from a published error of 4 to 5 cm for this kind of prediction.</p>
+  <p>The range is wide on purpose. During the usual puberty years it is 25% wider, because timing matters most then. That widening is our own choice, not a published figure.</p>
+  <h3>Mid-parental range</h3>
+  <p>Tall parents tend to have tall children. The <a href="/mid-parental-height-calculator/">mid-parental formula</a> averages the parents&rsquo; heights, adds 6.5 cm for a boy or takes off 6.5 cm for a girl, and gives a range of 8.5 cm either side.</p>
+
+  <h2>What the app adds</h2>
+  <p>The free results above use one clue at a time. The {name} app uses four together: height, weight, and both parents&rsquo; heights. That is the Khamis-Roche method. It was built to predict adult height without an X-ray.</p>
+  <p>Its published 90% error is about 5.3 cm for boys and 4.3 cm for girls. Read <a href="/khamis-roche-calculator/">how the method works and where it falls short</a>.</p>
+
+  <Habits />
+  <SeeDoctor />
+</Page>

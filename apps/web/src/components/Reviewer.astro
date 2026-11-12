@@ -1,0 +1,10 @@
+---
+// Shown only when src/config.ts names a real reviewer. Never fill this with a made-up person.
+import { config } from '../config';
+const r = config.reviewer;
+---
+{r && (
+  <aside class="reviewer" aria-label="Medical review">
+    <p><strong>Medically reviewed by</strong> <a href={r.url} rel="noopener">{r.name}</a>, {r.credentials}. Last reviewed <time datetime={r.reviewedOn}>{r.reviewedOn}</time>.</p>
+  </aside>
+)}

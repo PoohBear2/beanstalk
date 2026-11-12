@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Habits from '../components/Habits.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: 'How do I know if I am done growing?', a: 'The clearest sign at home is no change in height over a full year, measured the same way. The only sure test is an X-ray that shows the growth plates have closed. A doctor decides if that is needed.' },
+  { q: 'How much do girls grow after their first period?', a: 'About 6.6 cm on average. It is about 8 cm if the first period came before 11, and about 4.4 cm if it came after 13. Growth is essentially done about 4 years after the first period.' },
+  { q: 'Do boys grow after their voice breaks?', a: 'Yes, usually. The voice breaks late in puberty, at 13.6 to 14.2 years on average. The fastest growth is mostly over by then, but growth usually goes on at a slower rate.' },
+  { q: 'Can you grow after 18?', a: 'A little, sometimes. In one long study, men gained 2.1 cm on average between 18 and 27. Most of that was in men who matured late. Most women are done before 18.' },
+  { q: 'Can I still grow after my growth plates close?', a: 'No. Once the growth plates have closed, you will not grow taller. Stretching, hanging and supplements do not reopen them.' },
+];
+---
+<Page
+  title={`Am I Done Growing? Signs Growth Is Ending | ${name}`}
+  description="Signs that height growth is finishing in girls and boys, how much growth is usually left, and when to see a doctor."
+  path="/am-i-done-growing/"
+  h1="Am I done growing?"
+  lede="Growth slows down before it stops. These are the signs that the end is near, and the numbers behind them."
+  crumbs={[{ name: 'Am I done growing?', path: '/am-i-done-growing/' }]}
+  qa={qa}
+  sources={['gaete', 'hulanicka', 'cdc', 'barstow', 'pes', 'aasm', 'who']}
+>
+  <h2>Signs for everyone</h2>
+  <ul>
+    <li><strong>Your height has stopped changing.</strong> Measure every three to six months, at the same time of day. No change over a year means growth is finished or nearly finished.</li>
+    <li><strong>Puberty is complete.</strong> Height growth ends at the end of puberty, when the growth plates in the long bones close.</li>
+  </ul>
+  <p>People are a little taller in the morning than in the evening. So always measure at the same time of day.</p>
+
+  <h2>Signs in girls</h2>
+  <p>The first period is the most useful marker. The fastest growth comes before it. After it, growth slows down.</p>
+  <ul>
+    <li>Girls grow about 6.6 cm (2.6 in) on average after their first period.</li>
+    <li>If the first period came before 11, the average is about 8 cm (3.2 in).</li>
+    <li>If it came after 13, the average is about 4.4 cm (1.7 in).</li>
+    <li>Girls are essentially done about 4 years after the first period.</li>
+  </ul>
+  <p>These are averages from one 2025 study. Try the <a href="/growth-after-first-period/">growth after first period calculator</a>, or read <a href="/when-do-girls-stop-growing/">when girls stop growing</a>.</p>
+
+  <h2>Signs in boys</h2>
+  <ul>
+    <li><strong>Voice break.</strong> This is a late-puberty sign. On average it happens at 13.6 to 14.2 years. After it, the fastest growth is mostly over, but growth goes on.</li>
+    <li><strong>After 18.</strong> In one long study, men gained 2.1 cm (0.8 in) on average between 18 and 27. Most of that gain was in late developers.</li>
+  </ul>
+  <p>More detail: <a href="/when-do-boys-stop-growing/">when boys stop growing</a>.</p>
+
+  <h2>What you can check today</h2>
+  <p>The <a href="/height-percentile/">height percentile calculator</a> shows where you are on the growth chart. The <a href="/height-predictor/">height predictor</a> shows the adult range that percentile points to.</p>
+
+  <Habits heading="Can I do anything to keep growing?" />
+  <SeeDoctor heading="When to see a doctor" />
+</Page>

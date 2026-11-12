@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Contact from '../components/Contact.astro';
+import { config } from '../config';
+const name = config.siteName;
+const qa = [
+  { q: `Who makes ${name}?`, a: config.reviewer ? `${name} is a small independent project. We are not doctors. The medical reviewer is named at the foot of each page.` : `${name} is a small independent project. We are not doctors, and no doctor has reviewed this site yet. If that changes, the reviewer will be named on each page.` },
+  { q: `How does ${name} make money?`, a: 'The website tools are free. The app will charge for the full personal prediction. There are no ads and we do not sell data.' },
+  { q: 'Can I trust the numbers?', a: 'Check them. Every method and number is listed on the methodology page with its source, and we say which ones are not yet verified.' },
+];
+---
+<Page
+  title={`About ${name}`}
+  description={`What ${name} is, what it is not, and the rules we follow: honest ranges, real sources, no growth promises.`}
+  path="/about/"
+  h1={`About ${name}`}
+  lede="Height tools for teens and parents that say what is known, what is a guess, and what nobody can know."
+  crumbs={[{ name: 'About', path: '/about/' }]}
+  qa={qa}
+  sources={['cdc', 'khamisRoche', 'tanner']}
+>
+  <h2>What {name} is</h2>
+  <p>{name} is a height-prediction app for iPhone and Android, plus this website of free tools. Both use the same calculation code.</p>
+  <p>The app gives one personal estimate with a 90% range. The website gives the height percentile, a percentile projection and the mid-parental range for free.</p>
+
+  <h2>Our rules</h2>
+  <ul>
+    <li><strong>Ranges, not single numbers.</strong> An estimate without its error is misleading.</li>
+    <li><strong>Real sources.</strong> Every method is from published research. We list each one. See <a href="/methodology/">the methodology</a>.</li>
+    <li><strong>No growth promises.</strong> We do not sell a way to get taller, because there is none. Sleep, food and activity support normal growth and health. That is all we say about them.</li>
+    <li><strong>No made-up trust signals.</strong> No invented reviews, ratings, experts or download counts.</li>
+    <li><strong>Your data stays with you.</strong> See <a href="/privacy/">privacy</a>.</li>
+  </ul>
+
+  <h2>What {name} is not</h2>
+  <p>It is not medical advice and not a diagnosis. A calculator cannot see a child. If growth worries you, see a pediatrician.</p>
+
+  <h2>Contact</h2>
+  <Contact />
+</Page>

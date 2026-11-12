@@ -1,0 +1,51 @@
+---
+// A calculator shell. `kind` picks the fields; src/scripts/calc.ts does the sums in the browser.
+import UnitToggle from './UnitToggle.astro';
+import HeightField from './HeightField.astro';
+import AgeField from './AgeField.astro';
+import SexField from './SexField.astro';
+import Chart from './Chart.astro';
+import type { Sex } from '../lib/calc';
+
+interface Props {
+  kind: 'percentile' | 'predictor' | 'midparental' | 'menarche';
+  heading: string;
+  sex?: Sex;
+  years?: number;
+  highlightAge?: number;
+}
+const { kind, heading, sex = 'male', years, highlightAge } = Astro.props;
+const id = kind;
+const hasChart = kind === 'percentile' || kind === 'predictor';
+const empty = {
+  percentile: 'Enter an age from 2 to 20 and a height to see the percentile.',
+  predictor: 'Enter an age from 2 to 20 and a height to see the results.',
+  midparental: 'Enter both parents’ heights to see the range.',
+  menarche: 'Enter the three numbers to see the expected growth left.',
+}[kind];
+---
+<section class="calc" data-calc={kind} aria-labelledby={`${id}-h`}>
+  <div class="calc-head">
+    <h2 id={`${id}-h`}>{heading}</h2>
+    <UnitToggle />
+  </div>
+  <form novalidate>
+    <div class="fields">
+      {kind !== 'menarche' && <SexField idPrefix={id} sex={sex} />}
+      {(kind === 'percentile' || kind === 'predictor') && <AgeField idPrefix={id} name="age" label="Age" hint="2 to 20" years={years} />}
+      {kind === 'menarche' && <AgeField idPrefix={id} name="menarche" label="Age at first period" hint="years and months" />}
+      {kind === 'menarche' && <AgeField idPrefix={id} name="age" label="Age now" />}
+      {kind !== 'midparental' && <HeightField idPrefix={id} name="height" label="Height now" />}
+      {(kind === 'predictor' || kind === 'midparental') && <HeightField idPrefix={id} name="mother" label="Mother's height" hint={kind === 'predictor' ? 'optional' : undefined} />}
+      {(kind === 'predictor' || kind === 'midparental') && <HeightField idPrefix={id} name="father" label="Father's height" hint={kind === 'predictor' ? 'optional' : undefined} />}
+    </div>
+  </form>
+  <div class="result" data-result aria-live="polite">
+    <p class="result-empty">{empty}</p>
+  </div>
+  <noscript><p class="note">This calculator needs JavaScript. The tables and explanations on this site work without it.</p></noscript>
+  {hasChart && <Chart sex={sex} highlightAge={highlightAge} />}
+</section>
+<script>
+  import '../scripts/calc.ts';
+</script>

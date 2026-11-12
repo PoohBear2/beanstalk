@@ -1,0 +1,24 @@
+---
+import { config } from '../config';
+interface Props { heading?: string; text?: string }
+const {
+  heading = `What the ${config.siteName} app adds`,
+  text = 'The app gives one personal estimate with a 90% range. It uses height, weight and both parents’ heights together. It also keeps a growth log on your device.',
+} = Astro.props;
+const stores = [
+  { url: config.appStoreUrl, label: 'Get it for iPhone' },
+  { url: config.playStoreUrl, label: 'Get it for Android' },
+].filter((s) => s.url !== '');
+---
+<aside class="cta" aria-label="The app">
+  <h2>{heading}</h2>
+  <p>{text}</p>
+  {stores.length > 0 ? (
+    <div class="btn-row">
+      {stores.map((s) => <a class="btn" href={s.url} rel="noopener">{s.label}</a>)}
+    </div>
+  ) : (
+    <p><span class="soon">Coming soon to iPhone and Android</span></p>
+  )}
+  <p class="small">An estimate is not a promise. Nothing in the app or on this site makes anyone taller.</p>
+</aside>

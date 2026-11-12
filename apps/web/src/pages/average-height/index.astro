@@ -1,0 +1,42 @@
+---
+import Page from '../../layouts/Page.astro';
+import { config } from '../../config';
+import { AGE_MAX, AGE_MIN, agePath, medianCm } from '../../lib/ages';
+import { formatCm, formatFtIn } from '../../lib/units';
+const name = config.siteName;
+const ages = Array.from({ length: AGE_MAX - AGE_MIN + 1 }, (_, i) => AGE_MIN + i);
+const girlsTaller = ages.filter((a) => a >= 8 && medianCm('female', a) > medianCm('male', a));
+const qa = [
+  { q: 'What is the average height by age?', a: 'It is the 50th percentile on a growth chart: half of children that age are taller and half are shorter. This table uses the CDC 2000 chart for the United States.' },
+  { q: 'Are boys or girls taller?', a: `They are about the same height until puberty. Girls start their growth spurt earlier. On this chart the median girl is taller than the median boy at ${girlsTaller.join(', ')}. Boys grow for longer and end up taller on average.` },
+  { q: 'Is the average the height a child should be?', a: 'No. The average is the middle, not a goal. Anywhere from the 3rd to the 97th percentile is in the usual range.' },
+];
+---
+<Page
+  title={`Average Height by Age: Boys and Girls 2–20 | ${name}`}
+  description="Average height for boys and girls at every age from 2 to 20, from the CDC growth chart, in cm and feet and inches."
+  path="/average-height/"
+  h1="Average height by age"
+  lede="The middle height for boys and girls at every age from 2 to 20, from the CDC growth chart. Pick an age for the full percentile table."
+  crumbs={[{ name: 'Average height', path: '/average-height/' }]}
+  qa={qa}
+  sources={['cdc']}
+>
+  <div class="table-scroll">
+    <table class="nums">
+      <caption>CDC median height at each birthday</caption>
+      <thead><tr><th scope="col">Age</th><th scope="col">Boys</th><th scope="col">Girls</th></tr></thead>
+      <tbody>
+        {ages.map((a) => (
+          <tr>
+            <th scope="row">{a}</th>
+            <td><a href={agePath('male', a)}>{formatCm(medianCm('male', a))}</a> ({formatFtIn(medianCm('male', a))})</td>
+            <td><a href={agePath('female', a)}>{formatCm(medianCm('female', a))}</a> ({formatFtIn(medianCm('female', a))})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>These figures come from US children measured between 1963 and 1994. Averages in other countries, and in the US today, can differ a little.</p>
+  <p>To check one child&rsquo;s height, use the <a href="/height-percentile/">height percentile calculator</a>.</p>
+</Page>

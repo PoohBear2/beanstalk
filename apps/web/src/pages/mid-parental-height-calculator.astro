@@ -1,0 +1,62 @@
+---
+import Page from '../layouts/Page.astro';
+import Calculator from '../components/Calculator.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+import { familyRange } from '../lib/calc';
+import { formatHeight } from '../lib/units';
+const name = config.siteName;
+const description = 'Mid-parental height calculator using the Tanner formula. Enter both parents’ heights to see the target height and the range around it.';
+const exBoy = familyRange('male', 165, 178);
+const exGirl = familyRange('female', 165, 178);
+const qa = [
+  { q: 'What is mid-parental height?', a: 'It is the adult height that the parents’ heights point to. Add the two heights. Add 13 cm for a boy or take off 13 cm for a girl. Then halve the result.' },
+  { q: 'How accurate is the mid-parental height formula?', a: 'Not very, for one child. The usual range is 8.5 cm above or below the target. Most children land inside that range, and a few land outside it. Brothers and sisters often differ by several centimetres.' },
+  { q: 'Why add or take off 13 cm?', a: 'Adult men are about 13 cm taller than adult women on average. The formula shifts the mother’s height up for a son, or the father’s height down for a daughter, before averaging.' },
+  { q: 'What if I only know one parent’s height?', a: 'The formula needs both. With one parent missing, use the height percentile and the percentile projection instead.' },
+  { q: 'Should parents be measured?', a: 'Yes, if you can. People often remember being a little taller than they measure. Measure without shoes, against a wall.' },
+];
+---
+<Page
+  title={`Mid-Parental Height Calculator (Tanner) | ${name}`}
+  description={description}
+  path="/mid-parental-height-calculator/"
+  h1="Mid-parental height calculator"
+  lede="Parents' heights give a first, rough idea of a child's adult height. Here is the formula, the range and its limits."
+  crumbs={[{ name: 'Mid-parental height', path: '/mid-parental-height-calculator/' }]}
+  webApp={{ name: `${name} mid-parental height calculator`, description }}
+  qa={qa}
+  sources={['tanner', 'barstow', 'cdc']}
+>
+  <Calculator kind="midparental" heading="Parents' heights" />
+
+  <h2>The formula</h2>
+  <div class="card">
+    <p><strong>Boy:</strong> (mother + father + 13 cm) &divide; 2</p>
+    <p><strong>Girl:</strong> (mother + father &minus; 13 cm) &divide; 2</p>
+    <p><strong>Range:</strong> 8.5 cm above and below the target.</p>
+  </div>
+  <p>In inches: add or take off 5 inches, halve, and allow about 3.3 inches either side.</p>
+  <p>This is the Tanner method. Doctors call the result the target height.</p>
+
+  <h2>A worked example</h2>
+  <p>The mother is 165 cm. The father is 178 cm.</p>
+  <ul>
+    <li>A son: (165 + 178 + 13) &divide; 2 = {formatHeight(exBoy.targetCm, 'cm')}. Range: {formatHeight(exBoy.lowCm, 'cm')} to {formatHeight(exBoy.highCm, 'cm')}.</li>
+    <li>A daughter: (165 + 178 &minus; 13) &divide; 2 = {formatHeight(exGirl.targetCm, 'cm')}. Range: {formatHeight(exGirl.lowCm, 'cm')} to {formatHeight(exGirl.highCm, 'cm')}.</li>
+  </ul>
+
+  <h2>The error band</h2>
+  <p>The band of 8.5 cm either side runs from about the 3rd to the 97th percentile for children of those parents. That is a spread of 17 cm, or almost 7 inches. So the formula narrows things down, but not by much.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>It ignores the child. A child&rsquo;s own height and growth so far say more than the parents do.</li>
+    <li>It works less well when the parents&rsquo; heights are very different, or when both are very tall or very short. Children of very tall or very short parents tend to end up closer to average than the formula says.</li>
+    <li>It assumes both parents reached their full height. Illness or poor nutrition in a parent&rsquo;s childhood breaks that.</li>
+    <li>Remembered heights are often a bit too tall.</li>
+  </ul>
+  <p>The <a href="/height-predictor/">height predictor</a> puts this range next to the child&rsquo;s own percentile. The {name} app combines parents, height and weight in one estimate.</p>
+
+  <SeeDoctor />
+</Page>

@@ -1,0 +1,13 @@
+---
+interface Props { name: string; label: string; hint?: string; idPrefix: string; years?: number }
+const { name, label, hint, idPrefix, years } = Astro.props;
+const id = `${idPrefix}-${name}`;
+---
+<fieldset data-age={name}>
+  <legend>{label} {hint && <span class="hint">{hint}</span>}</legend>
+  <div class="inputs">
+    <label><span class="sr">{label}, years</span><input type="text" inputmode="numeric" autocomplete="off" id={`${id}-y`} name={`${name}-y`} value={years} aria-describedby={`${id}-err`} /><span class="unit" aria-hidden="true">yr</span></label>
+    <label><span class="sr">{label}, extra months</span><input type="text" inputmode="numeric" autocomplete="off" id={`${id}-m`} name={`${name}-m`} aria-describedby={`${id}-err`} /><span class="unit" aria-hidden="true">mo</span></label>
+  </div>
+  <p class="field-error" id={`${id}-err`} data-error={name}></p>
+</fieldset>

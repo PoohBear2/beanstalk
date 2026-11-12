@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import MedianTable from '../components/MedianTable.astro';
+import Habits from '../components/Habits.astro';
+import SeeDoctor from '../components/SeeDoctor.astro';
+import { config } from '../config';
+import { ageWhenMedianGainUnder, fastestTeenYear, medianCm } from '../lib/ages';
+import { formatLength, formatHeight } from '../lib/units';
+const name = config.siteName;
+const slowAge = ageWhenMedianGainUnder('male', 1);
+const peak = fastestTeenYear('male');
+const adult = medianCm('male', 20);
+const at16 = medianCm('male', 16);
+const qa = [
+  { q: 'At what age do boys stop growing?', a: `Most boys are close to adult height by ${slowAge} or ${slowAge + 1}. On the CDC chart the median boy gains less than 1 cm a year after ${slowAge}. Late developers can keep growing into their early twenties.` },
+  { q: 'Do boys grow after 16?', a: `Usually yes, a little. The CDC median for boys is ${formatHeight(at16, 'cm')} at 16 and ${formatHeight(adult, 'cm')} at 20. That is ${formatLength(adult - at16, 'cm')} more. A late developer can gain much more than that.` },
+  { q: 'Do boys grow after 18?', a: 'Some do. In one long study, men gained 2.1 cm on average between 18 and 27. Most of that gain was in men who matured late.' },
+  { q: 'When is the growth spurt in boys?', a: `On the CDC chart the median boy grows fastest between ${peak.fromAge} and ${peak.fromAge + 1}. One boy’s own spurt can come a couple of years earlier or later.` },
+  { q: 'Does the voice breaking mean growth is over?', a: 'No. The voice breaks late in puberty, at 13.6 to 14.2 years on average. The fastest growth is mostly over by then, but slower growth goes on.' },
+];
+---
+<Page
+  title={`When Do Boys Stop Growing? | ${name}`}
+  description={`Most boys are close to adult height by ${slowAge} to ${slowAge + 1}. See CDC numbers by age, the signs growth is ending, and what happens after 18.`}
+  path="/when-do-boys-stop-growing/"
+  h1="When do boys stop growing?"
+  lede={`Most boys are close to their adult height by ${slowAge} or ${slowAge + 1}. Late developers keep going for longer.`}
+  crumbs={[{ name: 'When do boys stop growing?', path: '/when-do-boys-stop-growing/' }]}
+  qa={qa}
+  sources={['cdc', 'hulanicka', 'pes', 'barstow', 'aasm', 'who']}
+>
+  <h2>What the growth chart shows</h2>
+  <p>The table shows the middle height for boys on the CDC chart. The last column shows how much that middle height rose in the year before.</p>
+  <MedianTable sex="male" from={11} to={20} />
+  <p>The fastest year on the chart is {peak.fromAge} to {peak.fromAge + 1}, at about {formatLength(peak.cm, 'cm')}. After {slowAge}, the middle height rises by less than 1 cm a year.</p>
+  <p>The chart is an average of many boys. One boy&rsquo;s own spurt is sharper than the average and can come earlier or later.</p>
+
+  <h2>Timing matters more than age</h2>
+  <p>Puberty in boys usually starts between 9 and 14. A boy who starts early finishes early. A boy who starts late can still be growing at 18 or 19.</p>
+  <p>So &ldquo;when do boys stop growing&rdquo; depends on when puberty began. Late developers are short for their age for a while and then catch up.</p>
+
+  <h2>Signs that growth is ending</h2>
+  <ul>
+    <li>The voice has broken. This is a late-puberty sign. On average it happens at 13.6 to 14.2 years.</li>
+    <li>Height has changed by less than 1 cm over a full year.</li>
+  </ul>
+
+  <h2>After 18</h2>
+  <p>In one long study, men gained 2.1 cm (0.8 in) on average between 18 and 27. Most of that was in late developers. Many men gained nothing.</p>
+  <p>Check where a height sits today with the <a href="/height-percentile/">height percentile calculator</a>, or look ahead with the <a href="/height-predictor/">height predictor</a>. See also <a href="/am-i-done-growing/">am I done growing?</a></p>
+
+  <Habits />
+  <SeeDoctor />
+</Page>
