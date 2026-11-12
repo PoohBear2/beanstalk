@@ -11,7 +11,7 @@ export default function Me() {
 
   const remove = () => {
     if (!p) return;
-    Alert.alert(`Delete ${p.name}?`, 'Every measurement and log for this profile is removed from this phone. This cannot be undone.', [
+    Alert.alert(`Delete ${p.name}?`, 'All its data leaves this phone for good.', [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Delete', style: 'destructive', onPress: () => void deleteProfile(app.db, p.id).then(async () => { await app.refresh(); if (app.profiles.length <= 1) router.replace('/onboarding'); }) },
     ]);
@@ -55,7 +55,7 @@ export default function Me() {
 
       <Card>
         <Label>Your data</Label>
-        <Text soft>Everything stays on this phone. There is no account.</Text>
+        <Text soft>Stays on this phone. No account.</Text>
         <Row><View style={{ flex: 1 }}><Button kind="ghost" testID="delete-profile" label="Delete this profile" onPress={remove} /></View></Row>
       </Card>
     </Screen>

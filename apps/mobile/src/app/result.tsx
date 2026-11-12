@@ -22,7 +22,7 @@ export default function Result() {
       {p ? (
         <>
           <Card tone="green">
-            <Label>Most likely range (9 in 10)</Label>
+            <Label>9-in-10 range</Label>
             <Big testID="result-range" style={{ fontSize: 44, lineHeight: 50 }}>{formatRange(p.lowCm, p.highCm, app.unit)}</Big>
             <Text>Most likely about <Text testID="result-point" style={{ fontWeight: '800' }}>{formatHeight(p.pointCm, app.unit)}</Text>.</Text>
           </Card>

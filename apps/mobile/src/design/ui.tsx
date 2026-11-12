@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { font, radius, space, useColors } from './theme';
+import { CONTENT_MAX, font, radius, space, useColors } from './theme';
 
 const family = Platform.OS === 'ios' ? { fontFamily: font.rounded } : {};
 
@@ -107,8 +107,8 @@ export function Row({ children, style }: { children: ReactNode; style?: StylePro
 }
 
 const styles = StyleSheet.create({
-  body: { padding: space.l, gap: space.m },
-  footer: { paddingHorizontal: space.l, paddingBottom: space.m, paddingTop: space.s, gap: space.s },
+  body: { padding: space.l, gap: space.m, width: '100%', maxWidth: CONTENT_MAX, alignSelf: 'center' },
+  footer: { paddingHorizontal: space.l, paddingBottom: space.m, paddingTop: space.s, gap: space.s, width: '100%', maxWidth: CONTENT_MAX, alignSelf: 'center' },
 });
 
 export function TextField({ value, onChange, placeholder, testID, autoFocus, maxLength }: { value: string; onChange: (v: string) => void; placeholder?: string; testID?: string; autoFocus?: boolean; maxLength?: number }) {

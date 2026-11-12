@@ -7,7 +7,7 @@ import { Big, Button, Card, Label, Row, Screen, Text, Title } from '@/design/ui'
 import { buy, loadPlans, restore, storeConfigured, type Plan } from '@/services/purchases';
 import { useApp } from '@/state/store';
 
-const INCLUDED = ['Adult-height estimate with its range', 'Updates as you measure each month', 'Food, sleep and activity check-ins', 'Growth chart PDF for the doctor'];
+const INCLUDED = ['Adult-height estimate and range', 'Updates as you measure', 'Food, sleep and activity check-ins', 'Growth PDF for the doctor'];
 
 export default function Paywall() {
   const app = useApp();
@@ -26,7 +26,7 @@ export default function Paywall() {
     if (!plan) return;
     setBusy(true); setError(undefined);
     try { if (await buy(plan)) { await app.refreshUnlock(); done(); } }
-    catch { setError('The purchase did not go through. You were not charged.'); }
+    catch { setError("It didn't go through. You were not charged."); }
     finally { setBusy(false); }
   };
 
@@ -40,7 +40,7 @@ export default function Paywall() {
             <Button testID="preview-unlock" label="Unlock (preview build)" onPress={() => void app.refreshUnlock(true).then(done)} />
           ) : null}
           <Row style={{ justifyContent: 'space-between' }}>
-            <Button kind="ghost" testID="ask-parent" label="Ask a parent" onPress={() => void Share.share({ message: 'Can I get Beanstalk? It estimates adult height with a published method and tracks growth.' })} />
+            <Button kind="ghost" testID="ask-parent" label="Ask a parent" onPress={() => void Share.share({ message: 'Can I get Beanstalk? It estimates adult height and tracks growth.' })} />
             <Button kind="ghost" testID="restore" label="Restore" onPress={() => void restore().then(async (ok) => { if (ok) { await app.refreshUnlock(); done(); } else setError('No purchase found for this account.'); })} />
           </Row>
         </>

@@ -57,7 +57,7 @@ export default function LogFood() {
       <LineField testID="log-search" value={query} onChange={setQuery} placeholder={COPY.searchPlaceholder} />
       {searching ? (
         <>
-          {(results ?? []).map((f) => <ListRow key={f.id} testID={`log-result-${f.id}`} title={f.description} onPress={() => setPicked(f)} />)}
+          {(results ?? []).map((f) => <ListRow key={f.id} testID={`log-result-${f.id}`} title={shortName(f.description, 70)} onPress={() => setPicked(f)} />)}
           {results !== null && results.length === 0 ? <Text soft testID="log-no-matches">{COPY.noMatches}</Text> : null}
         </>
       ) : (

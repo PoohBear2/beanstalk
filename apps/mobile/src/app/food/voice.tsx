@@ -66,7 +66,7 @@ export default function Voice() {
         return (
           <Card key={item.key}>
             <Label>{item.said}</Label>
-            <Text testID={`voice-item-${item.key}`} style={{ fontWeight: '700' }}>{item.food ? item.food.description : COPY.noMatchFor}</Text>
+            <Text testID={`voice-item-${item.key}`} style={{ fontWeight: '700' }}>{item.food ? shortName(item.food.description, 48) : COPY.noMatchFor}</Text>
             {item.food ? (
               <Row style={{ justifyContent: 'space-between' }}>
                 <Text soft style={{ flex: 1, fontSize: 15 }}>{amount?.amount ?? ''}</Text>

@@ -14,16 +14,16 @@ import { useApp } from '@/state/store';
 import { formatPercentile, kgFromLb, lbFromKg } from '@/state/units';
 
 const WHY: Partial<Record<StepId, string>> = {
-  birth: 'Growth charts and the prediction method are by age.',
-  sex: 'Boys and girls grow on different charts.',
-  height: 'Height today is the strongest predictor.',
-  weight: 'The Khamis-Roche method uses weight.',
+  birth: 'Growth charts go by age.',
+  sex: 'Boys and girls have different charts.',
+  height: 'Height today is the strongest clue.',
+  weight: 'The method uses weight.',
   mother: "Parents' heights are part of the method.",
   father: "Parents' heights are part of the method.",
-  puberty: 'Timing of puberty changes how sure the estimate is.',
-  period: 'Girls grow about 5–8 cm after a first period.',
-  sleep: 'Sets your sleep goal. It does not change the prediction.',
-  activity: 'Sets your activity goal. It does not change the prediction.',
+  puberty: 'It changes how sure we can be.',
+  period: 'Girls grow about 5–8 cm after it.',
+  sleep: 'Sets your sleep goal only.',
+  activity: 'Sets your activity goal only.',
 };
 
 export default function Onboarding() {
@@ -68,7 +68,7 @@ export default function Onboarding() {
             <HeightInput testID={who} cm={a[who]?.cm ?? undefined} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(cm) => set({ [who]: cm === undefined ? undefined : { cm, source: p.source } })} />
             <Segmented options={[{ value: 'reported', label: 'From memory' }, { value: 'measured', label: 'Measured' }]} value={p.source} onChange={(source) => a[who] && set({ [who]: { ...a[who], source } })} />
           </>
-        ) : <Text soft>The estimate will use the growth chart alone, with a wider range.</Text>}
+        ) : <Text soft>We'll use the growth chart. The range is wider.</Text>}
         <Button kind="ghost" testID={`${who}-unknown`} label={unknown ? 'Enter a height' : "I don't know"} onPress={() => set({ [who]: unknown ? undefined : { cm: null, source: 'reported' } })} />
       </>
     );
@@ -81,8 +81,8 @@ export default function Onboarding() {
         <>
           <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={180} stage={2} mood="cheer" /> : null}</View>
           <Title>How tall will you be?</Title>
-          <Text>Answer about a dozen questions. We estimate adult height with a published method and show the range, not one number.</Text>
-          <Card tone="sun"><Text>Your height percentile is free. The adult-height prediction comes with the free trial.</Text></Card>
+          <Text>A dozen questions. A real method. An honest range.</Text>
+          <Card tone="sun"><Text>Your percentile is free. The prediction comes with the free trial.</Text></Card>
         </>
       );
       break;
@@ -109,7 +109,7 @@ export default function Onboarding() {
       body = (<><Title>{them ? `Is ${name} a boy or a girl?` : 'Are you a boy or a girl?'}</Title><Choice options={[{ value: 'male', label: 'Boy' }, { value: 'female', label: 'Girl' }]} value={a.sex} onChange={(sex) => set({ sex })} /></>);
       break;
     case 'height':
-      body = (<><Title>Height today</Title><HeightInput testID="height" cm={a.heightCm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(heightCm) => set({ heightCm })} /><Text soft>Stand against a wall, no shoes.</Text></>);
+      body = (<><Title>Height today</Title><HeightInput testID="height" cm={a.heightCm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(heightCm) => set({ heightCm })} /><Text soft>Against a wall, no shoes.</Text></>);
       break;
     case 'weight':
       body = (
@@ -117,7 +117,7 @@ export default function Onboarding() {
           <Title>Weight today</Title>
           <Segmented options={[{ value: 'kg', label: 'kg' }, { value: 'lb', label: 'lb' }]} value={weightUnit} onChange={(u) => { setWeightUnit(u); if (a.weightKg !== undefined) setWeightText(String(Math.round((u === 'kg' ? a.weightKg : lbFromKg(a.weightKg)) * 10) / 10)); }} />
           <Row><NumberField testID="weight" value={weightText} suffix={weightUnit} onChange={(t) => { setWeightText(t); set({ weightKg: t === '' ? undefined : weightUnit === 'kg' ? Number(t) : kgFromLb(Number(t)) }); }} /></Row>
-          <Text soft>Used only for the prediction. We never set weight goals.</Text>
+          <Text soft>For the prediction only. No weight goals.</Text>
         </>
       );
       break;
@@ -165,7 +165,6 @@ export default function Onboarding() {
               <Text>Taller than about {Math.round(Math.min(99, Math.max(1, heightPercentile(a.sex!, age, a.heightCm!))))} in 100 {a.sex === 'male' ? 'boys' : 'girls'} this age.</Text>
             </Card>
           ) : <Card tone="green"><Text>The CDC chart covers ages 2 to 20.</Text></Card>}
-          <Text>Next: the adult-height estimate.</Text>
         </>
       );
       break;
@@ -177,7 +176,7 @@ export default function Onboarding() {
     <Screen
       footer={
         <>
-          {WHY[step] ? <Text soft style={{ fontSize: 14, textAlign: 'center' }}>Why we ask: {WHY[step]}</Text> : null}
+          {WHY[step] ? <Text soft style={{ fontSize: 14, textAlign: 'center' }}>{WHY[step]}</Text> : null}
           <Button testID="next" label={step === 'welcome' ? 'Start' : step === 'percentile' ? 'See my estimate' : 'Next'} disabled={saving || !canContinue(step, a, today)} onPress={next} />
           {index > 0 ? <Button testID="back" kind="ghost" label="Back" onPress={() => setIndex((i) => i - 1)} /> : null}
         </>

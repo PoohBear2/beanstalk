@@ -4,7 +4,7 @@ import { Sheet } from '@/design/food-ui';
 import { Button, Text } from '@/design/ui';
 import { getPortions } from '@/services/foodDb';
 import { AmountPicker } from './AmountPicker';
-import { COPY, HAND_LABEL, handCueLine } from './copy';
+import { COPY, HAND_LABEL, handCueLine, shortName } from './copy';
 import { defaultPortionIndex, handCueKey, resolveAmount, shownPortions, type AmountValue } from './portions';
 import type { Food, FoodPortion } from './types';
 
@@ -37,7 +37,7 @@ export function PortionSheet({ food, preset, onClose, onSave }: { food: Food | n
   return (
     <Sheet testID="portion-sheet" visible={food !== null} onClose={onClose}
       footer={<><Button testID="portion-save" label={COPY.save} disabled={!amount || !ready} onPress={() => { if (amount && ready) onSave(amount, ready.value); }} /><Button testID="portion-cancel" kind="ghost" label={COPY.cancel} onPress={onClose} /></>}>
-      <Text testID="portion-food" style={{ fontWeight: '800', fontSize: 20, lineHeight: 26 }}>{food?.description ?? ''}</Text>
+      <Text testID="portion-food" style={{ fontWeight: '800', fontSize: 20, lineHeight: 26 }}>{food ? shortName(food.description, 60) : ''}</Text>
       {ready ? <AmountPicker testID="portion" portions={ready.portions} value={ready.value} onChange={(value) => setState({ ...ready, value })} /> : null}
       <Text soft testID="portion-hand-cue" style={{ fontSize: 15 }}>{handCueLine(HAND_LABEL[cue], HAND_CUES[cue].note)}</Text>
     </Sheet>

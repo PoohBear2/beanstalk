@@ -46,8 +46,8 @@ export default function Measure() {
       <Title>Measure</Title>
       <Card>{STEPS.map((s, i) => <Text key={s}>{i + 1}. {s}</Text>)}</Card>
       <HeightInput testID="measure" cm={cm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={setCm} />
-      {note ? <Card tone="sun"><Text>{note === 'evening_after_morning' ? 'Last time was a morning. People are about 1.5 cm shorter by evening.' : 'Last time was an evening. People are about 1.5 cm taller in the morning.'}</Text></Card> : null}
-      {shrunk ? <Card tone="notice"><Text>That is shorter than last time. Check the number.</Text></Card> : null}
+      {note ? <Card tone="sun"><Text>{note === 'evening_after_morning' ? 'Last time was a morning. Evenings run about 1.5 cm shorter.' : 'Last time was an evening. Mornings run about 1.5 cm taller.'}</Text></Card> : null}
+      {shrunk ? <Card tone="notice"><Text>Shorter than last time. Check the number.</Text></Card> : null}
       <Label>Weight (optional)</Label>
       <Segmented options={[{ value: 'kg', label: 'kg' }, { value: 'lb', label: 'lb' }]} value={weightUnit} onChange={setWeightUnit} />
       <Row><NumberField testID="measure-weight" value={weight} suffix={weightUnit} onChange={setWeight} /></Row>

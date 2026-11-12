@@ -100,8 +100,8 @@ describe('food copy', () => {
   });
 
   it('says the required lines word for word', () => {
-    expect(COPY.support).toBe('If food or eating is stressful, talk to someone you trust or a doctor.');
-    expect(COPY.weekDisclaimer).toBe('Food logs usually miss 10–25%. This is a weekly guide, not a measurement.');
+    expect(COPY.support).toBe('If eating feels stressful, talk to someone you trust or a doctor.');
+    expect(COPY.weekDisclaimer).toBe('A weekly guide, not a measurement. Logs miss 10–25%.');
     expect(COPY.attribution).toBe('Data: Open Food Facts (ODbL)');
     expect(COPY.askAdditions).toBe('Anything added?');
     expect(COPY.askDrink).toBe('A drink with it?');

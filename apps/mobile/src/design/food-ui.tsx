@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { font, radius, space, useColors } from './theme';
+import { CONTENT_MAX, font, radius, space, useColors } from './theme';
 import { Text } from './ui';
 
 /** Small primitives for the food screens. Colours come from the theme; none of them rates a food. */
@@ -91,7 +91,7 @@ export function Sheet({ visible, onClose, children, footer, testID }: { visible:
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} testID={testID}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Pressable testID={`${testID}-backdrop`} accessibilityLabel="Close" onPress={onClose} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.35)' }} />
-        <View style={{ backgroundColor: c.bg, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, maxHeight: '88%', paddingBottom: Math.max(insets.bottom, space.m) }}>
+        <View style={{ backgroundColor: c.bg, borderTopLeftRadius: radius.l, borderTopRightRadius: radius.l, maxHeight: '88%', width: '100%', maxWidth: CONTENT_MAX, alignSelf: 'center', paddingBottom: Math.max(insets.bottom, space.m) }}>
           <ScrollView contentContainerStyle={{ padding: space.l, gap: space.m }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
           {footer ? <View style={{ paddingHorizontal: space.l, gap: space.s }}>{footer}</View> : null}
         </View>

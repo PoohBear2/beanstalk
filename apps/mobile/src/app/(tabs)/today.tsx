@@ -31,7 +31,7 @@ export default function Today() {
         <Title>Today</Title>
         <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character stage={1} mood="calm" /> : null}</View>
         <Card tone="green">
-          <Text>Daily check-ins for sleep, activity and routines come with the free trial.</Text>
+          <Text>Daily check-ins come with the free trial.</Text>
           <Button testID="today-unlock" label="Unlock" onPress={() => router.push('/paywall')} />
         </Card>
       </Screen>
@@ -55,7 +55,7 @@ export default function Today() {
       <Row style={{ justifyContent: 'space-between' }}>
         <View style={{ flex: 1 }}>
           <Title>Today</Title>
-          <Text soft testID="streak-line">{streak.current > 0 ? `${streak.current}-day streak${streak.atRisk ? ' — check in to keep it' : ''}` : 'Check in to start a streak'}</Text>
+          <Text soft testID="streak-line">{streak.current > 0 ? `${streak.current}-day streak${streak.atRisk ? ' · check in to keep it' : ''}` : 'Check in to start a streak'}</Text>
         </View>
         {app.characterOn ? <Character size={96} stage={Math.min(4, Math.floor(streak.current / 3))} mood={streak.atRisk ? 'calm' : 'happy'} /> : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
       </Row>
@@ -73,7 +73,7 @@ export default function Today() {
       <Card tone={(data.activity?.minutes ?? 0) >= goalMinutes ? 'green' : 'plain'}>
         <Label>Active minutes · goal {goalMinutes}</Label>
         <Segmented options={MINUTES.map((m) => ({ value: String(m), label: String(m) }))} value={String(data.activity?.minutes ?? '')} onChange={(v) => void setActivity(app.db, p.id, { day: today, minutes: Number(v), boneStrengthening: data.activity?.boneStrengthening ?? false }).then(app.touch)} />
-        <Text soft>Sport, play, a fast walk: anything that gets you breathing hard.</Text>
+        <Text soft>Anything that gets you breathing hard.</Text>
       </Card>
 
       <Card>

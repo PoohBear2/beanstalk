@@ -12,6 +12,8 @@ const dark: typeof light = {
 };
 export type Colors = typeof light;
 export const space = { xs: 4, s: 8, m: 16, l: 24, xl: 36 } as const;
+/** Widest the content column gets; on an iPad it sits centred with space either side. */
+export const CONTENT_MAX = 600;
 export const radius = { s: 12, m: 20, l: 28, pill: 999 } as const;
 /** Rounded system face on iOS; platform default elsewhere. */
 export const font = { rounded: 'ui-rounded' } as const;

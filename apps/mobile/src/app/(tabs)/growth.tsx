@@ -58,7 +58,7 @@ export default function Growth() {
 
       {app.unlocked && g.prediction ? (
         <Card tone="green">
-          <Label>Adult height, most likely range</Label>
+          <Label>Adult height</Label>
           <Big testID="growth-range" style={{ fontSize: 36, lineHeight: 42 }}>{formatRange(g.prediction.lowCm, g.prediction.highCm, app.unit)}</Big>
           {g.prediction.notes.slice(0, 1).map((n) => <Text key={n} soft>{NOTE_TEXT[n]}</Text>)}
           <Button kind="soft" testID="open-result" label="See the estimate" onPress={() => router.push('/result')} />
@@ -78,18 +78,18 @@ export default function Growth() {
           <Text soft>Over the last {Math.round(g.velocity.intervalYears * 12)} months.</Text>
         </Card>
       ) : app.unlocked ? (
-        <Card><Label>Growth rate</Label><Text soft>Shown once two measurements are six months apart.</Text></Card>
+        <Card><Label>Growth rate</Label><Text soft>Needs two measurements six months apart.</Text></Card>
       ) : null}
 
       {app.unlocked && g.flags.length > 0 ? (
         <Card tone="notice">
           <Label>Worth showing a doctor</Label>
           {g.flags.map((f) => <Text key={f} testID={`flag-${f}`}>{FLAG_TEXT[f]}</Text>)}
-          <Text soft>These are screening signs, not a diagnosis.</Text>
+          <Text soft>Screening signs, not a diagnosis.</Text>
         </Card>
       ) : null}
 
-      {app.unlocked ? <Button kind="soft" testID="share-pdf" label="Growth chart PDF for the doctor" onPress={() => void sharePdf()} /> : null}
+      {app.unlocked ? <Button kind="soft" testID="share-pdf" label="PDF for the doctor" onPress={() => void sharePdf()} /> : null}
 
       <Card>
         <Label>Measurements</Label>
