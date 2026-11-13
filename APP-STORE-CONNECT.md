@@ -1,5 +1,7 @@
 # App Store Connect: text to paste
 
+**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy, review contact details, the three URLs, screenshots, subscriptions, and uploading a build.
+
 Every field is inside Apple's limit (count shown). Replace the three URLs and the copyright name.
 
 ## App Information
@@ -12,7 +14,7 @@ Beanstalk: Height Predictor
 Growth chart & teen habits
 ```
 **Primary category:** Health & Fitness  **Secondary:** Lifestyle
-**Content rights:** does not use third-party content.
+**Content rights:** choose "Yes, it contains third-party content, and I have the necessary rights" (USDA and CDC data are public domain; Open Food Facts is used under ODbL with attribution).
 **Age rating:** answer "None" to every content question, except Medical/Treatment Information: Infrequent/Mild. Not made for kids.
 
 ## Version page

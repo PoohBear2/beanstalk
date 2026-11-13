@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.beanstalk.growth",
+      "bundleIdentifier": "com.jerryzhou.Beanstalk",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -22,7 +22,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.beanstalk.growth"
+      "package": "com.jerryzhou.beanstalk"
     },
     "web": {
       "favicon": "./assets/favicon.png"

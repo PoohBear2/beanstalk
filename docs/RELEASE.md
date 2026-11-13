@@ -6,7 +6,9 @@
 - [ ] RevenueCat: project, entitlement `plus`, offering with yearly (7-day trial) and weekly products; keys into `apps/mobile/app.json` → `extra`.
 - [ ] App Store Connect and Play Console products at the launch prices ($29.99/yr, $3.99/wk; test arm $39.99/yr as a second offering in a RevenueCat experiment).
 - [ ] Play Console account; closed test with 12 testers for 14 days.
-- [ ] Final name, icon, bundle id (`app.beanstalk.growth` is a placeholder), privacy policy URL, support email.
+- [x] Name and bundle id: "Beanstalk: Height Predictor", `com.jerryzhou.Beanstalk` (registered; app record 6834224853 exists).
+- [ ] Accept the Paid Applications Schedule in App Store Connect > Business (account holder only).
+- [ ] Privacy policy URL, support URL, review contact details.
 - [ ] Website: domain in `apps/web/src/config.ts`, store URLs, app-site-association ids; deploy to Cloudflare Pages; add to Search Console and Bing.
 - [ ] Weighed-meal accuracy test (60–100 meals) and 200-product barcode coverage; put the numbers on the method screen.
 - [ ] A clinician reads the screening-sign wording and the food-safety wording.
