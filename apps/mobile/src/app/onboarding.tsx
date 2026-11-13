@@ -81,7 +81,7 @@ export default function Onboarding() {
     case 'welcome':
       body = (
         <>
-          <View style={{ alignItems: 'center', marginVertical: space.m }}>{app.characterOn ? <Character size={230} stage={2} mood="cheer" /> : null}</View>
+          <View style={{ alignItems: 'center', marginVertical: space.m }}>{app.characterOn ? <Character size={260} stage={1} mood="cheer" /> : null}</View>
           <Title>How tall will you be?</Title>
           <Text>A dozen questions. A real method. An honest range.</Text>
           <Card tone="sun"><Text>Your percentile is free. The prediction comes with the free trial.</Text></Card>

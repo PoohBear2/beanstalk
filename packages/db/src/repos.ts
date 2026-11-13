@@ -51,9 +51,11 @@ export async function updateProfile(db: Db, id: number, patch: Partial<Pick<Prof
   if (keys.length === 0) return;
   await db.runAsync(`UPDATE profile SET ${keys.map((k) => `${cols[k]} = ?`).join(', ')} WHERE id = ?`, [...keys.map((k) => (patch[k] ?? null) as string | null), id]);
 }
-/** Removes the profile and, by cascade, everything recorded for it. */
+/** Removes the profile and, by cascade, everything recorded for it; also the settings kept under its id. */
 export async function deleteProfile(db: Db, id: number): Promise<void> {
   await db.runAsync('DELETE FROM profile WHERE id = ?', [id]);
+  // A later profile can be given the same id, and must not inherit these.
+  await db.runAsync('DELETE FROM setting WHERE key = ?', [`buddy:${id}`]);
 }
 
 export async function setParentHeight(db: Db, profileId: number, h: ParentHeightRow): Promise<void> {

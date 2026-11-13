@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Share, View } from 'react-native';
-import { Character } from '@/design/Character';
+import { BuddyView } from '@/features/buddy/BuddyView';
 import { space, useColors } from '@/design/theme';
 import { Big, Button, Card, Label, Row, Screen, Text, Title } from '@/design/ui';
 import { MaskedRange } from '@/features/onboarding/Masked';
@@ -48,7 +48,7 @@ export default function Paywall() {
         </>
       }>
       <Row style={{ justifyContent: 'flex-end' }}><Button kind="ghost" testID="close-paywall" label="Not now" onPress={leave} /></Row>
-      <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={120} stage={3} /> : null}</View>
+      <View style={{ alignItems: 'center' }}>{app.characterOn ? <BuddyView size={136} maxHeight={150} /> : null}</View>
       <Title>Your estimate is ready</Title>
       <Card tone="green"><Label>Adult height, 9-in-10 range</Label><MaskedRange unit={app.unit} /></Card>
       <Card>{INCLUDED.map((line) => <Text key={line}>✓ {line}</Text>)}</Card>

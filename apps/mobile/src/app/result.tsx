@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
-import { Character } from '@/design/Character';
+import { BuddyView } from '@/features/buddy/BuddyView';
 import { Big, Button, Card, Label, Screen, Text, Title } from '@/design/ui';
 import { METHOD_NAME, NOTE_TEXT } from '@/features/growth/copy';
 import { Lineup } from '@/features/growth/LineupView';
@@ -18,7 +18,7 @@ export default function Result() {
   const child = app.active?.role === 'child';
   return (
     <Screen footer={<><Button testID="result-continue" label="Continue" onPress={() => router.replace('/(tabs)/today')} /><Button kind="ghost" testID="result-method" label="How this is worked out" onPress={() => router.push('/method')} /></>}>
-      <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={150} stage={4} mood="cheer" /> : null}</View>
+      <View style={{ alignItems: 'center' }}>{app.characterOn ? <BuddyView size={170} maxHeight={190} mood="cheer" /> : null}</View>
       <Title>{child ? `${app.active?.name}'s adult height` : 'Your adult height'}</Title>
       {p ? (
         <>

@@ -47,6 +47,17 @@ describe('profiles', () => {
     expect((await r.listMeasurements(db, b)).length).toBe(1);
     expect((await r.getParentHeights(db, b)).mother).toBeDefined();
   });
+  it('delete also drops the settings kept under the profile id, and only those', async () => {
+    const a = await r.createProfile(db, child);
+    const b = await r.createProfile(db, { ...child, name: 'Alex' });
+    await r.setSetting(db, `buddy:${a}`, '{"name":"Jack"}');
+    await r.setSetting(db, `buddy:${b}`, '{"name":"Pip"}');
+    await r.setSetting(db, 'unit', 'in');
+    await r.deleteProfile(db, a);
+    expect(await r.getSetting(db, `buddy:${a}`)).toBeNull();
+    expect(await r.getSetting(db, `buddy:${b}`)).toBe('{"name":"Pip"}');
+    expect(await r.getSetting(db, 'unit')).toBe('in');
+  });
 });
 
 describe('measurements', () => {

@@ -1,12 +1,15 @@
 import { deleteProfile, updateProfile, type Puberty } from '@beanstalk/db';
 import { router } from 'expo-router';
 import { Alert, View } from 'react-native';
+import { BuddyView } from '@/features/buddy/BuddyView';
+import { useBuddy } from '@/features/buddy/useBuddy';
 import { Button, Card, Choice, Label, Row, Screen, Segmented, Text, Title } from '@/design/ui';
 import { restore } from '@/services/purchases';
 import { useApp } from '@/state/store';
 
 export default function Me() {
   const app = useApp();
+  const buddy = useBuddy();
   const p = app.active;
 
   const remove = () => {
@@ -29,6 +32,20 @@ export default function Me() {
         <Button kind="soft" testID="add-profile" label="Add a child" onPress={() => router.push('/onboarding')} />
       </Card>
 
+      {p && app.characterOn ? (
+        <Card>
+          <Label>{app.profiles.length > 1 ? `${p.name}'s beanstalk` : 'Your beanstalk'}</Label>
+          <Row>
+            <BuddyView size={84} maxHeight={96} />
+            <View style={{ flex: 1 }}>
+              <Text testID="me-buddy-name" style={{ fontWeight: '800' }}>{buddy.look.name}</Text>
+              <Text soft style={{ fontSize: 15 }}>{buddy.growth.name} · {buddy.growth.days} check-in {buddy.growth.days === 1 ? 'day' : 'days'}</Text>
+            </View>
+          </Row>
+          <Button kind="soft" testID="open-buddy" label="Name and dress it" onPress={() => router.push('/buddy')} />
+        </Card>
+      ) : null}
+
       {p ? (
         <Card>
           <Label>Puberty</Label>
@@ -42,7 +59,7 @@ export default function Me() {
       <Card>
         <Label>Units</Label>
         <Segmented options={[{ value: 'cm', label: 'cm' }, { value: 'in', label: 'ft / in' }]} value={app.unit} onChange={(u) => void app.setUnit(u)} />
-        <Label>Sprout character</Label>
+        <Label>Beanstalk character</Label>
         <Segmented options={[{ value: 'on', label: 'Show' }, { value: 'off', label: 'Hide' }]} value={app.characterOn ? 'on' : 'off'} onChange={(v) => void app.setCharacterOn(v === 'on')} />
       </Card>
 

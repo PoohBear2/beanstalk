@@ -36,4 +36,5 @@ iOS needs Xcode 26.4 or newer: from `apps/mobile`, `npx expo run:ios`.
 - Every number is in an `assumptions.ts`, marked published or assumed.
 - The adult-height estimate is behind the paywall; today's percentile is free.
 - No calories shown, no weight goals, no food judgements. No claim that anything adds height (`test/claims.test.ts`).
+- The beanstalk character (`apps/mobile/src/features/buddy`) grows with all-time check-in days and never shrinks; it is one drawing at every stage, coloured and dressed per profile, and says nothing about the person's own height.
 - Analytics can only send the events and values listed in `apps/mobile/src/services/analytics.ts`; no health data.

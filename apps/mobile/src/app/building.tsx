@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { Character } from '@/design/Character';
+import { BuddyView } from '@/features/buddy/BuddyView';
 import { Card, ProgressBar, Screen, Text, Title } from '@/design/ui';
 import { useGrowth } from '@/features/growth/useGrowth';
 import { useApp } from '@/state/store';
@@ -26,7 +26,7 @@ export default function Building() {
   return (
     <Screen scroll={false}>
       <View style={{ flex: 1, justifyContent: 'center', gap: 20 }}>
-        <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={210} stage={Math.min(4, done + 1)} mood="happy" /> : null}</View>
+        <View style={{ alignItems: 'center' }}>{app.characterOn ? <BuddyView size={236} maxHeight={260} mood={done >= steps.length ? 'cheer' : done > 0 ? 'happy' : 'calm'} /> : null}</View>
         <Title style={{ textAlign: 'center' }}>Building your estimate</Title>
         <ProgressBar value={done / steps.length} />
         <Card>{steps.map((s, i) => <Text key={s} testID={`building-${i}`} soft={i >= done}>{i < done ? '✓ ' : '· '}{s}</Text>)}</Card>

@@ -2,9 +2,10 @@ import { checkInDays, listActivity, listRoutineCompletions, listSleep, setActivi
 import { classifySleep, computeStreak, habitTargets, ROUTINES, sleepDurationMinutes } from '@beanstalk/habits';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
-import { Character } from '@/design/Character';
+import { Pressable, View } from 'react-native';
 import { RoundButton } from '@/design/food-ui';
+import { BuddyView } from '@/features/buddy/BuddyView';
+import { useBuddy } from '@/features/buddy/useBuddy';
 import { Big, Button, Card, Label, Row, Screen, Segmented, Text, Title } from '@/design/ui';
 import { ageYearsOn, localDay } from '@/state/dates';
 import { useApp, useLive } from '@/state/store';
@@ -32,6 +33,7 @@ const MINUTES = [0, 15, 30, 45, 60, 90];
 
 export default function Today() {
   const app = useApp();
+  const buddy = useBuddy();
   const p = app.active;
   const today = localDay();
   const [bed, setBed] = useState('22:00');
@@ -47,7 +49,7 @@ export default function Today() {
     return (
       <Screen>
         <Title>Today</Title>
-        <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character stage={1} mood="calm" /> : null}</View>
+        <View style={{ alignItems: 'center' }}>{app.characterOn ? <Pressable testID="open-buddy" accessibilityRole="button" accessibilityLabel={`Open ${buddy.look.name}, your beanstalk`} onPress={() => router.push('/buddy')}><BuddyView size={160} maxHeight={200} /></Pressable> : null}</View>
         <Card tone="green">
           <Text>Daily check-ins come with the free trial.</Text>
           <Button testID="today-unlock" label="Unlock" onPress={() => router.push('/paywall')} />
@@ -75,8 +77,20 @@ export default function Today() {
           <Title>Today</Title>
           <Text soft testID="streak-line">{streak.current > 0 ? `${streak.current}-day streak${streak.atRisk ? ' · check in to keep it' : ''}` : 'Check in to start a streak'}</Text>
         </View>
-        {app.characterOn ? <Character size={116} stage={Math.min(4, Math.floor(streak.current / 3))} mood={streak.atRisk ? 'calm' : 'happy'} /> : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
+        {app.characterOn ? (
+          <Pressable testID="open-buddy" accessibilityRole="button" accessibilityLabel={`Open ${buddy.look.name}, your beanstalk`} onPress={() => router.push('/buddy')} style={{ alignItems: 'center' }}>
+            <BuddyView size={128} maxHeight={150} />
+            <Text soft testID="buddy-chip" style={{ fontSize: 13, lineHeight: 16, fontWeight: '700' }}>{buddy.look.name} · {buddy.growth.name}</Text>
+          </Pressable>
+        ) : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
       </Row>
+
+      {app.characterOn && buddy.grew ? (
+        <Card tone="sun">
+          <Text testID="buddy-grew-card" style={{ fontWeight: '800' }}>{buddy.look.name} grew into a {buddy.growth.name}!</Text>
+          <Button kind="soft" testID="buddy-grew-open" label="Take a look" onPress={() => router.push('/buddy')} />
+        </Card>
+      ) : null}
 
       <Card tone={sleepClass === 'in_range' ? 'green' : 'plain'}>
         <Label>Last night's sleep{targets.sleep ? ` · goal ${targets.sleep.minHours}–${targets.sleep.maxHours ?? '+'} h` : ''}</Label>
