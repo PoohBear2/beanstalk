@@ -1,6 +1,6 @@
 # App Store Connect: text to paste
 
-**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, support / marketing / privacy URLs, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy answers, review contact details, screenshots, subscriptions, and uploading a build. The support page still needs a real contact email.
+**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Saved there: name, subtitle, categories, promotional text, description, keywords, support / marketing / privacy URLs, copyright, review notes, sign-in not required, content rights (third-party content with rights), age rating (13+), and app privacy answers (purchase history only; for app functionality and analytics; not linked; no tracking). Still to do: accept the Paid Applications Schedule with bank and tax details (account holder only), press Publish on the App Privacy page, review contact details, screenshots, subscriptions, and uploading a build.
 
 Every field is inside Apple's limit (count shown). The website is live at https://poohbear2.github.io/beanstalk-website/ (repo PoohBear2/beanstalk-website).
 

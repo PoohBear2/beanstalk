@@ -1,7 +1,7 @@
 # Before release
 
 ## Blocking
-- [ ] Xcode 26.4 or newer on the build Mac (Expo SDK 56+ will not compile on 26.1). Then `npx expo run:ios` and the iOS device pass.
+- [ ] An iOS build. Either update macOS to 26.6+ and Xcode from the App Store (this Mac is on macOS 26.0 / Xcode 26.1.1, too old for Expo SDK 56+), or build in the cloud with EAS Build's free tier (`npx eas-cli build -p ios`), which needs no local Xcode.
 - [ ] Read every Khamis-Roche coefficient against the 1994 paper and 1995 erratum (`packages/engine/src/data/krCoefficients.ts`).
 - [ ] RevenueCat: project, entitlement `plus`, offering with yearly (7-day trial) and weekly products; keys into `apps/mobile/app.json` → `extra`.
 - [ ] App Store Connect and Play Console products at the launch prices ($29.99/yr, $3.99/wk; test arm $39.99/yr as a second offering in a RevenueCat experiment).
