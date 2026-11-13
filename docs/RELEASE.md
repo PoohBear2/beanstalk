@@ -8,7 +8,8 @@
 - [ ] Play Console account; closed test with 12 testers for 14 days.
 - [x] Name and bundle id: "Beanstalk: Height Predictor", `com.jerryzhou.Beanstalk` (registered; app record 6834224853 exists).
 - [ ] Accept the Paid Applications Schedule in App Store Connect > Business (account holder only).
-- [ ] Privacy policy URL, support URL, review contact details.
+- [x] Website live at https://poohbear2.github.io/beanstalk-website/ (repo `PoohBear2/beanstalk-website`, folder `~/apps_I_build/beanstalk-website`; republish with `apps/web/scripts/publish.mjs`). URLs saved in App Store Connect.
+- [ ] A contact email on the site's About page (Apple requires real contact details at the support URL), and review contact details.
 - [ ] Website: domain in `apps/web/src/config.ts`, store URLs, app-site-association ids; deploy to Cloudflare Pages; add to Search Console and Bing.
 - [ ] Weighed-meal accuracy test (60–100 meals) and 200-product barcode coverage; put the numbers on the method screen.
 - [ ] A clinician reads the screening-sign wording and the food-safety wording.

@@ -1,8 +1,8 @@
 # App Store Connect: text to paste
 
-**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy, review contact details, screenshots, subscriptions, and uploading a build.
+**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, support / marketing / privacy URLs, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy answers, review contact details, screenshots, subscriptions, and uploading a build. The support page still needs a real contact email.
 
-Every field is inside Apple's limit (count shown). Replace the three URLs and the copyright name.
+Every field is inside Apple's limit (count shown). The website is live at https://poohbear2.github.io/beanstalk-website/ (repo PoohBear2/beanstalk-website).
 
 ## App Information
 **Name** (27 of 30)
@@ -70,19 +70,19 @@ The first version. Find your spot on the growth chart, get an adult-height estim
 ```
 **Support URL**
 ```
-https://YOUR-DOMAIN/about/
+https://poohbear2.github.io/beanstalk-website/about/
 ```
 **Marketing URL**
 ```
-https://YOUR-DOMAIN/
+https://poohbear2.github.io/beanstalk-website/
 ```
 **Privacy Policy URL** (App Information page)
 ```
-https://YOUR-DOMAIN/privacy/
+https://poohbear2.github.io/beanstalk-website/privacy/
 ```
 **Copyright**
 ```
-2026 YOUR NAME OR COMPANY
+2026 Jerry Zhou
 ```
 
 ## Subscriptions
