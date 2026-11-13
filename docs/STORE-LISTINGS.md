@@ -4,8 +4,8 @@ Working name Beanstalk. Check the final name against both stores before submitti
 
 ## iOS
 - Title (30): `Height Predictor: Growth Chart`
-- Subtitle (30): `Teen growth tracker & habits`
-- Keywords (100): `tall,grow,future,parents,child,kids,percentile,puberty,spurt,midparental,khamis,roche,boys,girls`
+- Subtitle (30): `Growth Tracker & Calculator`
+- Keywords (100): `prediction,measure,tall,increase,grow,max,taller,chart,puberty,quiz,percentile,child,kids,free,spurt`
 - Spanish (Mexico) title: `Predicción de estatura`; keywords: `altura,crecimiento,adolescente,niños,percentil,pubertad`
 - Promotional text: `See where you are on the growth chart and get an adult-height estimate with an honest range.`
 

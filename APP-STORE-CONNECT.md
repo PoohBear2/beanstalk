@@ -1,6 +1,6 @@
 # App Store Connect: text to paste
 
-**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy, review contact details, the three URLs, screenshots, subscriptions, and uploading a build.
+**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Already saved there: name, subtitle, categories, promotional text, description, keywords, copyright, review notes, sign-in not required. Still to do by the account holder: accept the Paid Applications Schedule, content rights, age rating, app privacy, review contact details, screenshots, subscriptions, and uploading a build.
 
 Every field is inside Apple's limit (count shown). Replace the three URLs and the copyright name.
 
@@ -9,9 +9,9 @@ Every field is inside Apple's limit (count shown). Replace the three URLs and th
 ```
 Beanstalk: Height Predictor
 ```
-**Subtitle** (26 of 30)
+**Subtitle** (27 of 30)
 ```
-Growth chart & teen habits
+Growth Tracker & Calculator
 ```
 **Primary category:** Health & Fitness  **Secondary:** Lifestyle
 **Content rights:** choose "Yes, it contains third-party content, and I have the necessary rights" (USDA and CDC data are public domain; Open Food Facts is used under ODbL with attribution).
@@ -60,9 +60,9 @@ Your percentile and growth chart are free. The estimate, updates, habits, food a
 
 Beanstalk is not a medical device and does not give medical advice. If growth worries you, see a doctor.
 ```
-**Keywords** (100 of 100 bytes)
+**Keywords** (100 of 100 bytes). Chosen from Apple's own search suggestions, most popular first: with the name and subtitle they cover "height predictor / prediction / measure / increase / max / tracker / calculator / chart", "grow tall(er)", "growth chart / tracker / spurt", "puberty quiz", "percentile growth chart", "child / kids growth tracker". These are search terms only; nothing the app shows promises extra height.
 ```
-tall,calculator,how tall,child,kids,percentile,puberty,parents,tracker,measure,future,boys,girls,cdc
+prediction,measure,tall,increase,grow,max,taller,chart,puberty,quiz,percentile,child,kids,free,spurt
 ```
 **What's New in This Version** (131 of 4000)
 ```
