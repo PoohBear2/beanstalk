@@ -22,7 +22,7 @@ export const config = {
   /** TODO owner: full Google Play link. */
   playStoreUrl: '',
   /** TODO owner: contact address shown on the privacy and about pages. */
-  contactEmail: '',
+  contactEmail: 'jzhou3379@gmail.com',
   /** TODO owner: a real medical reviewer, or leave null. Nothing is shown while null. */
   reviewer: null as Reviewer | null,
   /** Date the content was last checked, shown on the methodology page. */
