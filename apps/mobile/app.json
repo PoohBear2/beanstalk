@@ -12,7 +12,9 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSSpeechRecognitionUsageDescription": "Turn what you say into a food log on this phone.",
-        "NSMicrophoneUsageDescription": "Say what you ate to log it."
+        "NSMicrophoneUsageDescription": "Say what you ate to log it.",
+        "NSPhotoLibraryUsageDescription": "Beanstalk does not read your photos. A component it includes requires this notice.",
+        "NSPhotoLibraryAddUsageDescription": "Lets you save your estimate card to Photos when you choose to."
       },
       "requireFullScreen": true
     },
