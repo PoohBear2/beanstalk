@@ -1,14 +1,15 @@
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { CONTENT_MAX, font, radius, space, useColors } from './theme';
+import { CONTENT_MAX, fontFor, radius, space, useColors } from './theme';
 
-const family = Platform.OS === 'ios' ? { fontFamily: font.rounded } : {};
 
 export function Text({ style, soft, ...p }: TextProps & { soft?: boolean }) {
   const c = useColors();
-  return <RNText {...p} style={[{ color: soft ? c.inkSoft : c.ink, fontSize: 17, lineHeight: 24 }, family, style]} />;
+  // The weight picks the Nunito file; it is then cleared so no platform fakes a bolder face on top.
+  const weight = (StyleSheet.flatten(style) as TextStyle | undefined)?.fontWeight;
+  return <RNText {...p} style={[{ color: soft ? c.inkSoft : c.ink, fontSize: 17, lineHeight: 24 }, style, { fontFamily: fontFor(weight), fontWeight: 'normal' }]} />;
 }
 export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   return <Text accessibilityRole="header" style={[{ fontSize: 30, lineHeight: 36, fontWeight: '800' }, style]}>{children}</Text>;
@@ -38,7 +39,8 @@ export function Screen({ children, scroll = true, footer }: { children: ReactNod
 export function Card({ children, style, tone }: { children: ReactNode; style?: StyleProp<ViewStyle>; tone?: 'plain' | 'green' | 'sun' | 'notice' }) {
   const c = useColors();
   const bg = tone === 'green' ? c.primarySoft : tone === 'sun' ? c.sunSoft : tone === 'notice' ? c.noticeSoft : c.card;
-  return <View style={[{ backgroundColor: bg, borderRadius: radius.m, padding: space.m, gap: space.s }, style]}>{children}</View>;
+  const plain = !tone || tone === 'plain';
+  return <View style={[{ backgroundColor: bg, borderRadius: radius.m, padding: space.m, gap: space.s }, plain ? { borderWidth: 1, borderColor: c.line, shadowColor: '#3A2E17', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } } : null, style]}>{children}</View>;
 }
 
 export function Button({ label, onPress, kind = 'primary', disabled, testID }: { label: string; onPress: () => void; kind?: 'primary' | 'ghost' | 'soft'; disabled?: boolean; testID?: string }) {
@@ -96,7 +98,7 @@ export function NumberField({ value, onChange, suffix, placeholder, testID, auto
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', backgroundColor: c.card, borderRadius: radius.m, borderWidth: 2, borderColor: c.line, paddingHorizontal: space.m, flex: 1 }}>
       <TextInput testID={testID} autoFocus={autoFocus} value={value} onChangeText={(t) => onChange(t.replace(',', '.').replace(/[^0-9.]/g, ''))} keyboardType="decimal-pad" placeholder={placeholder} placeholderTextColor={c.inkSoft}
-        style={[{ flex: 1, color: c.ink, fontSize: 32, fontWeight: '800', paddingVertical: space.m }, family]} />
+        style={{ flex: 1, color: c.ink, fontSize: 32, fontFamily: fontFor(800), paddingVertical: space.m }} />
       {suffix ? <Text soft style={{ fontWeight: '700' }}>{suffix}</Text> : null}
     </View>
   );
@@ -115,7 +117,7 @@ export function TextField({ value, onChange, placeholder, testID, autoFocus, max
   const c = useColors();
   return (
     <TextInput testID={testID} value={value} onChangeText={onChange} autoFocus={autoFocus} maxLength={maxLength} placeholder={placeholder} placeholderTextColor={c.inkSoft}
-      style={[{ color: c.ink, fontSize: 24, fontWeight: '700', backgroundColor: c.card, borderRadius: radius.m, borderWidth: 2, borderColor: c.line, padding: space.m }, family]} />
+      style={{ color: c.ink, fontSize: 24, fontFamily: fontFor(700), backgroundColor: c.card, borderRadius: radius.m, borderWidth: 2, borderColor: c.line, padding: space.m }} />
   );
 }
 

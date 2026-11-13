@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Character } from '@/design/Character';
 import { Big, Button, Card, Label, Screen, Text, Title } from '@/design/ui';
 import { METHOD_NAME, NOTE_TEXT } from '@/features/growth/copy';
+import { Lineup } from '@/features/growth/LineupView';
 import { ShareCard } from '@/features/growth/ShareCard';
 import { useGrowth } from '@/features/growth/useGrowth';
 import { useApp } from '@/state/store';
@@ -26,6 +27,7 @@ export default function Result() {
             <Big testID="result-range" style={{ fontSize: 44, lineHeight: 50 }}>{formatRange(p.lowCm, p.highCm, app.unit)}</Big>
             <Text>Most likely about <Text testID="result-point" style={{ fontWeight: '800' }}>{formatHeight(p.pointCm, app.unit)}</Text>.</Text>
           </Card>
+          {g.input ? <Card><Label>{child ? 'Next to the family' : 'You and your family'}</Label><Lineup unit={app.unit} self={!child} nowCm={g.input.heightCm} lowCm={p.lowCm} highCm={p.highCm} pointCm={p.pointCm} motherCm={g.input.mother?.cm} fatherCm={g.input.father?.cm} /></Card> : null}
           <Card>
             <Label>Method</Label>
             <Text>{METHOD_NAME[p.method]}</Text>

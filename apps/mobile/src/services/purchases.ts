@@ -11,6 +11,12 @@ const apiKey = Platform.OS === 'ios' ? extra.revenueCatIosKey : extra.revenueCat
 /** False until store keys are set in app.json. Development builds then offer a clearly marked preview unlock. */
 export const storeConfigured = !!apiKey;
 
+/**
+ * Whether the paywall may offer its marked preview unlock: development builds, and builds made with
+ * EXPO_PUBLIC_DEMO=1 for store screenshots and demos. Never set that variable for a store build.
+ */
+export const previewAllowed = !storeConfigured && (__DEV__ || process.env.EXPO_PUBLIC_DEMO === '1');
+
 let started = false;
 export function startPurchases(): void {
   if (!storeConfigured || started) return;

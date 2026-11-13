@@ -11,6 +11,7 @@ Height prediction and growth habits for teens and parents. An Expo app for iOS a
 - `packages/db` — on-device schema, migrations and repositories.
 - `apps/mobile` — the app (Expo SDK 56, expo-router).
 - `apps/web` — the website (Astro), 53 static pages.
+- `APP-STORE-CONNECT.md` — every App Store Connect field, ready to paste. Store images are in `~/apps_I_build/beanstalk-store-assets`.
 - `docs/RELEASE.md` — what must be done before release. `docs/STORE-LISTINGS.md` — listing text.
 
 ## Run

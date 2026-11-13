@@ -15,8 +15,13 @@ export const space = { xs: 4, s: 8, m: 16, l: 24, xl: 36 } as const;
 /** Widest the content column gets; on an iPad it sits centred with space either side. */
 export const CONTENT_MAX = 600;
 export const radius = { s: 12, m: 20, l: 28, pill: 999 } as const;
-/** Rounded system face on iOS; platform default elsewhere. */
-export const font = { rounded: 'ui-rounded' } as const;
+/** Nunito, bundled, so both platforms share one rounded face. One family name per weight. */
+export const font = { body: 'Nunito_600SemiBold', bold: 'Nunito_700Bold', heavy: 'Nunito_800ExtraBold', black: 'Nunito_900Black' } as const;
+/** The face for a CSS-style weight. */
+export function fontFor(weight: string | number | undefined): string {
+  const w = weight === 'bold' ? 700 : Number(weight ?? 600) || 600;
+  return w >= 900 ? font.black : w >= 800 ? font.heavy : w >= 700 ? font.bold : font.body;
+}
 
 export function useColors(): Colors {
   return useColorScheme() === 'dark' ? dark : light;

@@ -4,12 +4,30 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Character } from '@/design/Character';
+import { RoundButton } from '@/design/food-ui';
 import { Big, Button, Card, Label, Row, Screen, Segmented, Text, Title } from '@/design/ui';
 import { ageYearsOn, localDay } from '@/state/dates';
 import { useApp, useLive } from '@/state/store';
 
-const BEDTIMES = ['21:00', '21:30', '22:00', '22:30', '23:00', '23:30', '00:00', '00:30'];
-const WAKES = ['05:30', '06:00', '06:30', '07:00', '07:30', '08:00', '09:00', '10:00'];
+/** A clock time moved by half-hour steps, wrapping past midnight. */
+function shift(time: string, steps: number): string {
+  const [h, m] = time.split(':').map(Number) as [number, number];
+  const t = (((h * 60 + m + steps * 30) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+}
+
+function TimeStepper({ label, value, onChange, testID }: { label: string; value: string; onChange: (v: string) => void; testID: string }) {
+  return (
+    <Row style={{ justifyContent: 'space-between' }}>
+      <Text style={{ fontWeight: '700' }}>{label}</Text>
+      <Row>
+        <RoundButton testID={`${testID}-earlier`} glyph="−" label={`${label} earlier`} onPress={() => onChange(shift(value, -1))} />
+        <Text testID={`${testID}-value`} style={{ fontWeight: '800', fontSize: 22, minWidth: 74, textAlign: 'center' }}>{value}</Text>
+        <RoundButton testID={`${testID}-later`} glyph="+" label={`${label} later`} onPress={() => onChange(shift(value, 1))} />
+      </Row>
+    </Row>
+  );
+}
 const MINUTES = [0, 15, 30, 45, 60, 90];
 
 export default function Today() {
@@ -57,16 +75,14 @@ export default function Today() {
           <Title>Today</Title>
           <Text soft testID="streak-line">{streak.current > 0 ? `${streak.current}-day streak${streak.atRisk ? ' · check in to keep it' : ''}` : 'Check in to start a streak'}</Text>
         </View>
-        {app.characterOn ? <Character size={96} stage={Math.min(4, Math.floor(streak.current / 3))} mood={streak.atRisk ? 'calm' : 'happy'} /> : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
+        {app.characterOn ? <Character size={116} stage={Math.min(4, Math.floor(streak.current / 3))} mood={streak.atRisk ? 'calm' : 'happy'} /> : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
       </Row>
 
       <Card tone={sleepClass === 'in_range' ? 'green' : 'plain'}>
         <Label>Last night's sleep{targets.sleep ? ` · goal ${targets.sleep.minHours}–${targets.sleep.maxHours ?? '+'} h` : ''}</Label>
         {hours !== undefined ? <Text testID="sleep-hours" style={{ fontWeight: '800', fontSize: 22 }}>{hours.toFixed(1)} hours{sleepClass === 'short' ? ' · a bit short' : sleepClass === 'long' ? ' · long' : ''}</Text> : null}
-        <Label>Bedtime</Label>
-        <Segmented options={BEDTIMES.slice(0, 6).map((t) => ({ value: t, label: t }))} value={bed} onChange={setBed} />
-        <Label>Woke up</Label>
-        <Segmented options={WAKES.slice(0, 6).map((t) => ({ value: t, label: t }))} value={wake} onChange={setWake} />
+        <TimeStepper testID="bedtime" label="Bedtime" value={bed} onChange={setBed} />
+        <TimeStepper testID="wake" label="Woke up" value={wake} onChange={setWake} />
         <Button kind="soft" testID="save-sleep" label={hours !== undefined ? 'Update sleep' : 'Log sleep'} onPress={() => void saveSleep()} />
       </Card>
 

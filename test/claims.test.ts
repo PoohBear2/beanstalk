@@ -19,7 +19,7 @@ function files(dir: string, out: string[] = []): string[] {
   }
   return out;
 }
-const sources = [...files(join(root, 'apps/mobile/src')), ...files(join(root, 'apps/web/src')), join(root, 'docs/STORE-LISTINGS.md')];
+const sources = [...files(join(root, 'apps/mobile/src')), ...files(join(root, 'apps/web/src')), join(root, 'docs/STORE-LISTINGS.md'), join(root, 'APP-STORE-CONNECT.md')];
 
 const BANNED: [RegExp, string][] = [
   [/\b(get|grow|become|be)\s+(\d+\s*(cm|in(ches)?)\s+)?taller\s+(fast|now|in\s+\d+|naturally|guaranteed)/i, 'promise of extra height'],

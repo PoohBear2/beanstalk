@@ -14,6 +14,19 @@ Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
 });
 
+const TRIAL_ID = 'trial_ending';
+
+/** The promise on the paywall: a reminder two days before the free trial ends. */
+export async function scheduleTrialReminder(inDays: number): Promise<void> {
+  if (!(await askPermission())) return;
+  const date = new Date(Date.now() + inDays * 24 * 3600 * 1000);
+  await Notifications.scheduleNotificationAsync({
+    identifier: TRIAL_ID,
+    content: { title: 'Your free trial ends in 2 days', body: 'Cancel any time in your store account.' },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+  });
+}
+
 export async function askPermission(): Promise<boolean> {
   const now = await Notifications.getPermissionsAsync();
   if (now.granted) return true;
@@ -22,7 +35,9 @@ export async function askPermission(): Promise<boolean> {
 
 /** Replaces every pending reminder with the plan for these preferences. Safe to call often. */
 export async function applyReminders(prefs: ReminderPrefs, nowStamp: string): Promise<number> {
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  for (const n of await Notifications.getAllScheduledNotificationsAsync()) {
+    if (n.identifier !== TRIAL_ID) await Notifications.cancelScheduledNotificationAsync(n.identifier);
+  }
   const plan = planNotifications({
     reminders: {
       checkIn: prefs.checkIn ? { time: prefs.checkIn } : undefined,

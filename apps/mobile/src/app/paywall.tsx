@@ -4,10 +4,12 @@ import { Share, View } from 'react-native';
 import { Character } from '@/design/Character';
 import { space, useColors } from '@/design/theme';
 import { Big, Button, Card, Label, Row, Screen, Text, Title } from '@/design/ui';
-import { buy, loadPlans, restore, storeConfigured, type Plan } from '@/services/purchases';
+import { MaskedRange } from '@/features/onboarding/Masked';
+import { scheduleTrialReminder } from '@/services/notifications';
+import { buy, loadPlans, previewAllowed, restore, storeConfigured, type Plan } from '@/services/purchases';
 import { useApp } from '@/state/store';
 
-const INCLUDED = ['Adult-height estimate and range', 'Updates as you measure', 'Food, sleep and activity check-ins', 'Growth PDF for the doctor'];
+const INCLUDED = ['Your adult-height range', 'Updates as you measure', 'Food, sleep and activity check-ins', 'Growth PDF for the doctor'];
 
 export default function Paywall() {
   const app = useApp();
@@ -25,7 +27,7 @@ export default function Paywall() {
   const purchase = async () => {
     if (!plan) return;
     setBusy(true); setError(undefined);
-    try { if (await buy(plan)) { await app.refreshUnlock(); done(); } }
+    try { if (await buy(plan)) { if (plan.trialDays > 2) void scheduleTrialReminder(plan.trialDays - 2); await app.refreshUnlock(); done(); } }
     catch { setError("It didn't go through. You were not charged."); }
     finally { setBusy(false); }
   };
@@ -36,8 +38,8 @@ export default function Paywall() {
         <>
           {storeConfigured ? (
             <Button testID="buy" disabled={!plan || busy} onPress={() => void purchase()} label={plan && plan.trialDays > 0 ? `Start ${plan.trialDays}-day free trial` : 'Continue'} />
-          ) : __DEV__ ? (
-            <Button testID="preview-unlock" label="Unlock (preview build)" onPress={() => void app.refreshUnlock(true).then(done)} />
+          ) : previewAllowed ? (
+            <Button testID="preview-unlock" label="Unlock (preview)" onPress={() => void app.refreshUnlock(true).then(done)} />
           ) : null}
           <Row style={{ justifyContent: 'space-between' }}>
             <Button kind="ghost" testID="ask-parent" label="Ask a parent" onPress={() => void Share.share({ message: 'Can I get Beanstalk? It estimates adult height and tracks growth.' })} />
@@ -48,6 +50,7 @@ export default function Paywall() {
       <Row style={{ justifyContent: 'flex-end' }}><Button kind="ghost" testID="close-paywall" label="Not now" onPress={leave} /></Row>
       <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={120} stage={3} /> : null}</View>
       <Title>Your estimate is ready</Title>
+      <Card tone="green"><Label>Adult height, 9-in-10 range</Label><MaskedRange unit={app.unit} /></Card>
       <Card>{INCLUDED.map((line) => <Text key={line}>✓ {line}</Text>)}</Card>
 
       {plans.map((p) => (

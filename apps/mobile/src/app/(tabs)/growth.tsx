@@ -7,10 +7,11 @@ import * as Sharing from 'expo-sharing';
 import { Alert, Pressable, View } from 'react-native';
 import { Big, Button, Card, Label, Row, Screen, Text, Title } from '@/design/ui';
 import { GrowthChartView } from '@/features/growth/GrowthChartView';
+import { HundredDots } from '@/features/growth/LineupView';
 import { FLAG_TEXT, NOTE_TEXT } from '@/features/growth/copy';
 import { reportHtml } from '@/features/growth/report';
 import { useGrowth } from '@/features/growth/useGrowth';
-import { localDay } from '@/state/dates';
+import { localDay, niceDay } from '@/state/dates';
 import { useApp, useLive } from '@/state/store';
 import { formatHeight, formatPercentile, formatRange } from '@/state/units';
 
@@ -49,10 +50,11 @@ export default function Growth() {
             <View><Label>Percentile</Label><Text testID="growth-percentile" style={{ fontWeight: '800', fontSize: 22 }}>{formatPercentile(heightPercentile(p.sex, latest.ageYears, latest.heightCm))}</Text></View>
           </Row>
         ) : null}
+        {onChart ? <HundredDots percentile={heightPercentile(p.sex, latest.ageYears, latest.heightCm)} /> : null}
       </Card>
 
       <Card tone={due ? 'sun' : 'plain'}>
-        <Label>{due ? 'Measure day' : `Next measure day: ${lastDay ? nextMeasureDate(lastDay) : 'today'}`}</Label>
+        <Label>{due ? 'Measure day' : `Next measure day: ${lastDay ? niceDay(nextMeasureDate(lastDay)) : 'today'}`}</Label>
         <Button testID="open-measure" kind={due ? 'primary' : 'soft'} label="Add a measurement" onPress={() => router.push('/measure')} />
       </Card>
 
@@ -96,7 +98,7 @@ export default function Growth() {
         {(rows ?? []).slice().reverse().map((m) => (
           <Pressable key={m.id} testID={`measurement-${m.id}`} onLongPress={() => remove(m.id)} accessibilityHint="Hold to delete">
             <Row style={{ justifyContent: 'space-between', paddingVertical: 6 }}>
-              <Text>{m.takenAt.slice(0, 10)}</Text>
+              <Text>{niceDay(m.takenAt)}</Text>
               <Text style={{ fontWeight: '700' }}>{formatHeight(m.heightCm, app.unit)}</Text>
             </Row>
           </Pressable>

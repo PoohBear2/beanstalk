@@ -1,19 +1,30 @@
 ---
-// The site's one character: a bean that has just sprouted. Original drawing.
+// The site's one character: a bean that has just sprouted. Same drawing as the app icon
+// (generated from beanstalk-store-assets/source/bean.cjs).
 interface Props { size?: number; decorative?: boolean }
 const { size = 120, decorative = true } = Astro.props;
 ---
-<svg class="sprout" width={size} height={size} viewBox="0 0 120 120" role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : 'A smiling bean with a small green sprout'}>
-  <ellipse cx="60" cy="112" rx="34" ry="5" fill="var(--line)" />
-  <g class="leaf">
-    <path d="M60 80 C58 62 60 48 60 34" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round" />
-    <path d="M60 46 C44 46 34 36 32 20 C48 20 60 30 60 46 Z" fill="var(--leaf)" />
-    <path d="M60 36 C62 20 74 10 90 10 C90 26 78 38 60 36 Z" fill="var(--green)" />
+<svg class="sprout" width={size} height={size} viewBox="120 60 780 820" role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : 'A smiling bean with a small green sprout'}>
+  <ellipse cx="506" cy="838" rx="230" ry="26" fill="#000" opacity=".10"/>
+  <g class="leaf"><path d="M512 470 C 500 430 540 410 520 340 C 508 300 520 280 532 260" fill="none" stroke="#2A8752" stroke-width="40" stroke-linecap="round"/>
+  <path d="M512 470 C 500 430 540 410 520 340 C 508 300 520 280 532 260" fill="none" stroke="#3DAA6C" stroke-width="26" stroke-linecap="round" transform="translate(-4 0)"/>
+  <g transform="translate(528 266) rotate(-18) scale(1 1)">
+    <path d="M0 0 C 28 -58 104 -92 176 -64 C 150 4 86 42 0 0 Z" fill="#5CC486"/>
+    <path d="M0 0 C 60 -8 120 -34 176 -64 C 150 4 86 42 0 0 Z" fill="#2F9A62"/>
+    <path d="M10 -4 C 62 -22 112 -42 160 -60" fill="none" stroke="#9BE0B4" stroke-width="7" stroke-linecap="round" opacity=".8"/></g><g transform="translate(524 276) rotate(-6) scale(-0.82 0.82)">
+    <path d="M0 0 C 28 -58 104 -92 176 -64 C 150 4 86 42 0 0 Z" fill="#5CC486"/>
+    <path d="M0 0 C 60 -8 120 -34 176 -64 C 150 4 86 42 0 0 Z" fill="#2F9A62"/>
+    <path d="M10 -4 C 62 -22 112 -42 160 -60" fill="none" stroke="#9BE0B4" stroke-width="7" stroke-linecap="round" opacity=".8"/></g>
   </g>
-  <path d="M30 92 C30 76 44 70 60 70 C76 70 90 76 90 92 C90 104 78 110 60 110 C42 110 30 104 30 92 Z" fill="var(--bean)" />
-  <circle cx="49" cy="88" r="3.4" fill="#2a2822" />
-  <circle cx="71" cy="88" r="3.4" fill="#2a2822" />
-  <path d="M52 96 Q60 103 68 96" fill="none" stroke="#2a2822" stroke-width="2.6" stroke-linecap="round" />
-  <circle cx="42" cy="95" r="3.5" fill="var(--sun)" opacity="0.6" />
-  <circle cx="78" cy="95" r="3.5" fill="var(--sun)" opacity="0.6" />
+  <g transform="rotate(-8 500 640)">
+    <path d="M232 640 C 226 500 350 438 506 440 C 668 442 786 520 778 660 C 770 792 650 842 520 836 C 470 834 446 806 400 812 C 300 826 238 760 232 640 Z" fill="#F4CF94"/>
+    <path d="M240 628 C 238 500 356 446 506 448 C 660 450 770 524 764 648 C 758 764 648 812 524 808 C 474 806 448 778 402 784 C 310 796 242 736 240 628 Z" fill="#FFE9C2"/>
+    <path d="M306 566 C 330 506 404 478 470 478" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+    <path d="M430 800 C 446 786 470 786 492 800" fill="none" stroke="#E2B36E" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="372" cy="672" rx="36" ry="24" fill="#FF9C8A" opacity=".55"/>
+    <ellipse cx="636" cy="664" rx="36" ry="24" fill="#FF9C8A" opacity=".55"/>
+    <ellipse cx="428" cy="616" rx="21" ry="25" fill="#2A2320"/><circle cx="435" cy="607" r="7" fill="#fff"/>
+    <ellipse cx="580" cy="610" rx="21" ry="25" fill="#2A2320"/><circle cx="587" cy="601" r="7" fill="#fff"/>
+    <path d="M456 666 C 478 698 528 698 550 662" fill="none" stroke="#2A2320" stroke-width="14" stroke-linecap="round"/>
+  </g>
 </svg>

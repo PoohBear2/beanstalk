@@ -5,7 +5,9 @@ import { View } from 'react-native';
 import { Character } from '@/design/Character';
 import { space } from '@/design/theme';
 import { Big, Button, Card, Choice, Label, NumberField, ProgressBar, Row, Screen, Segmented, Text, TextField, Title } from '@/design/ui';
+import { DEMO_BUILD, loadDemo } from '@/features/demo/seed';
 import { HeightInput } from '@/features/onboarding/HeightInput';
+import { HundredDots } from '@/features/growth/LineupView';
 import { RangeBar } from '@/features/onboarding/RangeBar';
 import { ageOn, blockedByAge, canContinue, steps, uncertaintyLeft, validDob, type Answers, type ParentAnswer, type StepId } from '@/features/onboarding/flow';
 import { saveAnswers } from '@/features/onboarding/save';
@@ -53,7 +55,7 @@ export default function Onboarding() {
     setSaving(true);
     await saveAnswers(app.db, a, localStamp());
     await app.setOnboarded();
-    router.replace(app.unlocked ? '/result' : '/paywall');
+    router.replace('/building');
   };
   const next = () => (step === 'percentile' ? void finish() : setIndex((i) => i + 1));
 
@@ -79,7 +81,7 @@ export default function Onboarding() {
     case 'welcome':
       body = (
         <>
-          <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={180} stage={2} mood="cheer" /> : null}</View>
+          <View style={{ alignItems: 'center', marginVertical: space.m }}>{app.characterOn ? <Character size={230} stage={2} mood="cheer" /> : null}</View>
           <Title>How tall will you be?</Title>
           <Text>A dozen questions. A real method. An honest range.</Text>
           <Card tone="sun"><Text>Your percentile is free. The prediction comes with the free trial.</Text></Card>
@@ -163,6 +165,7 @@ export default function Onboarding() {
               <Label>Height percentile (CDC chart)</Label>
               <Big testID="percentile">{formatPercentile(heightPercentile(a.sex!, age, a.heightCm!))}</Big>
               <Text>Taller than about {Math.round(Math.min(99, Math.max(1, heightPercentile(a.sex!, age, a.heightCm!))))} in 100 {a.sex === 'male' ? 'boys' : 'girls'} this age.</Text>
+              <HundredDots percentile={heightPercentile(a.sex!, age, a.heightCm!)} />
             </Card>
           ) : <Card tone="green"><Text>The CDC chart covers ages 2 to 20.</Text></Card>}
         </>
@@ -178,6 +181,7 @@ export default function Onboarding() {
         <>
           {WHY[step] ? <Text soft style={{ fontSize: 14, textAlign: 'center' }}>{WHY[step]}</Text> : null}
           <Button testID="next" label={step === 'welcome' ? 'Start' : step === 'percentile' ? 'See my estimate' : 'Next'} disabled={saving || !canContinue(step, a, today)} onPress={next} />
+          {DEMO_BUILD && index === 0 ? <Button testID="load-demo" kind="ghost" label="Load demo data" onPress={() => void loadDemo(app.db).then(async () => { await app.refreshUnlock(true); router.replace('/(tabs)/today'); })} /> : null}
           {index > 0 ? <Button testID="back" kind="ghost" label="Back" onPress={() => setIndex((i) => i - 1)} /> : null}
         </>
       }>

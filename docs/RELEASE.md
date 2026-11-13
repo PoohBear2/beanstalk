@@ -11,6 +11,10 @@
 - [ ] Weighed-meal accuracy test (60–100 meals) and 200-product barcode coverage; put the numbers on the method screen.
 - [ ] A clinician reads the screening-sign wording and the food-safety wording.
 
+- [ ] Store builds: never set `EXPO_PUBLIC_DEMO` (it enables the demo data button and the preview unlock, for screenshots only).
+- [ ] Android release builds need `org.gradle.jvmargs=-Xmx4g` in `apps/mobile/android/gradle.properties` after each `expo prebuild`.
+- [ ] Retake store screenshots from an iOS build (current ones are from the Android build at iPhone and iPad sizes).
+
 ## Should
 - [ ] Replace the assumed range multipliers with the paper's by-age errors (`packages/engine/src/assumptions.ts`).
 - [ ] Cole & Wright 2011 correlations for the percentile projection.

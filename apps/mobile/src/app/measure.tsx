@@ -1,6 +1,7 @@
 import { addMeasurement, listMeasurements, savePredictionSnapshot } from '@beanstalk/db';
 import { timeOfDayNote } from '@beanstalk/habits';
 import { router } from 'expo-router';
+import * as StoreReview from 'expo-store-review';
 import { useState } from 'react';
 import { Button, Card, Label, NumberField, Row, Screen, Segmented, Text, Title } from '@/design/ui';
 import { HeightInput } from '@/features/onboarding/HeightInput';
@@ -38,6 +39,8 @@ export default function Measure() {
     const pred = growthView(p, parents, all, localDay()).prediction;
     if (pred) await savePredictionSnapshot(app.db, p.id, { madeAt: now, engineVersion: '0.1.0', method: pred.method, pointCm: pred.pointCm, lowCm: pred.lowCm, highCm: pred.highCm });
     app.touch();
+    // Ask for a rating once, after the second measurement: the moment the app has proved useful.
+    if (all.length === 2 && (await StoreReview.isAvailableAsync().catch(() => false))) void StoreReview.requestReview().catch(() => undefined);
     router.back();
   };
 

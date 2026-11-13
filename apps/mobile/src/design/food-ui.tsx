@@ -2,11 +2,10 @@ import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CONTENT_MAX, font, radius, space, useColors } from './theme';
+import { CONTENT_MAX, fontFor, radius, space, useColors } from './theme';
 import { Text } from './ui';
 
 /** Small primitives for the food screens. Colours come from the theme; none of them rates a food. */
-const family = Platform.OS === 'ios' ? { fontFamily: font.rounded } : {};
 
 export function Chip({ label, onPress, selected, disabled, testID }: { label: string; onPress: () => void; selected?: boolean; disabled?: boolean; testID: string }) {
   const c = useColors();
@@ -29,7 +28,7 @@ export function RoundButton({ glyph, label, onPress, disabled, testID }: { glyph
   return (
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} hitSlop={6}
       onPress={() => { void Haptics.selectionAsync(); onPress(); }}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : pressed ? 0.8 : 1 })}>
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, borderWidth: 1.500, borderColor: c.primary, alignItems: 'center', justifyContent: 'center', opacity: disabled ? 0.4 : pressed ? 0.8 : 1 })}>
       <Text style={{ color: c.primary, fontWeight: '800', fontSize: 24, lineHeight: 28 }}>{glyph}</Text>
     </Pressable>
   );
@@ -77,7 +76,7 @@ export function LineField({ value, onChange, placeholder, testID, autoFocus, num
       {label ? <Text soft style={{ fontSize: 15, fontWeight: '600', minWidth: 96 }}>{label}</Text> : null}
       <TextInput testID={testID} accessibilityLabel={label ?? placeholder} value={value} autoFocus={autoFocus} placeholder={placeholder} placeholderTextColor={c.inkSoft}
         onChangeText={(t) => onChange(numeric ? t.replace(',', '.').replace(/[^0-9.]/g, '') : t)} keyboardType={numeric ? 'decimal-pad' : 'default'} autoCorrect={false} autoCapitalize="none" returnKeyType="done"
-        style={[{ flex: 1, color: c.ink, fontSize: 18, fontWeight: '700', paddingVertical: space.s }, family]} />
+        style={{ flex: 1, color: c.ink, fontSize: 18, fontFamily: fontFor(700), paddingVertical: space.s }} />
       {suffix ? <Text soft style={{ fontWeight: '700', fontSize: 15 }}>{suffix}</Text> : null}
     </View>
   );

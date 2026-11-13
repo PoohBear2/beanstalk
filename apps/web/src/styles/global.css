@@ -201,7 +201,7 @@ input[aria-invalid="true"] { border-color: var(--point); }
 .chart .point { fill: var(--point); stroke: var(--surface); stroke-width: 3; }
 .chart .mark { fill: var(--curve-mid); stroke: var(--surface); stroke-width: 2; }
 
-.sprout .leaf { transform-origin: 60px 78px; animation: sway 4s ease-in-out infinite alternate; }
+.sprout .leaf { transform-origin: 512px 470px; transform-box: view-box; animation: sway 4s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

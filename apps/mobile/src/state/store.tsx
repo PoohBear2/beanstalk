@@ -1,6 +1,6 @@
 import { getSetting, listProfiles, setSetting, type Db, type Profile } from '@beanstalk/db';
 import { useSQLiteContext } from 'expo-sqlite';
-import { isEntitled, storeConfigured } from '@/services/purchases';
+import { isEntitled, previewAllowed } from '@/services/purchases';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 export type Unit = 'cm' | 'in';
@@ -39,7 +39,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     ]);
     const paid = await isEntitled().catch(() => false);
     const active = profiles.find((p) => String(p.id) === activeId) ?? profiles[0] ?? null;
-    setS((prev) => ({ ready: true, profiles, active, unit: unit === 'in' ? 'in' : 'cm', characterOn: character !== 'off', onboarded: onboarded === '1', unlocked: paid || (!storeConfigured && __DEV__ && preview === '1'), version: prev.version + 1 }));
+    setS((prev) => ({ ready: true, profiles, active, unit: unit === 'in' ? 'in' : 'cm', characterOn: character !== 'off', onboarded: onboarded === '1', unlocked: paid || (previewAllowed && preview === '1'), version: prev.version + 1 }));
   }, [db]);
 
   useEffect(() => { void refresh(); }, [refresh]);
@@ -52,9 +52,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setCharacterOn: async (on) => { await setSetting(db, 'character', on ? 'on' : 'off'); await refresh(); },
     setOnboarded: async () => { await setSetting(db, 'onboarded', '1'); await refresh(); },
     refreshUnlock: async (preview) => {
-      if (preview && !storeConfigured && __DEV__) await setSetting(db, 'preview_unlock', '1');
+      if (preview && previewAllowed) await setSetting(db, 'preview_unlock', '1');
       await refresh();
-      return (await isEntitled().catch(() => false)) || (!storeConfigured && __DEV__ && (await getSetting(db, 'preview_unlock')) === '1');
+      return (await isEntitled().catch(() => false)) || (previewAllowed && (await getSetting(db, 'preview_unlock')) === '1');
     },
   }), [s, db, refresh]);
 
