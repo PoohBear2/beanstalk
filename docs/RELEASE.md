@@ -1,9 +1,10 @@
 # Before release
 
 ## Blocking
-- [ ] An iOS build. Either update macOS to 26.6+ and Xcode from the App Store (this Mac is on macOS 26.0 / Xcode 26.1.1, too old for Expo SDK 56+), or build in the cloud with EAS Build's free tier (`npx eas-cli build -p ios`), which needs no local Xcode.
+- [x] iOS builds come from Expo's cloud: `npx eas-cli build -p ios --profile production --auto-submit` (credentials are stored with Expo). Build 3 is attached in App Store Connect.
+- [ ] (superseded) An iOS build. Either update macOS to 26.6+ and Xcode from the App Store (this Mac is on macOS 26.0 / Xcode 26.1.1, too old for Expo SDK 56+), or build in the cloud with EAS Build's free tier (`npx eas-cli build -p ios`), which needs no local Xcode.
 - [ ] Read every Khamis-Roche coefficient against the 1994 paper and 1995 erratum (`packages/engine/src/data/krCoefficients.ts`).
-- [ ] RevenueCat: project, entitlement `plus`, offering with yearly (7-day trial) and weekly products; keys into `apps/mobile/app.json` → `extra`.
+- [ ] RevenueCat: project, entitlement `plus`, offering with `beanstalk_plus_yearly` and `beanstalk_plus_weekly` (both already exist in App Store Connect); keys into `apps/mobile/app.json` → `extra`; then a new build.
 - [ ] App Store Connect and Play Console products at the launch prices ($29.99/yr, $3.99/wk; test arm $39.99/yr as a second offering in a RevenueCat experiment).
 - [ ] Play Console account; closed test with 12 testers for 14 days.
 - [x] Name and bundle id: "Beanstalk: Height Predictor", `com.jerryzhou.Beanstalk` (registered; app record 6834224853 exists).
