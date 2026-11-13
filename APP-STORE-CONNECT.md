@@ -1,7 +1,5 @@
 # App Store Connect: text to paste
 
-**Status (2026-11-12):** app record created (Apple ID 6834224853, bundle ID `com.jerryzhou.Beanstalk`, SKU `beanstalk-ios-001`). Saved there: name, subtitle, categories, promotional text, description, keywords, support / marketing / privacy URLs, copyright, review notes, sign-in not required, content rights (third-party content with rights), age rating (13+), and app privacy answers (purchase history only; for app functionality and analytics; not linked; no tracking). Still to do: accept the Paid Applications Schedule with bank and tax details (account holder only), press Publish on the App Privacy page, review contact details, screenshots, subscriptions, and uploading a build.
-
 Every field is inside Apple's limit (count shown). The website is live at https://poohbear2.github.io/beanstalk-website/ (repo PoohBear2/beanstalk-website).
 
 ## App Information
@@ -14,7 +12,7 @@ Beanstalk: Height Predictor
 Growth Tracker & Calculator
 ```
 **Primary category:** Health & Fitness  **Secondary:** Lifestyle
-**Content rights:** choose "Yes, it contains third-party content, and I have the necessary rights" (USDA and CDC data are public domain; Open Food Facts is used under ODbL with attribution).
+**Content rights:** does not use third-party content.
 **Age rating:** answer "None" to every content question, except Medical/Treatment Information: Infrequent/Mild. Not made for kids.
 
 ## Version page
@@ -121,7 +119,7 @@ No account or sign-in is needed. Complete the short quiz with any values (for ex
 - Tracking: No.
 
 ## Screenshots
-Files are in `~/apps_I_build/beanstalk-store-assets/`: `iphone-6.9/` (1290 × 2796) and `ipad-13/` (2064 × 2752), in this order.
+Files are in `~/apps_I_build/beanstalk-store-assets/`: `iphone-screenshots/` (1206 × 2622) and `ipad-screenshots/` (2064 × 2752), in this order. Header: `header/header-3840x1646.png`. Search results: `search-results/search-results-3840x2560.png`.
 
 | # | Headline | Line under it |
 |---|---|---|
@@ -132,4 +130,4 @@ Files are in `~/apps_I_build/beanstalk-store-assets/`: `iphone-6.9/` (1290 × 27
 | 5 | Log food in seconds | No calories. No weight goals. |
 | 6 | Sleep, move, stand tall | Small habits. A forgiving streak. |
 
-App icon: `icon/app-icon-1024.png` (already set in the app).
+App icon: `app-icon/app-icon-1024.png` (already set in the app).
