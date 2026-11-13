@@ -10,7 +10,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.jerryzhou.Beanstalk",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSpeechRecognitionUsageDescription": "Turn what you say into a food log on this phone.",
+        "NSMicrophoneUsageDescription": "Say what you ate to log it."
       },
       "requireFullScreen": true
     },
@@ -22,7 +24,11 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.jerryzhou.beanstalk"
+      "package": "com.jerryzhou.beanstalk",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -37,7 +43,6 @@
       "expo-build-properties",
       "expo-image",
       "expo-web-browser",
-      "expo-background-task",
       [
         "expo-camera",
         {
@@ -57,7 +62,6 @@
         {}
       ],
       "expo-status-bar",
-      "expo-widgets",
       [
         "expo-splash-screen",
         {
@@ -75,10 +79,15 @@
     "extra": {
       "revenueCatIosKey": "",
       "revenueCatAndroidKey": "",
-      "analyticsKey": ""
+      "analyticsKey": "",
+      "router": {},
+      "eas": {
+        "projectId": "c2a0a2a5-6e0a-4eeb-85e4-e98175e48c37"
+      }
     },
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "owner": "jzhou111"
   }
 }

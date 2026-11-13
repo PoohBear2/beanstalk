@@ -15,9 +15,9 @@
     "@types/node": "^22.0.0"
   },
   "overrides": {
-    "expo": "~56.0.24",
+    "expo": "~57.0.33",
     "react": "19.2.3",
-    "react-native": "0.85.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3"
   }
 }

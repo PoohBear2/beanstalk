@@ -1,0 +1,16 @@
+{
+  "cli": { "version": ">= 27.0.0", "appVersionSource": "remote" },
+  "build": {
+    "production": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "ios": { "image": "latest" },
+      "env": { "EXPO_PUBLIC_DEMO": "0" }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": { "ascAppId": "6834224853" }
+    }
+  }
+}
