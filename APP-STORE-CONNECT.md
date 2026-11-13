@@ -1,6 +1,6 @@
 # App Store Connect: text to paste
 
-**Status (2026-11-12):** app record 6834224853, bundle ID `com.jerryzhou.Beanstalk`. Saved: all text fields, URLs, content rights, age rating 13+, privacy answers, not-a-medical-device declaration, review contact, version 1.0.0 with manual release, header image. Build 3 (Expo cloud build) is attached. Subscription group `Beanstalk Plus` exists with `beanstalk_plus_yearly` ($29.99, 1-week free trial) and `beanstalk_plus_weekly` ($3.99), all countries. Not yet done: RevenueCat keys in the app (the attached build cannot sell), a review screenshot on each subscription, Publish on the App Privacy page, and Submit for Review.
+**Status (2026-11-12):** submitted for App Review — version 1.0.0 (build 4, Expo cloud build with the RevenueCat key), `Plus Yearly`, `Plus Weekly` and the `Beanstalk Plus` group, 4 items. Manual release: after approval, press Release in App Store Connect. App record 6834224853, bundle ID `com.jerryzhou.Beanstalk`. App Privacy is published, price Free in all 175 countries. Each subscription has a review screenshot (`~/apps_I_build/beanstalk-store-assets/subscription-review/paywall.png`, 1242×2208) and an English (U.S.) display name.
 
 Every field is inside Apple's limit (count shown). The website is live at https://poohbear2.github.io/beanstalk-website/ (repo PoohBear2/beanstalk-website).
 

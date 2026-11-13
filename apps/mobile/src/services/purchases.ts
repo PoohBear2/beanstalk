@@ -34,8 +34,14 @@ function trialDaysOf(pkg: PurchasesPackage): number {
 }
 
 /** Plans of the current offering, yearly first. Prices are the store's own localized strings. */
+/** Plans as configured in the stores, for demo builds with no store attached (screenshots only). */
+const DEMO_PLANS: Plan[] = [
+  { id: 'demo_annual', title: 'Yearly', price: '$29.99', trialDays: 7, pkg: null as unknown as PurchasesPackage },
+  { id: 'demo_weekly', title: 'Weekly', price: '$3.99', trialDays: 0, pkg: null as unknown as PurchasesPackage },
+];
+
 export async function loadPlans(): Promise<Plan[]> {
-  if (!storeConfigured) return [];
+  if (!storeConfigured) return previewAllowed ? DEMO_PLANS : [];
   startPurchases();
   const offering = (await Purchases.getOfferings()).current;
   if (!offering) return [];

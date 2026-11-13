@@ -74,7 +74,6 @@ export default function Paywall() {
           <Text>Day {plan.trialDays}: {plan.price} is charged unless you cancel in your store account.</Text>
         </Card>
       ) : null}
-      {!storeConfigured ? <Card tone="sun"><Text>Store keys are not set, so prices cannot be shown in this build.</Text></Card> : null}
       {error ? <Card tone="notice"><Text>{error}</Text></Card> : null}
       <View style={{ height: space.s }} />
     </Screen>
