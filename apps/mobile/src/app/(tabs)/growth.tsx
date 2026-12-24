@@ -1,6 +1,5 @@
-import { deleteMeasurement, listMeasurements } from '@beanstalk/db';
+import { deleteMeasurement, getSetting, listMeasurements } from '@beanstalk/db';
 import { heightPercentile } from '@beanstalk/engine';
-import { isDue, nextMeasureDate } from '@beanstalk/habits';
 import * as Print from 'expo-print';
 import { router } from 'expo-router';
 import * as Sharing from 'expo-sharing';
@@ -9,6 +8,7 @@ import { Big, Button, Card, Label, Row, Screen, Text, Title } from '@/design/ui'
 import { GrowthChartView } from '@/features/growth/GrowthChartView';
 import { HundredDots } from '@/features/growth/LineupView';
 import { FLAG_TEXT, NOTE_TEXT } from '@/features/growth/copy';
+import { measureDue, measureEveryOf, nextMeasureDay, parseReminders } from '@/features/habits/plan';
 import { reportHtml } from '@/features/growth/report';
 import { useGrowth } from '@/features/growth/useGrowth';
 import { localDay, niceDay } from '@/state/dates';
@@ -20,14 +20,15 @@ export default function Growth() {
   const g = useGrowth();
   const p = app.active;
   const rows = useLive(async (db) => (p ? listMeasurements(db, p.id) : []), [p?.id]);
+  const every = measureEveryOf(useLive(async (db) => parseReminders(await getSetting(db, 'reminders')).measureEvery ?? 1, []));
   if (!p || !g) return <Screen><Title>Growth</Title></Screen>;
 
   const today = localDay();
   const latest = g.points[g.points.length - 1];
   const onChart = latest && latest.ageYears >= 2 && latest.ageYears <= 20;
   const lastDay = rows?.length ? rows[rows.length - 1]!.takenAt.slice(0, 10) : null;
-  const due = isDue(lastDay, today);
-  const pred = app.unlocked ? g.prediction : null;
+  const due = measureDue(lastDay, today, every);
+  const pred = g.prediction;
 
   const sharePdf = async () => {
     const { uri } = await Print.printToFileAsync({ html: reportHtml(p, g, app.unit, today) });
@@ -54,36 +55,30 @@ export default function Growth() {
       </Card>
 
       <Card tone={due ? 'sun' : 'plain'}>
-        <Label>{due ? 'Measure day' : `Next measure day: ${lastDay ? niceDay(nextMeasureDate(lastDay)) : 'today'}`}</Label>
+        <Label>{due ? 'Measure day' : `Next measure day: ${lastDay ? niceDay(nextMeasureDay(lastDay, every)) : 'today'}`}</Label>
         <Button testID="open-measure" kind={due ? 'primary' : 'soft'} label="Add a measurement" onPress={() => router.push('/measure')} />
       </Card>
 
-      {app.unlocked && g.prediction ? (
+      {g.prediction ? (
         <Card tone="green">
           <Label>Adult height</Label>
           <Big testID="growth-range" style={{ fontSize: 36, lineHeight: 42 }}>{formatRange(g.prediction.lowCm, g.prediction.highCm, app.unit)}</Big>
           {g.prediction.notes.slice(0, 1).map((n) => <Text key={n} soft>{NOTE_TEXT[n]}</Text>)}
           <Button kind="soft" testID="open-result" label="See the estimate" onPress={() => router.push('/result')} />
         </Card>
-      ) : !app.unlocked ? (
-        <Card tone="green">
-          <Label>Adult height</Label>
-          <Text>The estimate comes with the free trial.</Text>
-          <Button testID="growth-unlock" label="Unlock the estimate" onPress={() => router.push('/paywall')} />
-        </Card>
       ) : null}
 
-      {app.unlocked && g.velocity ? (
+      {g.velocity ? (
         <Card>
           <Label>Growth rate</Label>
           <Text testID="growth-velocity" style={{ fontWeight: '800', fontSize: 22 }}>{g.velocity.cmPerYear.toFixed(1)} cm a year</Text>
           <Text soft>Over the last {Math.round(g.velocity.intervalYears * 12)} months.</Text>
         </Card>
-      ) : app.unlocked ? (
+      ) : (
         <Card><Label>Growth rate</Label><Text soft>Needs two measurements six months apart.</Text></Card>
-      ) : null}
+      )}
 
-      {app.unlocked && g.flags.length > 0 ? (
+      {g.flags.length > 0 ? (
         <Card tone="notice">
           <Label>Worth showing a doctor</Label>
           {g.flags.map((f) => <Text key={f} testID={`flag-${f}`}>{FLAG_TEXT[f]}</Text>)}
@@ -91,7 +86,7 @@ export default function Growth() {
         </Card>
       ) : null}
 
-      {app.unlocked ? <Button kind="soft" testID="share-pdf" label="PDF for the doctor" onPress={() => void sharePdf()} /> : null}
+      <Button kind="soft" testID="share-pdf" label="PDF for the doctor" onPress={() => void sharePdf()} />
 
       <Card>
         <Label>Measurements</Label>

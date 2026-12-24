@@ -41,3 +41,11 @@ export function MeIcon({ color, focused }: P) {
     </Svg>
   );
 }
+export function InsightsIcon({ color, focused }: P) {
+  return (
+    <Svg width={S} height={S} viewBox="0 0 28 28">
+      <Path d="M5 23.500h18" {...base(color)} />
+      <Path d="M7.500 23v-6.500h3.400V23ZM12.300 23V9.500h3.400V23ZM17.100 23v-10h3.400v10Z" {...base(color)} fill={focused ? color : 'none'} fillOpacity={0.25} />
+    </Svg>
+  );
+}

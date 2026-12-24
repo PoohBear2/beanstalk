@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { View } from 'react-native';
 import { BuddyView } from '@/features/buddy/BuddyView';
 import { Big, Button, Card, Label, Screen, Text, Title } from '@/design/ui';
@@ -6,14 +7,16 @@ import { METHOD_NAME, NOTE_TEXT } from '@/features/growth/copy';
 import { Lineup } from '@/features/growth/LineupView';
 import { ShareCard } from '@/features/growth/ShareCard';
 import { useGrowth } from '@/features/growth/useGrowth';
+import { track } from '@/services/analytics';
 import { useApp } from '@/state/store';
 import { formatHeight, formatPercentile, formatRange } from '@/state/units';
 
 export default function Result() {
   const app = useApp();
   const g = useGrowth();
+  const method = g?.prediction?.method;
+  useEffect(() => { if (method) track('result_viewed', { method }); }, [method]);
   if (!g) return null;
-  if (!app.unlocked) { router.replace('/paywall'); return null; }
   const p = g.prediction;
   const child = app.active?.role === 'child';
   return (

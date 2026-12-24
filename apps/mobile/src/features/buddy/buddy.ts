@@ -54,7 +54,8 @@ export function moodFor(s: { checkedInToday: boolean; atRisk: boolean }): Mood {
 
 /** How one profile's beanstalk looks, and the last stage its owner has seen it reach. */
 export interface Look { name: string; bean: BeanId; leaf: LeafId; wear: WearId; seen: number }
-export const DEFAULT_NAME = 'Sprout';
+/** Not a stage name, so "Beanie grew into a Sprout" reads right. */
+export const DEFAULT_NAME = 'Beanie';
 export const NAME_MAX = 14;
 export const DEFAULT_LOOK: Look = { name: DEFAULT_NAME, bean: 'butter', leaf: 'green', wear: 'none', seen: 0 };
 

@@ -25,18 +25,6 @@ export default function Food() {
   }, [p?.id, today]);
   if (!p || !pausedKey || !data) return <Screen><Title>{COPY.tabTitle}</Title></Screen>;
 
-  if (!app.unlocked) {
-    return (
-      <Screen>
-        <Title>{COPY.tabTitle}</Title>
-        <Card tone="green">
-          <Text>{COPY.locked}</Text>
-          <Button testID="food-unlock" label={COPY.unlock} onPress={() => router.push('/paywall')} />
-        </Card>
-      </Screen>
-    );
-  }
-
   const setPaused = (on: boolean) => void setSetting(app.db, pausedKey, on ? '1' : '0').then(app.touch);
   if (data.paused) {
     return (

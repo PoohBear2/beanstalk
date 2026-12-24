@@ -55,7 +55,7 @@ export async function updateProfile(db: Db, id: number, patch: Partial<Pick<Prof
 export async function deleteProfile(db: Db, id: number): Promise<void> {
   await db.runAsync('DELETE FROM profile WHERE id = ?', [id]);
   // A later profile can be given the same id, and must not inherit these.
-  await db.runAsync('DELETE FROM setting WHERE key = ?', [`buddy:${id}`]);
+  await db.runAsync('DELETE FROM setting WHERE key IN (?, ?)', [`buddy:${id}`, `goal_cm_${id}`]);
 }
 
 export async function setParentHeight(db: Db, profileId: number, h: ParentHeightRow): Promise<void> {

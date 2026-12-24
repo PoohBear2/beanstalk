@@ -16,7 +16,7 @@ export default function Me() {
     if (!p) return;
     Alert.alert(`Delete ${p.name}?`, 'All its data leaves this phone for good.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => void deleteProfile(app.db, p.id).then(async () => { await app.refresh(); if (app.profiles.length <= 1) router.replace('/onboarding'); }) },
+      { text: 'Delete', style: 'destructive', onPress: () => void deleteProfile(app.db, p.id).then(app.refresh) }, // with no profile left, the gate returns to the quiz
     ]);
   };
 
@@ -32,7 +32,7 @@ export default function Me() {
         <Button kind="soft" testID="add-profile" label="Add a child" onPress={() => router.push('/onboarding')} />
       </Card>
 
-      {p && app.characterOn ? (
+      {p && app.characterOn && buddy.ready ? (
         <Card>
           <Label>{app.profiles.length > 1 ? `${p.name}'s beanstalk` : 'Your beanstalk'}</Label>
           <Row>
@@ -66,8 +66,7 @@ export default function Me() {
       <Card>
         <Button kind="soft" testID="open-method" label="How it works" onPress={() => router.push('/method')} />
         <Button kind="soft" testID="open-reminders" label="Reminders" onPress={() => router.push('/reminders')} />
-        {!app.unlocked ? <Button testID="open-paywall" label="Unlock everything" onPress={() => router.push('/paywall')} /> : null}
-        <Button kind="ghost" testID="restore-purchases" label="Restore purchases" onPress={() => void restore().then(() => app.refreshUnlock())} />
+        <Button kind="ghost" testID="restore-purchases" label="Restore purchases" onPress={() => void restore().then(() => app.refreshEntitlement()).catch(() => undefined)} />
       </Card>
 
       <Card>

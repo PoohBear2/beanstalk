@@ -66,9 +66,8 @@ describe('food feature source', () => {
       expect(/#[0-9a-f]{3,8}\b/i.test(src), `${f.name}: hex colour`).toBe(false);
       expect(/['"](red|green|crimson|tomato|lime|orange)['"]/i.test(src.replace(/tone="green"/g, '')), `${f.name}: named colour`).toBe(false);
       expect(/\bnotice(Soft)?\b/.test(src), `${f.name}: notice colour`).toBe(false);
-      const greenCards = src.match(/tone="green"/g)?.length ?? 0;
-      // The one green card is the "Unlock" card, the same as on the Today tab. No food or amount is ever on it.
-      expect(greenCards, f.name).toBe(f.name === 'app/(tabs)/food.tsx' ? 1 : 0);
+      // No green card anywhere in the food feature: no food or amount ever sits on a verdict colour.
+      expect(src.match(/tone="green"/g)?.length ?? 0, f.name).toBe(0);
       expect(/tone=\{/.test(src), `${f.name}: computed card tone`).toBe(false);
     }
     const bar = files.find((f) => f.name === 'design/food-ui.tsx')!.source;

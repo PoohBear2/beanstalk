@@ -5,7 +5,7 @@
 - [ ] (superseded) An iOS build. Either update macOS to 26.6+ and Xcode from the App Store (this Mac is on macOS 26.0 / Xcode 26.1.1, too old for Expo SDK 56+), or build in the cloud with EAS Build's free tier (`npx eas-cli build -p ios`), which needs no local Xcode.
 - [ ] Read every Khamis-Roche coefficient against the 1994 paper and 1995 erratum (`packages/engine/src/data/krCoefficients.ts`).
 - [x] RevenueCat: project `Beanstalk`, entitlement `plus`, offering `default` (current) with the yearly and weekly products; public iOS key in `apps/mobile/app.json`. Android key still to add.
-- [ ] App Store Connect and Play Console products at the launch prices ($29.99/yr, $3.99/wk; test arm $39.99/yr as a second offering in a RevenueCat experiment).
+- [ ] App Store Connect and Play Console products at the launch prices ($19.99/yr, $2.99/wk, lowered from $29.99 and $3.99 on 2026-11-15; App Store Connect was changed the same day, with other regions recalculated from the US price; Play Console has no products yet).
 - [ ] Play Console account; closed test with 12 testers for 14 days.
 - [x] Name and bundle id: "Beanstalk: Height Predictor", `com.jerryzhou.Beanstalk` (registered; app record 6834224853 exists).
 - [x] Accept the Paid Applications Schedule in App Store Connect > Business (account holder only).

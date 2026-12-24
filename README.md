@@ -34,7 +34,7 @@ iOS needs Xcode 26.4 or newer: from `apps/mobile`, `npx expo run:ios`.
 - Khamis-Roche for ages 4–17.5 with weight and both parents; CDC percentile projection otherwise (2–20); mid-parental target under 2; 18+ are told they are at adult height.
 - Puberty widens the range, never moves the estimate. A first period caps the top of the range.
 - Every number is in an `assumptions.ts`, marked published or assumed.
-- The adult-height estimate is behind the paywall; today's percentile is free.
+- No free tier: quiz, then a paywall with no way round it, then the app. One gate decides it (`apps/mobile/src/features/access/gate.ts`). Before the paywall the app shows only what was typed in (today's height and percentile), never the estimate.
 - No calories shown, no weight goals, no food judgements. No claim that anything adds height (`test/claims.test.ts`).
 - The beanstalk character (`apps/mobile/src/features/buddy`) grows with all-time check-in days and never shrinks; it is one drawing at every stage, coloured and dressed per profile, and says nothing about the person's own height.
 - Analytics can only send the events and values listed in `apps/mobile/src/services/analytics.ts`; no health data.

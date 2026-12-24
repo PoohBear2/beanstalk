@@ -21,8 +21,6 @@ export const HAND_LABEL: Record<HandCueKey, string> = { palm: 'Your palm', fist:
 
 export const COPY = {
   tabTitle: 'Food',
-  locked: 'Food logging comes with the free trial.',
-  unlock: 'Unlock',
   paused: 'Food logging is paused.',
   resume: 'Turn food logging on',
   pause: 'Pause food logging',

@@ -1,6 +1,6 @@
 name = "Beanstalk: Height Predictor"
 subtitle = "Growth Tracker & Calculator"
-promo = "How tall will you be? See your spot on the growth chart free, then get an adult-height estimate with an honest range. A real method. No hype."
+promo = "How tall will you be? See your spot on the growth chart and get an adult-height estimate with an honest range. A real method. No hype."
 keywords = "prediction,measure,tall,increase,grow,max,taller,chart,puberty,quiz,percentile,child,kids,free,spurt"
 description = """How tall will you be?
 
@@ -10,7 +10,7 @@ FOR TEENS 13+ AND FOR PARENTS
 Set it up for yourself, or track your child on your own phone.
 
 WHAT YOU GET
-• Your height percentile on the CDC chart, free
+• Your height percentile on the CDC chart
 • An adult-height estimate with its 9-in-10 range
 • You next to your family: Mom, Dad, you now, you as an adult
 • One measure day a month, and your growth rate once six months are in
@@ -34,13 +34,16 @@ HOW SURE IS IT?
 Nine in ten children end within about 5 cm of a Khamis-Roche estimate. The method was built on children in the United States, and a doctor's bone-age X-ray is more accurate. The app shows the range, never just one number.
 
 SUBSCRIPTION
-Your percentile and growth chart are free. The estimate, updates, habits, food and the doctor's PDF need Beanstalk Plus: yearly with a free trial, or weekly. The price is shown before you start. Payment is charged to your Apple Account. It renews unless you cancel at least 24 hours before the period ends, in your App Store account settings.
+After a short setup quiz, Beanstalk needs a Beanstalk Plus subscription: yearly or weekly, with no free trial. The price is shown before you start. Payment is charged to your Apple Account. It renews unless you cancel at least 24 hours before the period ends, in your App Store account settings.
 
-Beanstalk is not a medical device and does not give medical advice. If growth worries you, see a doctor."""
+Beanstalk is not a medical device and does not give medical advice. If growth worries you, see a doctor.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://poohbear2.github.io/beanstalk-website/privacy/"""
 whats_new = "The first version. Find your spot on the growth chart, get an adult-height estimate with an honest range, and build healthy habits."
 sub_group = "Beanstalk Plus"
 subs = [("Yearly", "Beanstalk Plus Yearly", "Estimate, updates, habits and food"), ("Weekly", "Beanstalk Plus Weekly", "Estimate, updates, habits and food")]
-review_notes = """No account or sign-in is needed. Complete the short quiz with any values (for example: Me, born 05/01/2012, boy, 165 cm, 52 kg, mother 163 cm, father 178 cm, puberty started). The height percentile is shown free; the adult-height estimate is behind the subscription (test with a sandbox account). The method and its limits are disclosed in the app under Me > How it works (guideline 1.4.1): Khamis-Roche (Pediatrics 1994;94:504-7) and CDC 2000 growth charts. The app makes no claim that anything increases height. Children under 13 cannot set the app up for themselves; a parent adds them on the parent's device. All data is stored on the device; nothing is uploaded."""
+review_notes = """No account or sign-in is needed. Complete the short quiz with any values (for example: Me, born 05/01/2012, boy, 165 cm, 52 kg, mother 163 cm, father 178 cm, puberty started). After the quiz the app shows the subscription screen; everything after it, including the adult-height estimate, needs the subscription (test with a sandbox account). The method and its limits are disclosed in the app under Me > How it works (guideline 1.4.1): Khamis-Roche (Pediatrics 1994;94:504-7) and CDC 2000 growth charts. The app makes no claim that anything increases height. Children under 13 cannot set the app up for themselves; a parent adds them on the parent's device. All data is stored on the device; nothing is uploaded."""
 captions = [
  ("How tall will you be?", "A real method. An honest range."),
  ("See where you stand", "Your spot on the CDC growth chart"),
@@ -121,7 +124,7 @@ https://poohbear2.github.io/beanstalk-website/privacy/
 ```
 {dd}
 ```
-""" for k, dn, dd in subs) + f"""Yearly: $29.99, 1 year, introductory offer: free, 1 week. Weekly: $3.99, 1 week, no offer. Entitlement in RevenueCat: `plus`.
+""" for k, dn, dd in subs) + f"""Yearly: $19.99, 1 year, introductory offer: free, 1 week. Weekly: $2.99, 1 week, no offer. Entitlement in RevenueCat: `plus`.
 
 ## App Review Information
 **Sign-in required:** No.

@@ -1,72 +1,54 @@
-import { checkInDays, listActivity, listRoutineCompletions, listSleep, setActivity, setSleep } from '@beanstalk/db';
-import { classifySleep, computeStreak, habitTargets, ROUTINES, sleepDurationMinutes } from '@beanstalk/habits';
-import { router } from 'expo-router';
+import { checkInDays, getSetting, listActivity, listRoutineCompletions, listSleep, setActivity, setSleep } from '@beanstalk/db';
+import { classifySleep, computeStreak, habitTargets, ROUTINES, sleepDurationMinutes, type RoutineId } from '@beanstalk/habits';
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { RoundButton } from '@/design/food-ui';
 import { BuddyView } from '@/features/buddy/BuddyView';
 import { useBuddy } from '@/features/buddy/useBuddy';
-import { Big, Button, Card, Label, Row, Screen, Segmented, Text, Title } from '@/design/ui';
+import { Big, Button, Card, Label, ProgressBar, Row, Screen, Text, Title } from '@/design/ui';
+import { useColors } from '@/design/theme';
+import { activeGoalMinutes, parsePlan, planKey, planTasks } from '@/features/habits/plan';
+import { level, weekPlan, weekdayLetter } from '@/features/insights/plan';
+import { ActivityCard, RoutinesCard, SleepCard } from '@/features/today/cards';
+import { useLogs } from '@/features/insights/useStats';
 import { ageYearsOn, localDay } from '@/state/dates';
 import { useApp, useLive } from '@/state/store';
-
-/** A clock time moved by half-hour steps, wrapping past midnight. */
-function shift(time: string, steps: number): string {
-  const [h, m] = time.split(':').map(Number) as [number, number];
-  const t = (((h * 60 + m + steps * 30) % 1440) + 1440) % 1440;
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-}
-
-function TimeStepper({ label, value, onChange, testID }: { label: string; value: string; onChange: (v: string) => void; testID: string }) {
-  return (
-    <Row style={{ justifyContent: 'space-between' }}>
-      <Text style={{ fontWeight: '700' }}>{label}</Text>
-      <Row>
-        <RoundButton testID={`${testID}-earlier`} glyph="−" label={`${label} earlier`} onPress={() => onChange(shift(value, -1))} />
-        <Text testID={`${testID}-value`} style={{ fontWeight: '800', fontSize: 22, minWidth: 74, textAlign: 'center' }}>{value}</Text>
-        <RoundButton testID={`${testID}-later`} glyph="+" label={`${label} later`} onPress={() => onChange(shift(value, 1))} />
-      </Row>
-    </Row>
-  );
-}
-const MINUTES = [0, 15, 30, 45, 60, 90];
 
 export default function Today() {
   const app = useApp();
   const buddy = useBuddy();
+  const logs = useLogs();
+  const c = useColors();
   const p = app.active;
   const today = localDay();
-  const [bed, setBed] = useState('22:00');
-  const [wake, setWake] = useState('07:00');
+  // Until someone moves a time, the steppers start at the bedtime and wake time of their plan.
+  const [bed, setBed] = useState<string>();
+  const [wake, setWake] = useState<string>();
   const data = useLive(async (db) => {
     if (!p) return null;
-    const [days, sleep, activity, routines] = await Promise.all([checkInDays(db, p.id), listSleep(db, p.id, today, today), listActivity(db, p.id, today, today), listRoutineCompletions(db, p.id, today, today)]);
-    return { days, sleep: sleep[0], activity: activity[0], routines: routines.map((r) => r.routineId) };
+    const [days, sleep, activity, routines, plan] = await Promise.all([checkInDays(db, p.id), listSleep(db, p.id, today, today), listActivity(db, p.id, today, today), listRoutineCompletions(db, p.id, today, today), getSetting(db, planKey(p.id))]);
+    return { days, sleep: sleep[0], activity: activity[0], routines: routines.map((r) => r.routineId), plan };
   }, [p?.id, today]);
   if (!p || !data) return <Screen><Title>Today</Title></Screen>;
-
-  if (!app.unlocked) {
-    return (
-      <Screen>
-        <Title>Today</Title>
-        <View style={{ alignItems: 'center' }}>{app.characterOn ? <Pressable testID="open-buddy" accessibilityRole="button" accessibilityLabel={`Open ${buddy.look.name}, your beanstalk`} onPress={() => router.push('/buddy')}><BuddyView size={160} maxHeight={200} /></Pressable> : null}</View>
-        <Card tone="green">
-          <Text>Daily check-ins come with the free trial.</Text>
-          <Button testID="today-unlock" label="Unlock" onPress={() => router.push('/paywall')} />
-        </Card>
-      </Screen>
-    );
-  }
 
   const age = ageYearsOn(p.dob, today);
   const targets = habitTargets(age);
   const streak = computeStreak(data.days, today);
   const hours = data.sleep?.hours;
   const sleepClass = hours !== undefined && targets.sleep ? classifySleep(hours, targets.sleep) : null;
-  const goalMinutes = targets.activity?.kind === 'daily_average' ? targets.activity.mvpaMinutesPerDay : 30;
+  const goalMinutes = activeGoalMinutes(age);
+  const plan = parsePlan(data.plan, age);
+  const tasks = planTasks(plan);
+  const routines = ROUTINES.filter((r) => tasks.routines.includes(r.id));
+  const bedNow = bed ?? data.sleep?.bedtime ?? plan.bedtime;
+  const wakeNow = wake ?? data.sleep?.wake ?? plan.wake;
+
+  const week = logs && tasks.routines.length + (tasks.sleep ? 1 : 0) + (tasks.active ? 1 : 0) > 0 ? weekPlan(today, { sleepDays: logs.sleep.map((s) => s.day), activeDays: logs.activeDays, routines: logs.routines }, tasks) : null;
+  const lvl = level(logs?.stats.routinesDone ?? 0);
+  const todayPlan = week?.days[6];
 
   const saveSleep = async () => {
-    await setSleep(app.db, p.id, { day: today, bedtime: bed, wake, hours: sleepDurationMinutes(bed, wake) / 60 });
+    await setSleep(app.db, p.id, { day: today, bedtime: bedNow, wake: wakeNow, hours: sleepDurationMinutes(bedNow, wakeNow) / 60 });
     app.touch();
   };
 
@@ -80,7 +62,7 @@ export default function Today() {
         {app.characterOn ? (
           <Pressable testID="open-buddy" accessibilityRole="button" accessibilityLabel={`Open ${buddy.look.name}, your beanstalk`} onPress={() => router.push('/buddy')} style={{ alignItems: 'center' }}>
             <BuddyView size={128} maxHeight={150} />
-            <Text soft testID="buddy-chip" style={{ fontSize: 13, lineHeight: 16, fontWeight: '700' }}>{buddy.look.name} · {buddy.growth.name}</Text>
+            <Text soft testID="buddy-chip" style={{ fontSize: 13, lineHeight: 16, fontWeight: '700' }}>{buddy.ready ? `${buddy.look.name} · ${buddy.growth.name}` : ' '}</Text>
           </Pressable>
         ) : <Big style={{ fontSize: 40 }}>{streak.current}</Big>}
       </Row>
@@ -92,29 +74,34 @@ export default function Today() {
         </Card>
       ) : null}
 
-      <Card tone={sleepClass === 'in_range' ? 'green' : 'plain'}>
-        <Label>Last night's sleep{targets.sleep ? ` · goal ${targets.sleep.minHours}–${targets.sleep.maxHours ?? '+'} h` : ''}</Label>
-        {hours !== undefined ? <Text testID="sleep-hours" style={{ fontWeight: '800', fontSize: 22 }}>{hours.toFixed(1)} hours{sleepClass === 'short' ? ' · a bit short' : sleepClass === 'long' ? ' · long' : ''}</Text> : null}
-        <TimeStepper testID="bedtime" label="Bedtime" value={bed} onChange={setBed} />
-        <TimeStepper testID="wake" label="Woke up" value={wake} onChange={setWake} />
-        <Button kind="soft" testID="save-sleep" label={hours !== undefined ? 'Update sleep' : 'Log sleep'} onPress={() => void saveSleep()} />
-      </Card>
-
-      <Card tone={(data.activity?.minutes ?? 0) >= goalMinutes ? 'green' : 'plain'}>
-        <Label>Active minutes · goal {goalMinutes}</Label>
-        <Segmented options={MINUTES.map((m) => ({ value: String(m), label: String(m) }))} value={String(data.activity?.minutes ?? '')} onChange={(v) => void setActivity(app.db, p.id, { day: today, minutes: Number(v), boneStrengthening: data.activity?.boneStrengthening ?? false }).then(app.touch)} />
-        <Text soft>Anything that gets you breathing hard.</Text>
-      </Card>
-
-      <Card>
-        <Label>Routines</Label>
-        {ROUTINES.map((r) => (
-          <Row key={r.id} style={{ justifyContent: 'space-between' }}>
-            <View style={{ flex: 1 }}><Text style={{ fontWeight: '700' }}>{data.routines.includes(r.id) ? '✓ ' : ''}{r.title}</Text><Text soft style={{ fontSize: 14 }}>{r.totalMinutes} min</Text></View>
-            <Button kind="soft" testID={`routine-${r.id}`} label={data.routines.includes(r.id) ? 'Again' : 'Start'} onPress={() => router.push(`/routine/${r.id}`)} />
+      {week && todayPlan ? (
+        <Card>
+          <Row style={{ justifyContent: 'space-between' }}>
+            <Label>This week · {Math.round(week.fraction * 100)}%</Label>
+            <Text soft testID="plan-level" style={{ fontSize: 14, fontWeight: '700' }}>Level {lvl.level} · {lvl.into}/{lvl.size}</Text>
           </Row>
-        ))}
-      </Card>
+          <Row style={{ justifyContent: 'space-between' }}>
+            {week.days.map((d) => (
+              <View key={d.day} testID={`plan-day-${d.day}`} style={{ alignItems: 'center', gap: 4 }}>
+                <Text soft style={{ fontSize: 13, fontWeight: '700' }}>{weekdayLetter(d.day)}</Text>
+                <View style={{ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: d.done === 0 ? 'transparent' : d.done >= d.total ? c.primary : c.primarySoft, borderWidth: 2, borderColor: d.day === today ? c.primary : c.line }}>
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: d.done >= d.total ? c.primaryInk : c.ink }}>{d.done}</Text>
+                </View>
+              </View>
+            ))}
+          </Row>
+          <Text testID="plan-today" style={{ fontWeight: '700' }}>Today: {todayPlan.done} of {todayPlan.total} done · {week.done} of {week.total} this week</Text>
+          <ProgressBar value={todayPlan.done / todayPlan.total} />
+        </Card>
+      ) : null}
+
+      {plan.habits.includes('sleep') ? <SleepCard range={targets.sleep} hours={hours} sleepClass={sleepClass} bed={bedNow} wake={wakeNow} onBed={setBed} onWake={setWake} onSave={() => void saveSleep()} onOpenWeek={() => router.push('/sleep')} /> : null}
+
+      {plan.habits.includes('activity') ? <ActivityCard goalMinutes={goalMinutes} minutes={data.activity?.minutes} onPick={(minutes) => void setActivity(app.db, p.id, { day: today, minutes, boneStrengthening: data.activity?.boneStrengthening ?? false }).then(app.touch)} /> : null}
+
+      {routines.length > 0 ? <RoutinesCard routines={routines} done={data.routines} onStart={(id) => router.push(`/routine/${id as RoutineId}`)} /> : null}
+
+      <Button kind="ghost" testID="open-plan" label="Change my daily plan" onPress={() => router.push('/plan' as Href)} />
     </Screen>
   );
 }

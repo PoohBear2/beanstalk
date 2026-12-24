@@ -1,14 +1,16 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
-import Purchases, { type PurchasesPackage } from 'react-native-purchases';
+import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 
-/** RevenueCat entitlement that unlocks the prediction and everything after it. */
+/** RevenueCat entitlement the whole app needs: there is no free tier. */
 export const ENTITLEMENT = 'plus';
 
 const extra = (Constants.expoConfig?.extra ?? {}) as { revenueCatIosKey?: string; revenueCatAndroidKey?: string };
-const apiKey = Platform.OS === 'ios' ? extra.revenueCatIosKey : extra.revenueCatAndroidKey;
+/** Development only: EXPO_PUBLIC_NO_STORE=1 runs without the store, so a simulator (which cannot buy) can use the preview unlock. */
+const noStore = __DEV__ && process.env.EXPO_PUBLIC_NO_STORE === '1';
+const apiKey = noStore ? undefined : Platform.OS === 'ios' ? extra.revenueCatIosKey : extra.revenueCatAndroidKey;
 
-/** False until store keys are set in app.json. Development builds then offer a clearly marked preview unlock. */
+/** False until store keys are set in app.json. Development builds then offer a clearly marked preview unlock; any other build stays on the paywall. */
 export const storeConfigured = !!apiKey;
 
 /**
@@ -24,22 +26,23 @@ export function startPurchases(): void {
   started = true;
 }
 
-export interface Plan { id: string; title: string; price: string; perYearNote?: string; trialDays: number; pkg: PurchasesPackage }
+export type Period = 'year' | 'month' | 'week';
+/** One subscription as the store sells it: `price` is the store's own localized string for one `period`. */
+export interface Plan { id: string; title: string; price: string; period: Period; pkg: PurchasesPackage }
 
-function trialDaysOf(pkg: PurchasesPackage): number {
-  const intro = pkg.product.introPrice;
-  if (!intro || intro.price !== 0) return 0;
-  const n = intro.periodNumberOfUnits;
-  return intro.periodUnit === 'DAY' ? n : intro.periodUnit === 'WEEK' ? n * 7 : 0;
-}
-
-/** Plans of the current offering, yearly first. Prices are the store's own localized strings. */
-/** Plans as configured in the stores, for demo builds with no store attached (screenshots only). */
+/** Plans as configured in the stores, for development and demo builds with no store attached (screenshots only). */
 const DEMO_PLANS: Plan[] = [
-  { id: 'demo_annual', title: 'Yearly', price: '$29.99', trialDays: 7, pkg: null as unknown as PurchasesPackage },
-  { id: 'demo_weekly', title: 'Weekly', price: '$3.99', trialDays: 0, pkg: null as unknown as PurchasesPackage },
+  { id: 'demo_annual', title: 'Yearly', price: '$19.99', period: 'year', pkg: null as unknown as PurchasesPackage },
+  { id: 'demo_weekly', title: 'Weekly', price: '$2.99', period: 'week', pkg: null as unknown as PurchasesPackage },
 ];
 
+const PACKAGES: Record<string, { title: string; period: Period }> = {
+  ANNUAL: { title: 'Yearly', period: 'year' },
+  WEEKLY: { title: 'Weekly', period: 'week' },
+  MONTHLY: { title: 'Monthly', period: 'month' },
+};
+
+/** Plans of the current offering, yearly first. Prices are the store's own localized strings. */
 export async function loadPlans(): Promise<Plan[]> {
   if (!storeConfigured) return previewAllowed ? DEMO_PLANS : [];
   startPurchases();
@@ -49,14 +52,24 @@ export async function loadPlans(): Promise<Plan[]> {
   return offering.availablePackages
     .filter((p) => order.includes(p.packageType))
     .sort((a, b) => order.indexOf(a.packageType) - order.indexOf(b.packageType))
-    .map((pkg) => ({ id: pkg.identifier, title: pkg.packageType === 'ANNUAL' ? 'Yearly' : pkg.packageType === 'WEEKLY' ? 'Weekly' : 'Monthly', price: pkg.product.priceString, trialDays: trialDaysOf(pkg), pkg }));
+    .map((pkg) => ({ id: pkg.identifier, ...PACKAGES[pkg.packageType]!, price: pkg.product.priceString, pkg }));
 }
 
+/** The store's answer. Throws when it cannot be reached; `resolveEntitlement` then uses the last known one. */
 export async function isEntitled(): Promise<boolean> {
   if (!storeConfigured) return false;
   startPurchases();
   const info = await Purchases.getCustomerInfo();
   return !!info.entitlements.active[ENTITLEMENT];
+}
+
+/** Calls back whenever the store reports a change (a renewal, a lapse, a refund). Returns the unsubscribe. */
+export function onEntitlementChange(listener: (entitled: boolean) => void): () => void {
+  if (!storeConfigured) return () => undefined;
+  startPurchases();
+  const handler = (info: CustomerInfo) => listener(!!info.entitlements.active[ENTITLEMENT]);
+  Purchases.addCustomerInfoUpdateListener(handler);
+  return () => { Purchases.removeCustomerInfoUpdateListener(handler); };
 }
 
 /** Returns true when the purchase went through; false when the person backed out. */

@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { FoodIcon, GrowthIcon, MeIcon, TodayIcon } from '@/design/TabIcons';
+import { FoodIcon, GrowthIcon, InsightsIcon, MeIcon, TodayIcon } from '@/design/TabIcons';
 import { fontFor, useColors } from '@/design/theme';
 
 export default function TabsLayout() {
@@ -9,6 +9,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="today" options={{ title: 'Today', tabBarIcon: ({ color, focused }) => <TodayIcon color={String(color)} focused={focused} /> }} />
       <Tabs.Screen name="growth" options={{ title: 'Growth', tabBarIcon: ({ color, focused }) => <GrowthIcon color={String(color)} focused={focused} /> }} />
       <Tabs.Screen name="food" options={{ title: 'Food', tabBarIcon: ({ color, focused }) => <FoodIcon color={String(color)} focused={focused} /> }} />
+      <Tabs.Screen name="insights" options={{ title: 'Insights', tabBarIcon: ({ color, focused }) => <InsightsIcon color={String(color)} focused={focused} /> }} />
       <Tabs.Screen name="me" options={{ title: 'Me', tabBarIcon: ({ color, focused }) => <MeIcon color={String(color)} focused={focused} /> }} />
     </Tabs>
   );

@@ -62,6 +62,9 @@ describe('saved look', () => {
     expect(Array.from(tidyName('🌱'.repeat(40))).length).toBe(NAME_MAX);
     expect(tidyName('   ')).toBe('');
   });
+  it('has a default name that is not a stage name', () => {
+    expect(STAGES.map((s) => s.name.toLowerCase())).not.toContain(DEFAULT_LOOK.name.toLowerCase());
+  });
   it('keys each profile apart', () => {
     expect(lookKey(1)).not.toBe(lookKey(11));
   });
@@ -75,6 +78,31 @@ describe('the drawing', () => {
 
   it('keeps the very same bean at every stage', () => {
     for (let s = 1; s <= MAX_STAGE; s++) expect(beanOf(s)).toBe(beanOf(0));
+  });
+  it('keeps every bean itself all the way up: same bean, same leaves, same outfit, no other bean colours', () => {
+    const others = (mine: string[], all: string[]) => all.filter((c) => !mine.includes(c));
+    const beanCols = (id: BeanId) => [BEANS[id].bean, BEANS[id].shade, BEANS[id].line];
+    const leafCols = (id: LeafId) => [LEAVES[id].stem, LEAVES[id].stemDark, LEAVES[id].leaf, LEAVES[id].leafDark, LEAVES[id].leafLight];
+    const allBean = (Object.keys(BEANS) as BeanId[]).flatMap(beanCols);
+    const allLeaf = (Object.keys(LEAVES) as LeafId[]).flatMap(leafCols);
+    // No two beans or leaf sets share a colour, so a stray one would be caught below.
+    expect(new Set(allBean).size).toBe(allBean.length);
+    expect(new Set(allLeaf).size).toBe(allLeaf.length);
+    for (const bean of Object.keys(BEANS) as BeanId[]) for (const leaf of Object.keys(LEAVES) as LeafId[]) for (const wear of Object.keys(WEARS) as WearId[]) {
+      const face0 = JSON.stringify(buddyArt(0, { bean, leaf, wear }, 'happy').shapes.at(-1));
+      for (let stage = 0; stage <= MAX_STAGE; stage++) {
+        const art = buddyArt(stage, { bean, leaf, wear }, 'happy');
+        expect(JSON.stringify(art.shapes.at(-1))).toBe(face0);
+        const svg = buddySvg(art, 100);
+        for (const c of [...others(beanCols(bean), allBean), ...others(leafCols(leaf), allLeaf)]) expect(svg).not.toContain(c);
+      }
+    }
+  });
+  it('keeps the ids a saved look refers to', () => {
+    // Saved looks name these. Renaming or removing one would turn someone's bean into the default.
+    expect(Object.keys(BEANS)).toEqual(['butter', 'peach', 'mint', 'sky', 'lilac', 'cocoa']);
+    expect(Object.keys(LEAVES)).toEqual(['green', 'teal', 'lime']);
+    expect(Object.keys(WEARS)).toEqual(['none', 'glasses', 'bow', 'bowtie']);
   });
   it('gets taller, and never loses a leaf, stage by stage', () => {
     const top = (stage: number) => { const a = buddyArt(stage, def); return a.shapes.filter((s) => s.t === 'path' && s.stroke === LEAVES.green.stemDark).map((s) => (s.t === 'path' ? Number(s.d.trim().split(' ').at(-1)) : 0))[0]!; };

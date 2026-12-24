@@ -1,16 +1,36 @@
 {
-  "cli": { "version": ">= 27.0.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">= 27.0.0",
+    "appVersionSource": "remote"
+  },
   "build": {
+    "simulator": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "image": "latest"
+      },
+      "env": {
+        "EXPO_PUBLIC_DEMO": "1"
+      }
+    },
     "production": {
       "distribution": "store",
       "autoIncrement": true,
-      "ios": { "image": "latest" },
-      "env": { "EXPO_PUBLIC_DEMO": "0" }
+      "ios": {
+        "image": "latest"
+      },
+      "env": {
+        "EXPO_PUBLIC_DEMO": "0"
+      }
     }
   },
   "submit": {
     "production": {
-      "ios": { "ascAppId": "6834224853" }
+      "ios": {
+        "ascAppId": "6834224853"
+      }
     }
   }
 }

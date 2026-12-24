@@ -52,10 +52,14 @@ describe('profiles', () => {
     const b = await r.createProfile(db, { ...child, name: 'Alex' });
     await r.setSetting(db, `buddy:${a}`, '{"name":"Jack"}');
     await r.setSetting(db, `buddy:${b}`, '{"name":"Pip"}');
+    await r.setSetting(db, `goal_cm_${a}`, '180');
+    await r.setSetting(db, `goal_cm_${b}`, '170');
     await r.setSetting(db, 'unit', 'in');
     await r.deleteProfile(db, a);
     expect(await r.getSetting(db, `buddy:${a}`)).toBeNull();
     expect(await r.getSetting(db, `buddy:${b}`)).toBe('{"name":"Pip"}');
+    expect(await r.getSetting(db, `goal_cm_${a}`)).toBeNull();
+    expect(await r.getSetting(db, `goal_cm_${b}`)).toBe('170');
     expect(await r.getSetting(db, 'unit')).toBe('in');
   });
 });

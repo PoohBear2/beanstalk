@@ -8,8 +8,6 @@ export const EVENTS = {
   onboarding_step: ['step', 'index'],
   onboarding_done: ['who'],
   paywall_shown: ['variant'],
-  paywall_closed: ['variant'],
-  trial_started: ['plan', 'variant'],
   purchase_failed: ['plan'],
   result_viewed: ['method'],
   measurement_added: [],
@@ -24,7 +22,7 @@ type Value = string | number | boolean;
 
 /** Values a property may take. Anything else is dropped. */
 const ALLOWED_VALUES: Record<string, readonly Value[] | 'small_int'> = {
-  step: ['welcome', 'who', 'name', 'birth', 'sex', 'height', 'weight', 'mother', 'father', 'puberty', 'period', 'sleep', 'activity', 'percentile'],
+  step: ['who', 'name', 'bean', 'birth', 'sex', 'height', 'weight', 'mother', 'father', 'puberty', 'period', 'chart', 'plan', 'sleep', 'measure', 'goal', 'today'],
   index: 'small_int',
   who: ['self', 'child'],
   variant: ['a', 'b'],

@@ -1,19 +1,24 @@
-import { heightPercentile } from '@beanstalk/engine';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Character } from '@/design/Character';
 import { space } from '@/design/theme';
-import { Big, Button, Card, Choice, Label, NumberField, ProgressBar, Row, Screen, Segmented, Text, TextField, Title } from '@/design/ui';
+import { Button, Card, Choice, Label, NumberField, ProgressBar, Row, Screen, Segmented, Text, TextField, Title } from '@/design/ui';
+import { BeanPicker } from '@/features/buddy/BeanPicker';
+import { DEFAULT_LOOK, DEFAULT_NAME, NAME_MAX, tidyName } from '@/features/buddy/buddy';
 import { DEMO_BUILD, loadDemo } from '@/features/demo/seed';
+import { HABITS, MEASURE_TIMES, measureEveryOf, nextMeasureDay } from '@/features/habits/plan';
 import { HeightInput } from '@/features/onboarding/HeightInput';
-import { HundredDots } from '@/features/growth/LineupView';
 import { RangeBar } from '@/features/onboarding/RangeBar';
-import { ageOn, blockedByAge, canContinue, steps, uncertaintyLeft, validDob, type Answers, type ParentAnswer, type StepId } from '@/features/onboarding/flow';
+import { ageOn, blockedByAge, canContinue, planSoFar, steps, uncertaintyLeft, validDob, type Answers, type ParentAnswer, type StepId } from '@/features/onboarding/flow';
 import { saveAnswers } from '@/features/onboarding/save';
-import { localDay, localStamp } from '@/state/dates';
+import { ChartBeat, PlanPicker, SleepPicker, TodayPreview } from '@/features/onboarding/SetupSteps';
+import { planBasis } from '@/features/onboarding/teaser';
+import { track } from '@/services/analytics';
+import { askPermission } from '@/services/notifications';
+import { localDay, localStamp, niceDay } from '@/state/dates';
 import { useApp } from '@/state/store';
-import { formatPercentile, kgFromLb, lbFromKg } from '@/state/units';
+import { kgFromLb, lbFromKg } from '@/state/units';
 
 const WHY: Partial<Record<StepId, string>> = {
   birth: 'Growth charts go by age.',
@@ -24,9 +29,11 @@ const WHY: Partial<Record<StepId, string>> = {
   father: "Parents' heights are part of the method.",
   puberty: 'It changes how sure we can be.',
   period: 'Girls grow about 5–8 cm after it.',
-  sleep: 'Sets your sleep goal only.',
-  activity: 'Sets your activity goal only.',
+  goal: 'Optional. It never changes the estimate.',
+  sleep: 'Sets the sleep card on your Today tab.',
+  measure: 'Mornings and evenings differ by about 1.5 cm, so keep to one.',
 };
+const CHECK_IN_TIMES = ['off', '16:00', '18:00', '20:00'] as const;
 
 export default function Onboarding() {
   const app = useApp();
@@ -43,6 +50,17 @@ export default function Onboarding() {
   const them = a.who === 'child';
   const name = them ? a.name?.trim() || 'your child' : 'you';
   const left = uncertaintyLeft(a, today);
+  /** True when a profile already exists: this is "Add a child" from inside the app, not the first run. */
+  const adding = app.profiles.length > 0;
+  const last = step === list[list.length - 1];
+  const age = validDob(a.dob, today) ? ageOn(a.dob, today) : 14;
+  const subject = { child: them, name: them ? name : '' };
+  const plan = planSoFar(a, today);
+  const beanName = tidyName(a.beanName ?? '').trim() || DEFAULT_NAME;
+  const every = measureEveryOf(a.measureEvery);
+  // The bean is a seed until the first measurement is in, then a sprout: the same rule the app keeps.
+  const measured = canContinue('height', a, today);
+  useEffect(() => { track('onboarding_step', { step, index }); }, [step, index]);
 
   const setDobPart = (part: Partial<typeof dob>) => {
     const next = { ...dob, ...part };
@@ -53,11 +71,16 @@ export default function Onboarding() {
 
   const finish = async () => {
     setSaving(true);
-    await saveAnswers(app.db, a, localStamp());
-    await app.setOnboarded();
+    await saveAnswers(app.db, { ...a, measureTime: a.measureTime ?? MEASURE_TIMES[0] }, localStamp());
+    track('onboarding_done', { who: a.who });
+    // Leave first, then mark the quiz done: that closes this route for anyone who has not subscribed.
     router.replace('/building');
+    await app.setOnboarded();
   };
-  const next = () => (step === 'percentile' ? void finish() : setIndex((i) => i + 1));
+  const next = () => (last ? void finish() : setIndex((i) => i + 1));
+  /** Asked here, where the reminders are chosen, and only once they are wanted. */
+  const allowReminders = async () => { set({ notify: await askPermission().catch(() => false) }); setIndex((i) => i + 1); };
+  const noReminders = () => { set({ notify: false, checkInTime: undefined }); setIndex((i) => i + 1); };
 
   const parentStep = (who: 'mother' | 'father') => {
     const p: ParentAnswer = a[who] ?? { cm: undefined as unknown as number, source: 'reported' };
@@ -78,21 +101,32 @@ export default function Onboarding() {
 
   let body: React.ReactNode;
   switch (step) {
-    case 'welcome':
+    case 'who':
       body = (
         <>
-          <View style={{ alignItems: 'center', marginVertical: space.m }}>{app.characterOn ? <Character size={260} stage={1} mood="cheer" /> : null}</View>
-          <Title>How tall will you be?</Title>
-          <Text>A dozen questions. A real method. An honest range.</Text>
-          <Card tone="sun"><Text>Your percentile is free. The prediction comes with the free trial.</Text></Card>
+          {adding ? <Title>Who is this for?</Title> : (
+            <>
+              <View style={{ alignItems: 'center' }}>{app.characterOn ? <Character size={180} stage={1} mood="cheer" bean={a.bean ?? DEFAULT_LOOK.bean} /> : null}</View>
+              <Title>How tall will you be?</Title>
+              <Label>Who is this for?</Label>
+            </>
+          )}
+          <Choice options={[{ value: 'self', label: 'Me', hint: 'I am 13 or older' }, { value: 'child', label: 'My child', hint: 'I am the parent' }]} value={a.who} onChange={(who) => set({ who })} />
         </>
       );
       break;
-    case 'who':
-      body = (<><Title>Who is this for?</Title><Choice options={[{ value: 'self', label: 'Me', hint: 'I am 13 or older' }, { value: 'child', label: 'My child', hint: 'I am the parent' }]} value={a.who} onChange={(who) => set({ who })} /></>);
-      break;
     case 'name':
       body = (<><Title>Your child's first name</Title><TextField testID="name" autoFocus maxLength={24} placeholder="First name" value={a.name ?? ''} onChange={(n) => set({ name: n })} /><Text soft>Stays on this phone.</Text></>);
+      break;
+    case 'bean':
+      body = (
+        <>
+          <Title>{them ? `Pick ${name}'s bean` : 'Pick your bean'}</Title>
+          <BeanPicker value={a.bean ?? DEFAULT_LOOK.bean} onChange={(bean) => set({ bean })} />
+          <TextField testID="bean-name" maxLength={NAME_MAX} placeholder={`Name it (${DEFAULT_NAME})`} value={a.beanName ?? ''} onChange={(n) => set({ beanName: tidyName(n) })} />
+          <Text soft>It grows with every check-in.</Text>
+        </>
+      );
       break;
     case 'birth':
       body = (
@@ -111,7 +145,7 @@ export default function Onboarding() {
       body = (<><Title>{them ? `Is ${name} a boy or a girl?` : 'Are you a boy or a girl?'}</Title><Choice options={[{ value: 'male', label: 'Boy' }, { value: 'female', label: 'Girl' }]} value={a.sex} onChange={(sex) => set({ sex })} /></>);
       break;
     case 'height':
-      body = (<><Title>Height today</Title><HeightInput testID="height" cm={a.heightCm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(heightCm) => set({ heightCm })} /><Text soft>Against a wall, no shoes.</Text></>);
+      body = (<><Title>Height today</Title><HeightInput testID="height" cm={a.heightCm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(heightCm) => set({ heightCm })} />{measured && app.characterOn ? <Text testID="bean-sprouted" style={{ fontWeight: '700' }}>First measurement in: {beanName} sprouted.</Text> : <Text soft>Against a wall, no shoes.</Text>}</>);
       break;
     case 'weight':
       body = (
@@ -148,30 +182,45 @@ export default function Onboarding() {
         </>
       );
       break;
-    case 'sleep':
-      body = (<><Title>Sleep on a school night</Title><Row><NumberField testID="sleep" value={a.sleepHours !== undefined ? String(a.sleepHours) : ''} suffix="hours" onChange={(t) => set({ sleepHours: t === '' ? undefined : Number(t) })} /></Row></>);
+    case 'chart':
+      body = a.sex && a.heightCm !== undefined ? <ChartBeat subject={subject} sex={a.sex} ageYears={age} heightCm={a.heightCm} unit={app.unit} /> : null;
       break;
-    case 'activity':
-      body = (<><Title>Active days a week</Title><Text soft>Days with an hour of sport or play.</Text><Segmented options={[0, 1, 2, 3, 4, 5, 6, 7].map((n) => ({ value: String(n), label: String(n) }))} value={String(a.activeDays ?? '')} onChange={(v) => set({ activeDays: Number(v) })} /></>);
-      break;
-    case 'percentile': {
-      const age = validDob(a.dob, today) ? ageOn(a.dob, today) : 0;
-      const onChart = age >= 2 && age <= 20 && a.sex && a.heightCm !== undefined;
+    case 'plan':
       body = (
         <>
-          <Title>{them ? `${name} today` : 'You today'}</Title>
-          {onChart ? (
-            <Card tone="green">
-              <Label>Height percentile (CDC chart)</Label>
-              <Big testID="percentile">{formatPercentile(heightPercentile(a.sex!, age, a.heightCm!))}</Big>
-              <Text>Taller than about {Math.round(Math.min(99, Math.max(1, heightPercentile(a.sex!, age, a.heightCm!))))} in 100 {a.sex === 'male' ? 'boys' : 'girls'} this age.</Text>
-              <HundredDots percentile={heightPercentile(a.sex!, age, a.heightCm!)} />
-            </Card>
-          ) : <Card tone="green"><Text>The CDC chart covers ages 2 to 20.</Text></Card>}
+          <Title>{them ? `What goes in ${name}'s day?` : 'What goes in your day?'}</Title>
+          <PlanPicker value={a.habits ?? HABITS} onChange={(habits) => set({ habits })} />
+          <Label>Daily check-in reminder</Label>
+          <Segmented options={CHECK_IN_TIMES.map((t) => ({ value: t, label: t === 'off' ? 'Off' : t }))} value={a.checkInTime ?? 'off'} onChange={(t) => set({ checkInTime: t === 'off' ? undefined : t })} />
+          <Text soft style={{ fontSize: 15 }}>{planBasis(subject, age, plan)}</Text>
         </>
       );
       break;
-    }
+    case 'sleep':
+      body = (<><Title>{them ? `${name}'s usual night` : 'Your usual night'}</Title><SleepPicker ageYears={age} bedtime={plan.bedtime} wake={plan.wake} onBed={(bedtime) => set({ bedtime })} onWake={(wake) => set({ wake })} /></>);
+      break;
+    case 'measure':
+      body = (
+        <>
+          <Title>Measure day</Title>
+          <Segmented options={[{ value: '1', label: 'Every month' }, { value: '3', label: 'Every 3 months' }]} value={String(every)} onChange={(v) => set({ measureEvery: measureEveryOf(Number(v)) })} />
+          <Segmented options={MEASURE_TIMES.map((t) => ({ value: t, label: t === MEASURE_TIMES[0] ? `Morning ${t}` : `Evening ${t}` }))} value={a.measureTime ?? MEASURE_TIMES[0]} onChange={(measureTime) => set({ measureTime })} />
+          <Card tone="sun"><Text testID="measure-next">Next: {niceDay(nextMeasureDay(today, every), today)}. Each one adds a point to {them ? `${name}'s` : 'your'} chart and updates the estimate.</Text></Card>
+        </>
+      );
+      break;
+    case 'today':
+      body = <TodayPreview subject={subject} plan={plan} ageYears={age} beanName={beanName} every={every} today={today} />;
+      break;
+    case 'goal':
+      body = (
+        <>
+          <Title>{them ? `A height ${name} is hoping for?` : 'A height you are hoping for?'}</Title>
+          <Text soft>We'll show how likely it is. Leave it empty to skip.</Text>
+          <HeightInput testID="goal" cm={a.goalCm} unit={app.unit} onUnit={(u) => void app.setUnit(u)} onChange={(goalCm) => set({ goalCm })} />
+        </>
+      );
+      break;
   }
 
   const progress = (index + 1) / list.length;
@@ -180,13 +229,21 @@ export default function Onboarding() {
       footer={
         <>
           {WHY[step] ? <Text soft style={{ fontSize: 14, textAlign: 'center' }}>{WHY[step]}</Text> : null}
-          <Button testID="next" label={step === 'welcome' ? 'Start' : step === 'percentile' ? 'See my estimate' : 'Next'} disabled={saving || !canContinue(step, a, today)} onPress={next} />
-          {DEMO_BUILD && index === 0 ? <Button testID="load-demo" kind="ghost" label="Load demo data" onPress={() => void loadDemo(app.db).then(async () => { await app.refreshUnlock(true); router.replace('/(tabs)/today'); })} /> : null}
-          {index > 0 ? <Button testID="back" kind="ghost" label="Back" onPress={() => setIndex((i) => i - 1)} /> : null}
+          {step === 'measure' ? (
+            <>
+              <Button testID="allow-reminders" label="Remind me" onPress={() => void allowReminders()} />
+              <Button testID="no-reminders" kind="ghost" label="No reminders" onPress={noReminders} />
+            </>
+          ) : <Button testID="next" label={last ? (them ? `Build ${name}'s estimate` : 'Build my estimate') : 'Next'} disabled={saving || !canContinue(step, a, today)} onPress={next} />}
+          {DEMO_BUILD && index === 0 ? <Button testID="load-demo" kind="ghost" label="Load demo data" onPress={() => void loadDemo(app.db).then(async () => { if (await app.refreshEntitlement(true)) router.replace('/(tabs)/today'); })} /> : null}
+          {index > 0 ? <Button testID="back" kind="ghost" label="Back" disabled={saving} onPress={() => setIndex((i) => i - 1)} /> : adding ? <Button testID="cancel-onboarding" kind="ghost" label="Cancel" onPress={() => router.back()} /> : null}
         </>
       }>
-      <ProgressBar value={progress} />
-      {index >= 3 && step !== 'percentile' ? <RangeBar left={left} /> : null}
+      <Row>
+        <View style={{ flex: 1 }}><ProgressBar value={progress} /></View>
+        {app.characterOn && index > list.indexOf('bean') ? <Character size={44} stage={measured ? 1 : 0} mood={canContinue(step, a, today) ? 'cheer' : 'happy'} bean={a.bean ?? DEFAULT_LOOK.bean} label={`${beanName}, your beanstalk`} /> : null}
+      </Row>
+      {index >= list.indexOf('birth') && index < list.indexOf('chart') ? <RangeBar left={left} /> : null}
       {/* keyed by step so one question's field state never carries into the next */}
       <View key={step} style={{ gap: space.m, marginTop: space.s }}>{body}</View>
     </Screen>

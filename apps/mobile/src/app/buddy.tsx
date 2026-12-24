@@ -5,7 +5,8 @@ import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, View } from
 import { Character } from '@/design/Character';
 import { radius, space, useColors } from '@/design/theme';
 import { Button, Card, Label, ProgressBar, Row, Screen, Segmented, Text, TextField, Title } from '@/design/ui';
-import { BEANS, LEAVES, WEARS, type BeanId, type LeafId, type WearId } from '@/features/buddy/art';
+import { LEAVES, WEARS, type LeafId, type WearId } from '@/features/buddy/art';
+import { BeanPicker } from '@/features/buddy/BeanPicker';
 import { DEFAULT_NAME, NAME_MAX, nextLine, STAGES, tidyName } from '@/features/buddy/buddy';
 import { useBuddy } from '@/features/buddy/useBuddy';
 
@@ -65,6 +66,7 @@ export default function BuddyScreen() {
     void save({ seen: g.stage });
   }, [ready, grew, look.seen, g.stage, save, pop]);
 
+  if (!ready) return <Screen><View /></Screen>;
   const shown = name ?? look.name;
   const onName = (t: string) => { const v = tidyName(t); setName(v); void b.save({ name: v.trim() || DEFAULT_NAME }); };
 
@@ -107,8 +109,8 @@ export default function BuddyScreen() {
       <Card>
         <Label>Name</Label>
         <TextField testID="buddy-name" value={shown} onChange={onName} placeholder={DEFAULT_NAME} maxLength={NAME_MAX} />
-        <Label>Bean colour</Label>
-        <Swatches<BeanId> testID="buddy-bean" value={look.bean} onChange={(bean) => void b.save({ bean })} options={(Object.keys(BEANS) as BeanId[]).map((k) => ({ value: k, label: BEANS[k].label, color: BEANS[k].bean }))} />
+        <Label>Bean</Label>
+        <BeanPicker value={look.bean} onChange={(bean) => void b.save({ bean })} leaf={look.leaf} wear={look.wear} stage={Math.min(g.stage, 4)} />
         <Label>Leaves</Label>
         <Swatches<LeafId> testID="buddy-leaf" value={look.leaf} onChange={(leaf) => void b.save({ leaf })} options={(Object.keys(LEAVES) as LeafId[]).map((k) => ({ value: k, label: LEAVES[k].label, color: LEAVES[k].leaf }))} />
         <Label>Wearing</Label>

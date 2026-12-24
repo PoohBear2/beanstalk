@@ -19,7 +19,7 @@ export function Character({ size = 140, maxHeight, stage = 1, mood = 'happy', be
   const ratio = art.height / art.width;
   const width = maxHeight !== undefined && size * ratio > maxHeight ? maxHeight / ratio : size;
   return (
-    <Svg width={width} height={width * ratio} viewBox={`${art.minX} ${art.minY} ${art.width} ${art.height}`} accessibilityLabel={label}>
+    <Svg width={width} height={width * ratio} viewBox={`${art.minX} ${art.minY} ${art.width} ${art.height}`} accessibilityLabel={label || undefined}>
       {art.shapes.map(draw)}
     </Svg>
   );

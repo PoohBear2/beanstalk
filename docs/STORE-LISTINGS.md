@@ -16,7 +16,7 @@ Working name Beanstalk. Check the final name against both stores before submitti
 ## Description (both)
 How tall will you be? Beanstalk estimates adult height with the Khamis-Roche method (Pediatrics, 1994) and the CDC growth charts. It shows a range, names the method, and says how sure it is.
 
-- Height percentile today on the CDC chart, free.
+- Height percentile today on the CDC chart.
 - Adult-height estimate with its 9-in-10 range.
 - A measure day each month, and growth rate once six months of measurements exist.
 - Screening signs worth showing a doctor, and a one-page growth chart PDF for the appointment.
@@ -26,7 +26,7 @@ How tall will you be? Beanstalk estimates adult height with the Khamis-Roche met
 
 Genes decide most of adult height. Sleep, food and activity support health and normal growth; they do not add height beyond that. Beanstalk is not a medical device and does not give medical advice.
 
-Subscription: yearly or weekly, with a free trial on the yearly plan. The price is shown before you start. Cancel any time in your store account.
+A subscription is needed after the setup quiz: yearly or weekly. There is no free trial. The price is shown before you start. Cancel any time in your store account.
 
 ## Screenshots (captions)
 1. `How tall will you be? A range, not a guess.`

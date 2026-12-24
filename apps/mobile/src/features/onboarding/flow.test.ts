@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { blockedByAge, canContinue, predictionSoFar, steps, toPredictInput, uncertaintyLeft, validDob, type Answers } from './flow';
+import { blockedByAge, canContinue, planSoFar, predictionSoFar, PREVIEW_STEPS, SETUP_STEPS, steps, toPredictInput, uncertaintyLeft, validDob, type Answers } from './flow';
 
 const today = '2026-11-12';
-const teen: Answers = { who: 'self', dob: '2012-05-01', sex: 'male', heightCm: 165, weightKg: 52, mother: { cm: 163, source: 'reported' }, father: { cm: 178, source: 'reported' }, puberty: 'in_progress', sleepHours: 8, activeDays: 4 };
+const teen: Answers = { who: 'self', dob: '2012-05-01', sex: 'male', heightCm: 165, weightKg: 52, mother: { cm: 163, source: 'reported' }, father: { cm: 178, source: 'reported' }, puberty: 'in_progress' };
 
 describe('onboarding flow', () => {
   it('asks a name only for a child and the period question only for girls past the start of puberty', () => {
@@ -11,8 +11,25 @@ describe('onboarding flow', () => {
     expect(steps(teen)).not.toContain('period');
     expect(steps({ ...teen, sex: 'female', puberty: 'not_started' })).not.toContain('period');
     expect(steps({ ...teen, sex: 'female', puberty: 'in_progress' })).toContain('period');
-    expect(steps(teen).at(-1)).toBe('percentile');
-    expect(steps(teen).length).toBeLessThanOrEqual(14);
+  });
+
+  it('goes from the numbers, to setting up the app, with a preview after each half', () => {
+    expect(steps(teen)).toEqual(['who', 'bean', 'birth', 'sex', 'height', 'weight', 'mother', 'father', 'puberty', 'chart', 'plan', 'sleep', 'measure', 'goal', 'today']);
+    expect(steps({ ...teen, who: 'child', sex: 'female' }).length).toBe(17);
+    for (const s of [...PREVIEW_STEPS, ...SETUP_STEPS]) expect(steps(teen)).toContain(s);
+    expect(steps(teen).at(-1)).toBe('today'); // the last thing before the estimate is built is their own Today tab
+  });
+
+  it('asks about the usual night only when sleep is in the plan, and needs one habit', () => {
+    expect(steps({ ...teen, habits: ['activity', 'food'] })).not.toContain('sleep');
+    expect(canContinue('plan', teen, today)).toBe(true);
+    expect(canContinue('plan', { ...teen, habits: [] }, today)).toBe(false);
+  });
+
+  it('starts the plan from the age and keeps what was changed', () => {
+    expect(planSoFar(teen, today)).toEqual({ habits: ['sleep', 'activity', 'posture', 'jumps', 'strength', 'food'], bedtime: '22:00', wake: '07:00' });
+    expect(planSoFar({ ...teen, dob: '2018-05-01' }, today).bedtime).toBe('20:30'); // age 8: 9–12 hours
+    expect(planSoFar({ ...teen, habits: ['food', 'sleep'], bedtime: '23:00' }, today)).toEqual({ habits: ['sleep', 'food'], bedtime: '23:00', wake: '07:00' });
   });
 
   it('validates birth dates', () => {
